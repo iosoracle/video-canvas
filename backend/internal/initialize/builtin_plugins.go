@@ -6,10 +6,10 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/service"
-	"video-canvas/plugins"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider"
+	"lemon/internal/service"
+	"lemon/plugins"
 )
 
 // 登记内置插件时等 runner 就绪的重试参数：runner 是另一个进程 / 容器，可能比主服务晚几秒起来。

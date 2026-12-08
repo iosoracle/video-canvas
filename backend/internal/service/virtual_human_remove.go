@@ -9,13 +9,13 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/canvasdoc"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
+	"lemon/internal/canvasdoc"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
 )
 
 // References 返回一个真人的图片被哪些角色卡使用（主图或补充图），移除前给用户看。

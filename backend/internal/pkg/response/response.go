@@ -7,9 +7,9 @@ import (
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
 
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/pkg/utils"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/pkg/utils"
 )
 
 // Body 是统一的响应结构，code 为 0 表示成功。

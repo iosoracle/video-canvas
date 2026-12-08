@@ -6,8 +6,8 @@ import (
 	"errors"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/ws"
+	"lemon/internal/model"
+	"lemon/internal/pkg/ws"
 )
 
 // TestGenerationTaskService_ObserverCannotUndoSettlement 验证片段回写失败不会把已结算任务改成失败，原有任务事件继续送达。

@@ -14,7 +14,7 @@ const form = (patch: Partial<StorageFormState> = {}): StorageFormState => ({
   name: "OSS 杭州",
   provider: "aliyun_oss",
   region: "cn-hangzhou",
-  bucket: "video-canvas",
+  bucket: "lemon",
   accessKeyId: "ak",
   secretKey: "sk",
   ...patch,
@@ -22,7 +22,7 @@ const form = (patch: Partial<StorageFormState> = {}): StorageFormState => ({
 
 describe("bucketError", () => {
   test("通用规则：小写字母、数字、- 和 .，3 到 63 位，首尾是字母或数字", () => {
-    expect(bucketError("aliyun_oss", "video-canvas")).toBe("");
+    expect(bucketError("aliyun_oss", "lemon")).toBe("");
     expect(bucketError("s3", "my.bucket-1")).toBe("");
     expect(bucketError("s3", "abc")).toBe("");
     expect(bucketError("s3", "ab")).toContain("3–63");

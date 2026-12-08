@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/llmgateway"
+	"lemon/internal/llmgateway"
 )
 
 // thinkingChunk 是一个只有思考增量、没有正文的块。

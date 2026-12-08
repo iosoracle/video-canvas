@@ -8,7 +8,7 @@ import (
 	"go.uber.org/zap"
 	"gorm.io/gorm"
 
-	"video-canvas/internal/migration/legacymodel"
+	"lemon/internal/migration/legacymodel"
 )
 
 // UpgradeLegacy 把接入版本化迁移之前、由 AutoMigrate 建出的老库（任意 ≤ v0.3.2 的版本）补齐到基线结构，

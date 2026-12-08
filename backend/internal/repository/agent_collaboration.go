@@ -11,8 +11,8 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/agent/canvasgraph"
-	"video-canvas/internal/model"
+	"lemon/internal/agent/canvasgraph"
+	"lemon/internal/model"
 )
 
 // CheckAgentCanvasEpoch 校验执行时的会话代数和生成授权。
@@ -130,7 +130,7 @@ func recordConfirmedAgentCreations(mutation *model.AgentMutation, confirmed []Ca
 	return err
 }
 
-// AgentCollaborationBatch 将小镜变更转成可校验的协作字段，供事务和素材暂存使用。
+// AgentCollaborationBatch 将小柠变更转成可校验的协作字段，供事务和素材暂存使用。
 func AgentCollaborationBatch(in CommitInput) (CanvasCollaborationBatch, error) {
 	changes, err := agentCollaborationChanges(in.Mutation.ChangesJSON)
 	digest := sha256.Sum256([]byte(fmt.Sprintf("%d/%d/%s/%s", in.Mutation.RunID, in.BaseRevision, in.Mutation.ToolCallID, in.Mutation.IdemKey)))

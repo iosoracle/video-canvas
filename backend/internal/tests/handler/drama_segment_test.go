@@ -7,12 +7,12 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/handler"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/service"
-	"video-canvas/internal/service/dramasegmentfake"
+	"lemon/internal/handler"
+	"lemon/internal/middleware"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/service"
+	"lemon/internal/service/dramasegmentfake"
 )
 
 func segmentHTTP() (*gin.Engine, *dramasegmentfake.Repo) {

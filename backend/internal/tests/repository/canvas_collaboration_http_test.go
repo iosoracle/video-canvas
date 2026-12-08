@@ -12,14 +12,14 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/handler"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/utils"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/router"
-	"video-canvas/internal/service"
+	"lemon/internal/handler"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/utils"
+	"lemon/internal/repository"
+	"lemon/internal/router"
+	"lemon/internal/service"
 )
 
 type collaborationHTTPSender func(method, route, body string, actor uint64, status int) *httptest.ResponseRecorder

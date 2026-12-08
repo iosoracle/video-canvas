@@ -11,13 +11,13 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/storage"
-	"video-canvas/pkg/pagination"
+	"lemon/internal/config"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/repository"
+	"lemon/internal/storage"
+	"lemon/pkg/pagination"
 )
 
 // StorageConfigRepo 是存储配置服务的数据访问接口，由 repository.StorageConfigRepository 实现。

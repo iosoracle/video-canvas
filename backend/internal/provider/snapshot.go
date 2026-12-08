@@ -4,9 +4,9 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/provider/pluginmeta"
+	"lemon/internal/model"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/provider/pluginmeta"
 )
 
 // Snapshot 是任务创建时冻结的配置快照（generation_tasks.config_snapshot），worker 只读快照，不读当前配置。

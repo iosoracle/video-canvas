@@ -7,7 +7,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // AssistantAuditRecord 是可生成反向单的已应用条目，不包含凭证。

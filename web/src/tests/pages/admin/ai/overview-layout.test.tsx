@@ -24,7 +24,7 @@ function GuideStatus() {
   );
 }
 
-describe("总览 · 小镜新手导航", () => {
+describe("总览 · 小柠新手导航", () => {
   test("手动打开导航时，模型清单复查期间保留总览引导条和按钮", async () => {
     const dom = await installStaticMotionDom();
     let calls = 0;
@@ -60,7 +60,7 @@ describe("总览 · 小镜新手导航", () => {
     }
   });
 
-  test("启用后提供小镜入口，打开小镜后引导条收起", async () => {
+  test("启用后提供小柠入口，打开小柠后引导条收起", async () => {
     const dom = await installStaticMotionDom();
     let models: Array<{ key: string; name: string }> = [];
     const restore = mockAgentApi({ getAgentModels: async () => models });
@@ -72,7 +72,7 @@ describe("总览 · 小镜新手导航", () => {
       </MemoryRouter>,
     );
     try {
-      const guide = () => view.container.querySelector('[aria-label="开始使用小镜"]');
+      const guide = () => view.container.querySelector('[aria-label="开始使用小柠"]');
       expect(guide()?.textContent).toContain("配置 Agent");
       expect(guide()?.textContent).not.toContain("Agent 模型已启用");
 
@@ -88,9 +88,9 @@ describe("总览 · 小镜新手导航", () => {
       try {
         models = [{ key: "agent-1", name: "Agent" }];
         await dom.click(pending.container.querySelector("[data-refresh]"));
-        const pendingGuide = () => pending.container.querySelector('[aria-label="开始使用小镜"]');
+        const pendingGuide = () => pending.container.querySelector('[aria-label="开始使用小柠"]');
         expect(pendingGuide()?.textContent).toContain("Agent 模型已启用");
-        expect(pendingGuide()?.querySelector("button")?.textContent).toBe("打开小镜");
+        expect(pendingGuide()?.querySelector("button")?.textContent).toBe("打开小柠");
         await dom.click(pendingGuide()?.querySelector("button"));
         expect(useAdminStore.getState().assistantOpen).toBe(true);
         expect(pendingGuide()).toBeNull();
@@ -172,7 +172,7 @@ test("总览卡片以内容宽度调整列数，窄卡片的待处理操作可�
       </MemoryRouter>,
     );
     try {
-      expect(view.container.querySelector('[aria-label="开始使用小镜"]')?.textContent).toContain(
+      expect(view.container.querySelector('[aria-label="开始使用小柠"]')?.textContent).toContain(
         "配置 Agent",
       );
       const cards = view.container.querySelector('[aria-label="调用与渠道"]');

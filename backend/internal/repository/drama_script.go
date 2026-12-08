@@ -6,7 +6,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // ErrScriptRowMissing 表示整集保存里带了 ID 的场次或元素不属于这一集（已被删除或别处改过）。

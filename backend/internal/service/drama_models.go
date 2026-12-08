@@ -8,10 +8,10 @@ import (
 	"math"
 	"strconv"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
 )
 
 // 分镜单段时长的合法范围与缺省，与前端 STORYBOARD_SECONDS 一致。

@@ -12,12 +12,12 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
-	"video-canvas/internal/service/stepfake"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
+	"lemon/internal/service"
+	"lemon/internal/service/stepfake"
+	"lemon/internal/stepkit"
 )
 
 // 本文件是环节协议层仓储的集成测试，连 TEST_DATABASE_DSN（video_canvas_test）里的独立 schema；未设置时跳过。

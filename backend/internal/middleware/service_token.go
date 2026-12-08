@@ -5,8 +5,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/response"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/response"
 )
 
 // ServiceTokenHeader 是服务间调用携带服务令牌的请求头。

@@ -9,11 +9,11 @@ import (
 	"fmt"
 	"slices"
 
-	"video-canvas/internal/drama"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/repository"
+	"lemon/internal/drama"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/repository"
 )
 
 // maxTimelineImports 「已导入」最多保留的素材数，与请求校验一致。

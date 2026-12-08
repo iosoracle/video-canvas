@@ -5,8 +5,8 @@ import (
 	"time"
 	_ "time/tzdata" // 内置时区数据：容器镜像里可能没有系统 tzdata，没有它 LoadLocation 会失败
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
 )
 
 // defaultActivityTZ 是热力图时区非法或缺省时的回落时区（与数据库连接的时区一致）。

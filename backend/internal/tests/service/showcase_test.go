@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	. "video-canvas/internal/service"
-	"video-canvas/internal/service/showcasefake"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	. "lemon/internal/service"
+	"lemon/internal/service/showcasefake"
 )
 
 const (

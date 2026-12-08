@@ -12,9 +12,9 @@ import (
 	"gorm.io/datatypes"
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
-	. "video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
+	. "lemon/internal/repository"
 )
 
 // gtTestDB 为本用例创建独立 schema 并迁移任务与积分表；渠道负载这类“全表统计”的 SQL 需要隔离。

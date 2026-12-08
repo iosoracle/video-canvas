@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	. "video-canvas/internal/storage"
+	. "lemon/internal/storage"
 )
 
 // testS3Config 返回一份不需要真实连接的配置；显式给 region，避免签名时去查询 bucket location。

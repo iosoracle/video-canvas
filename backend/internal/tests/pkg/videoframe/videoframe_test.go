@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/pkg/videoframe"
+	"lemon/internal/pkg/videoframe"
 )
 
 // makeVideo 用 ffmpeg 合成一段 3 秒、320x240、10fps 的测试视频；本机没有 ffmpeg 时跳过。

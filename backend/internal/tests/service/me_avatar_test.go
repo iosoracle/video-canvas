@@ -12,12 +12,12 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service"
-	"video-canvas/internal/storage"
+	"lemon/internal/config"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
+	. "lemon/internal/service"
+	"lemon/internal/storage"
 )
 
 // 本文件测试头像上传 / 移除，以及 /files/avatars/... 的反查。

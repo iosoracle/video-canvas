@@ -8,9 +8,9 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider"
+	"lemon/internal/model"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider"
 )
 
 // 供应商调用日志：每次处理（提交 / 一轮轮询 / 转存）在 app.log 打一行 provider.call，在 payload.log 记本次的钩子步骤全文

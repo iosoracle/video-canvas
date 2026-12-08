@@ -10,10 +10,10 @@ import (
 	"slices"
 	"strconv"
 
-	"video-canvas/internal/agent/canvasgraph"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider"
+	"lemon/internal/agent/canvasgraph"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider"
 )
 
 // 看图的限制。

@@ -14,15 +14,15 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	. "video-canvas/internal/handler"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/utils"
-	"video-canvas/internal/pkg/ws"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/router"
-	"video-canvas/internal/service"
+	. "lemon/internal/handler"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/utils"
+	"lemon/internal/pkg/ws"
+	"lemon/internal/repository"
+	"lemon/internal/router"
+	"lemon/internal/service"
 )
 
 const (

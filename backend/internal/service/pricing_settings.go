@@ -8,10 +8,10 @@ import (
 	"strconv"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/configbody"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/configbody"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
 )
 
 // PricingSettingsRepo 提供定价读写以及原子审计事务。

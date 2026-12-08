@@ -25,7 +25,7 @@ export type ChannelGuide =
 /** 跨页面显示的引导步骤。 */
 export type GuideStep =
   | ChannelGuide
-  /** 总览入口、小镜交接或清单读取失败。 */
+  /** 总览入口、小柠交接或清单读取失败。 */
   | { /** 气泡对应的操作 */ step: "intro" | "assistant" | "retry" };
 
 /** 用于判断渠道是否可用于 Agent 配置的字段。 */
@@ -58,7 +58,7 @@ export function channelGuide(
   return { step: "new-model" };
 }
 
-/** 配置的完成条件来自小镜所用的模型清单。 */
+/** 配置的完成条件来自小柠所用的模型清单。 */
 export function guideStep(
   availability: Availability,
   onChannels: boolean,

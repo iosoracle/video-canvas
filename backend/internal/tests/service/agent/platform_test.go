@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/pkg/errcode"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/pkg/errcode"
+	. "lemon/internal/service/agent"
 )
 
 // 平台 API 的「上下文模式」：Agent 作为独立服务时，运行记录在它那边，Go 里没有 agent_runs 这一行。

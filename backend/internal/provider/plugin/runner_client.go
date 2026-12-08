@@ -14,8 +14,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider/pluginproto"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider/pluginproto"
 )
 
 // RunnerClient 是宿主访问 plugin-runner 的客户端。实现方把传输层失败归成两类哨兵：

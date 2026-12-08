@@ -4,12 +4,12 @@ import (
 	"context"
 	"errors"
 
-	"video-canvas/internal/agent/canvasgraph"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/ws"
-	"video-canvas/internal/repository"
+	"lemon/internal/agent/canvasgraph"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/ws"
+	"lemon/internal/repository"
 )
 
 // CanvasReader 按用户隔离读取公共画布，不要求存在 Agent 运行。

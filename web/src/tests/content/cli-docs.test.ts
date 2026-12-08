@@ -9,9 +9,9 @@ describe("CLI 文档与现状一致", () => {
     expect(docs).toContain("/api/v1/cli/install.sh | sh");
     expect(docs).toContain("/api/v1/cli/install.ps1 | iex");
     expect(docs).toContain(
-      "npm i -g https://github.com/zaylora/video-canvas/releases/latest/download/video-canvas-cli.tgz",
+      "npm i -g https://github.com/iosoracle/video-canvas/releases/latest/download/lemon-cli.tgz",
     );
-    expect(docs).not.toContain("video-canvas-cli@latest");
+    expect(docs).not.toContain("lemon-cli@latest");
     expect(docs).toContain("vc skill install");
   });
 

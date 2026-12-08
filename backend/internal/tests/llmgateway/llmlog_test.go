@@ -14,10 +14,10 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/llmgateway/llmlog"
-	"video-canvas/internal/pkg/logger"
+	"lemon/internal/config"
+	"lemon/internal/llmgateway"
+	"lemon/internal/llmgateway/llmlog"
+	"lemon/internal/pkg/logger"
 )
 
 // logFiles 把日志写进临时目录，返回读 app.log / payload.log 的函数。

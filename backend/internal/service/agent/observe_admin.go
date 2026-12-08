@@ -12,11 +12,11 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/repository"
 )
 
 // ObserveActor 是读取运行记录的人：管理员本人（JWT），或管理员签发的分析令牌（TokenID 非零）。

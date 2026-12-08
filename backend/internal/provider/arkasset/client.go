@@ -22,8 +22,8 @@ import (
 	"strings"
 	"time"
 
-	"video-canvas/internal/pkg/outbound"
-	"video-canvas/internal/provider"
+	"lemon/internal/pkg/outbound"
+	"lemon/internal/provider"
 )
 
 const (

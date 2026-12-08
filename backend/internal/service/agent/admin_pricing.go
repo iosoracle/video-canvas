@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // PricingBasis 是由平台复算后展示的调价依据。

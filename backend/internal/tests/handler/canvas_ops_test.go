@@ -8,12 +8,12 @@ import (
 	"github.com/gin-gonic/gin"
 	"gorm.io/datatypes"
 
-	. "video-canvas/internal/handler"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/service"
+	. "lemon/internal/handler"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/service"
 )
 
 // newCanvasOpsRouter 只挂节点级编辑端点，鉴权用测试中间件注入用户 1。

@@ -8,7 +8,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // RecentDramaBatches 按用户、短剧查询最近三次成功批次的范围，不加载输入或输出。

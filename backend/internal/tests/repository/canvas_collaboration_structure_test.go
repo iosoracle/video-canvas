@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/repository"
 )
 
 func TestCanvasCollaborationStructure(t *testing.T) {

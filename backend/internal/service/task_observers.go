@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // TaskObservers 把多个关联业务（短剧片段、营销脚本……）串成一个生成任务观察者：

@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"video-canvas/internal/provider/pluginproto"
+	"lemon/internal/provider/pluginproto"
 )
 
 //go:embed admin.md

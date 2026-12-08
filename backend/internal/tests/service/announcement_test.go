@@ -8,10 +8,10 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	. "video-canvas/internal/service"
-	"video-canvas/internal/service/announcementfake"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	. "lemon/internal/service"
+	"lemon/internal/service/announcementfake"
 )
 
 // 本文件测试首页公告服务（设计：docs/design/公告/公告.md §8）。仓储用内存 fake，时钟可控。

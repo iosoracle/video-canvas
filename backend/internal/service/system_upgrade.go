@@ -4,8 +4,8 @@ import (
 	"context"
 	"strings"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
 )
 
 // UpdaterClient 调用 updater 容器（真实实现是 updater.Client）。

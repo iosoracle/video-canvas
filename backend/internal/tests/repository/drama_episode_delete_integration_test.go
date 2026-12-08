@@ -7,9 +7,9 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/repository"
+	"lemon/internal/service"
 )
 
 // 真实数据库上删中间一集：集号往前补位不撞 (drama_id, no) 唯一索引，片段软删，画布出现集数一起改。

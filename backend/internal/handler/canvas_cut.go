@@ -6,9 +6,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/response"
-	"video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/pkg/response"
+	"lemon/internal/service"
 )
 
 type canvasCutSubmitter interface {

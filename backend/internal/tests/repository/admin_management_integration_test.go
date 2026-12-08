@@ -12,12 +12,12 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/imageproc"
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
-	agentsvc "video-canvas/internal/service/agent"
+	"lemon/internal/config"
+	"lemon/internal/imageproc"
+	"lemon/internal/model"
+	"lemon/internal/repository"
+	"lemon/internal/service"
+	agentsvc "lemon/internal/service/agent"
 )
 
 // TestAdminManagementRealServices 用真实业务服务和 PostgreSQL 验证新增审批，而不是绕过后台原有校验。

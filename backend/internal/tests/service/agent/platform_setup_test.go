@@ -7,11 +7,11 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/agent/canvasgraph"
-	"video-canvas/internal/agent/prompts"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/agent/canvasgraph"
+	"lemon/internal/agent/prompts"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	. "lemon/internal/service/agent"
 )
 
 // 方案二里运行由 Agent 服务发起，系统提示词、工具声明、模型信息、带画布目录的第一条消息、版本信息都是平台的知识

@@ -1,6 +1,6 @@
 # 开发指南
 
-本文面向参与连镜（`video-canvas`）开发的贡献者，说明如何搭建开发环境、项目的整体架构，以及提交代码前需要通过的检查。部署和使用见根目录 [README](../README.md)。
+本文面向参与 Lemon（`lemon`）开发的贡献者，说明如何搭建开发环境、项目的整体架构，以及提交代码前需要通过的检查。部署和使用见根目录 [README](../README.md)。
 
 ## 环境要求
 
@@ -13,7 +13,7 @@
 
 ```bash
 git clone https://github.com/zaylora/video-canvas.git
-cd video-canvas
+cd lemon
 ./scripts/start-docker.sh  # Windows 运行 scripts/start-docker.bat；加 -d 后台启动
 ```
 
@@ -23,7 +23,7 @@ cd video-canvas
 | ------------ | ------------------------------------------------------- |
 | 前端         | <http://localhost:5173>                                 |
 | 后端健康检查 | <http://localhost:8080/health>                          |
-| PostgreSQL   | `localhost:15432`（postgres / root，库 `video_canvas`） |
+| PostgreSQL   | `localhost:15432`（postgres / root，库 `lemon`） |
 | Redis        | `localhost:16379`                                       |
 
 查看日志、在容器里跑测试、清理数据等常用命令见 [Docker 开发环境](docker-development.md)。
@@ -80,7 +80,7 @@ flowchart LR
 ## 目录结构
 
 ```text
-video-canvas/
+lemon/
 ├── backend/        # Go 后端：API、生成任务 worker、plugin-runner、内置插件、updater
 ├── web/            # React 前端：首页与对话、画布、导演台、资产库、管理后台
 ├── agent/          # 画布 Agent 的 Node 运行时
@@ -158,8 +158,8 @@ docs: 更新部署说明
 
 - 推送到 `master` 时，CI 运行前后端的 lint、构建和测试。
 - 数据库迁移只能向前：最近一个 `v*` 标签里已有的迁移文件不能修改、删除或改名，要修正就新增迁移文件，否则 CI 不通过。
-- 推送 `v*` 标签时，CI 先校验标签、`VERSION` 和 [CHANGELOG.md](../CHANGELOG.md) 是否一致，再构建 `video-canvas-backend` 和 `video-canvas-web` 两个镜像发布到 GHCR，成功后创建 GitHub Release。
-- 因此发版时先根据上个版本以来合并的 PR 整理出 `## [x.y.z] - 日期` 段落（顶部保留空的 `[Unreleased]`），把 `VERSION` 改为目标版本，一起提交，再创建并推送标签。这一步由 `video-canvas-release` 技能完成。
+- 推送 `v*` 标签时，CI 先校验标签、`VERSION` 和 [CHANGELOG.md](../CHANGELOG.md) 是否一致，再构建 `lemon-backend` 和 `lemon-web` 两个镜像发布到 GHCR，成功后创建 GitHub Release。
+- 因此发版时先根据上个版本以来合并的 PR 整理出 `## [x.y.z] - 日期` 段落（顶部保留空的 `[Unreleased]`），把 `VERSION` 改为目标版本，一起提交，再创建并推送标签。这一步由 `lemon-release` 技能完成。
 
 ## 相关文档
 

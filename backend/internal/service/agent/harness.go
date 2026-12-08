@@ -5,7 +5,7 @@ import (
 	"encoding/hex"
 	"fmt"
 
-	"video-canvas/internal/agent/prompts"
+	"lemon/internal/agent/prompts"
 )
 
 // maxBuildSHALen 是 agent_runs.build_sha 的列宽。

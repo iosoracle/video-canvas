@@ -9,8 +9,8 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
-	. "video-canvas/internal/repository"
+	"lemon/internal/model"
+	. "lemon/internal/repository"
 )
 
 // aicRepoTestDB 为本用例创建独立 schema 并迁移 AI 配置相关的表；未设置 TEST_DATABASE_DSN 时跳过。

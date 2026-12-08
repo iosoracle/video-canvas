@@ -6,12 +6,12 @@ import (
 	"errors"
 	"slices"
 
-	"video-canvas/internal/agent/canvasgraph"
-	"video-canvas/internal/drama"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/ws"
-	"video-canvas/internal/repository"
+	"lemon/internal/agent/canvasgraph"
+	"lemon/internal/drama"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/ws"
+	"lemon/internal/repository"
 )
 
 // DramaCanvasRepo 是短剧对公共画布读写的依赖，事务中原子写入集锁和画布。

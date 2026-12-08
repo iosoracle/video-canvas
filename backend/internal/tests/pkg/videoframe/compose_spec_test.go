@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/pkg/videoframe"
+	"lemon/internal/pkg/videoframe"
 )
 
 // frameRate 读成片首个视频流的帧率（r_frame_rate，如 "24/1"）。

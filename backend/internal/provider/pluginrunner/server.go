@@ -16,9 +16,9 @@ import (
 	"github.com/dop251/goja"
 	"go.uber.org/zap"
 
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider/pluginmeta"
-	"video-canvas/internal/provider/pluginproto"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider/pluginmeta"
+	"lemon/internal/provider/pluginproto"
 )
 
 // Options 控制单个插件版本的运行时数量与钩子预算；零值采用契约默认值。

@@ -9,8 +9,8 @@ import (
 	"sync"
 	"time"
 
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/pluginproto"
+	"lemon/internal/provider"
+	"lemon/internal/provider/pluginproto"
 )
 
 // CodeStore 按插件版本取代码，runner 不认识某个 sha256（重启过）时宿主用它重新装载。由 service 层适配版本表实现。

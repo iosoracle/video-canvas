@@ -10,9 +10,9 @@ import (
 	"sync"
 	"testing"
 
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/provider/pluginmeta"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/provider/pluginmeta"
 )
 
 // 契约 §3：准备阶段的结果放进 buildSubmitRequest 的 ctx.prepared；

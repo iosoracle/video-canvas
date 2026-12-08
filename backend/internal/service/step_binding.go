@@ -7,12 +7,12 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/repository"
+	"lemon/internal/stepkit"
 )
 
 // SetBinding 把环节的方法设为候选：候选必须有一次同环节、同候选（来源 + 技能 + 版本）、通过格式校验、

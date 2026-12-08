@@ -8,8 +8,8 @@ import (
 	"io"
 	"os"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
 )
 
 // PrepareDramaVideo 将 ffmpeg 成片写入当前默认存储，返回尚未登记的素材以便和任务原子提交。

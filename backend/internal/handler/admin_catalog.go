@@ -3,9 +3,9 @@ package handler
 import (
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/response"
-	"video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/pkg/response"
+	"lemon/internal/service"
 )
 
 // AdminCatalogHandler 是后台“渠道 / 插件 / 模型”三个列表的接口：分页、搜索、筛选，每行带跨表算好的状态；

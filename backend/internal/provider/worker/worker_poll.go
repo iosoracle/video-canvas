@@ -6,8 +6,8 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
+	"lemon/internal/model"
+	"lemon/internal/provider"
 )
 
 // poll 处理 queued / running 任务：查询一次上游，按统一状态推进。

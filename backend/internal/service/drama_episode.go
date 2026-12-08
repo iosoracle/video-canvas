@@ -4,9 +4,9 @@ import (
 	"context"
 	"strings"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
 )
 
 // GetEpisode 读取单集，集不存在和项目不属于用户均返回67001。

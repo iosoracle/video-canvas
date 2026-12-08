@@ -10,12 +10,12 @@ import (
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/pkg/response"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/pkg/response"
+	"lemon/internal/provider"
+	"lemon/internal/service"
 )
 
 const (

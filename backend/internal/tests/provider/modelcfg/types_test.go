@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/provider/modelcfg"
 )
 
 func TestParamSet_保序编解码(t *testing.T) {

@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/model"
-	. "video-canvas/internal/service"
+	"lemon/internal/model"
+	. "lemon/internal/service"
 )
 
 // catEnv 在渠道服务的测试环境上搭一个目录服务：真实的渠道 / 插件 / 模型服务 + 内存仓储。

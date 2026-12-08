@@ -8,12 +8,12 @@ import (
 	"go.uber.org/zap"
 	"golang.org/x/crypto/bcrypt"
 
-	"video-canvas/internal/cache"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/pkg/utils"
-	"video-canvas/internal/repository"
+	"lemon/internal/cache"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/pkg/utils"
+	"lemon/internal/repository"
 )
 
 // UserRepo 是用户服务的数据访问接口（真实实现是 repository.UserRepository）。

@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/repository"
+	. "lemon/internal/service"
 )
 
 // fakeAuditListRepo 是内存版 AuditLogRepo：记录收到的筛选条件，按注入的数据回放。

@@ -11,17 +11,17 @@ import (
 	"testing"
 	"time"
 
-	. "video-canvas/internal/handler"
+	. "lemon/internal/handler"
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
-	"video-canvas/internal/storage"
+	"lemon/internal/config"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
+	"lemon/internal/service"
+	"lemon/internal/storage"
 )
 
 // directLocalStore 是“支持直传的对象存储”的替身：底层用真实的本地目录，额外提供直传、Stat、Range。

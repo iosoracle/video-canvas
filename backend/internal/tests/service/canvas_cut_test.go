@@ -10,12 +10,12 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/videoframe"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/videoframe"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
+	"lemon/internal/service"
 )
 
 type cutCanvases struct{ missing bool }

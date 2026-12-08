@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // 个人中心（/me/*）用到的查询：热力图、积分流水页码分页、头像反查。所有查询都带 user_id 条件（头像反查除外，见其注释）。

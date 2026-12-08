@@ -8,12 +8,12 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	. "video-canvas/internal/middleware"
+	. "lemon/internal/middleware"
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
 )
 
 // adminTestRouter 组装：测试中间件模拟登录（userID 为 0 表示没经过 JWT）→ RequireAdmin → 一个返回 200 的接口。

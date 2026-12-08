@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/h3format"
+	"lemon/internal/h3format"
 )
 
 const sample = "subject_definitions:\n<Subject 1> is a cat in <Picture 1>.\n\nsummary:\n[reference generation] A cat.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - fur.\n\ndetailed_description:\n[Shot 1] The cat yawns.\n\noverall_soundscape:\nRoom tone.\n\nnon_diegetic_music:\nN/A"

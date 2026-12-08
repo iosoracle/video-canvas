@@ -5,12 +5,12 @@ import (
 	"errors"
 	"fmt"
 
-	"video-canvas/internal/drama/script"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/ws"
-	"video-canvas/internal/repository"
+	"lemon/internal/drama/script"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/ws"
+	"lemon/internal/repository"
 )
 
 // GetScript 读取一集的结构化剧本；整部剧还没转成结构时先在事务里转换。

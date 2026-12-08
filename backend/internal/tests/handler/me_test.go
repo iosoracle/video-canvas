@@ -18,16 +18,16 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/cache"
-	. "video-canvas/internal/handler"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/utils"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/router"
-	"video-canvas/internal/service"
-	"video-canvas/internal/storage"
+	"lemon/internal/cache"
+	. "lemon/internal/handler"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/utils"
+	"lemon/internal/repository"
+	"lemon/internal/router"
+	"lemon/internal/service"
+	"lemon/internal/storage"
 )
 
 // 本文件测试 /api/v1/me/* 接口：真实 router（JWTAuth + RequireActive）+ 真实 UserService / MeService + 内存 fake 仓储与存储。

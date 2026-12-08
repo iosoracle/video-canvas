@@ -13,9 +13,9 @@ import (
 	"github.com/riverqueue/river"
 	"github.com/riverqueue/river/rivertype"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider/queue"
+	"lemon/internal/config"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider/queue"
 )
 
 // runLogArgs 是测试用的任务参数：实现 RunArgs，运行编号和用户来自参数。

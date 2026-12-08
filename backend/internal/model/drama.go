@@ -5,7 +5,7 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/pkg/idcodec" //nolint:depguard // 对外 id 用十六进制串，与画布、对话（存量代码）一致
+	"lemon/internal/pkg/idcodec" //nolint:depguard // 对外 id 用十六进制串，与画布、对话（存量代码）一致
 )
 
 // DramaProject 短剧项目，原文保留以支持重新研读。

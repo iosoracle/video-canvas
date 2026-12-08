@@ -15,8 +15,8 @@ import (
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/pkg/logger"
+	"lemon/internal/config"
+	"lemon/internal/pkg/logger"
 )
 
 // setup 把日志写进临时目录里的 app.log / payload.log，返回读取两个文件的函数（读之前先 Close 刷盘）。

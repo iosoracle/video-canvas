@@ -9,10 +9,10 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/storage"
+	"lemon/internal/config"
+	"lemon/internal/model"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/storage"
 )
 
 // ---- 升级导入 ----

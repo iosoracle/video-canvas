@@ -7,7 +7,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // PaymentTx 是支付订单与积分在同一个事务里的 SQL 原语。入账（订单转 credited + 写 recharge 流水 + 加余额）

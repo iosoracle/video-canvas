@@ -9,7 +9,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // StepTx 是环节协议层（绑定、试跑）事务里用到的数据库原语。

@@ -19,7 +19,7 @@ import (
 	"github.com/dop251/goja"
 	"github.com/google/uuid"
 
-	"video-canvas/internal/provider/pluginproto"
+	"lemon/internal/provider/pluginproto"
 )
 
 // bootstrap 在插件代码之前执行：只声明 CommonJS 风格的导出对象和 utils 容器。

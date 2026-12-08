@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/arkasset"
+	"lemon/internal/provider"
+	"lemon/internal/provider/arkasset"
 )
 
 // 本文件测试方舟虚拟人像库客户端：站点判断、请求的 Action / 签名头 / 请求体，以及响应和上游错误的解析。

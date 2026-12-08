@@ -20,7 +20,7 @@ import (
 	"syscall"
 	"time"
 
-	"video-canvas/internal/updater"
+	"lemon/internal/updater"
 )
 
 func main() {

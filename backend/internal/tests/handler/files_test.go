@@ -10,14 +10,14 @@ import (
 	"testing"
 	"time"
 
-	. "video-canvas/internal/handler"
+	. "lemon/internal/handler"
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/service"
-	"video-canvas/internal/storage"
+	"lemon/internal/config"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/service"
+	"lemon/internal/storage"
 )
 
 // fakeFileResolver 实现 handler.FileResolver：按 key 返回预置的结果。

@@ -7,9 +7,9 @@ import (
 	"github.com/riverqueue/river"
 	"go.uber.org/zap"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider"
+	"lemon/internal/model"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider"
 )
 
 // 各种“睡一会再来”的时长。让出 job 用 river.JobSnooze：不消耗重试次数，可以无限次。

@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/llmgateway"
+	"lemon/internal/llmgateway"
 )
 
 // recorder 是测试用观察者：记下每次尝试的记录。

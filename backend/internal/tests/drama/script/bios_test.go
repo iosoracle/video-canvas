@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"testing"
 
-	"video-canvas/internal/drama/script"
+	"lemon/internal/drama/script"
 )
 
 func TestParseBios(t *testing.T) {

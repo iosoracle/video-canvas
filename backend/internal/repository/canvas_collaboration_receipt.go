@@ -8,7 +8,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // CanvasCollaborationReceiptStatus 是操作结果摘要，仅包含对账需要的信息。

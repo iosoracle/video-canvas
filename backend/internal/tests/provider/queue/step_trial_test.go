@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/repository"
 )
 
 // stubTrials 是环节试跑执行器的桩：记录收到的试跑 id；fail 非空时返回它，模拟基础设施错误。

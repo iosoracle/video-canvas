@@ -6,9 +6,9 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/repository"
 )
 
 // AIAuditWriter 是审计日志的写入依赖，由 repository.AIChannelRepository 实现。

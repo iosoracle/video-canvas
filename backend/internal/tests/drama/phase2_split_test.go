@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/drama"
+	"lemon/internal/drama"
 )
 
 // 创作段的内置正文是写法（剧本格式这类内置写法也在这里，用户可以整段换掉），不含 JSON 字段和 Schema。

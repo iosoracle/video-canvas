@@ -8,9 +8,9 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
-	. "video-canvas/internal/repository"
-	"video-canvas/internal/service"
+	"lemon/internal/model"
+	. "lemon/internal/repository"
+	"lemon/internal/service"
 )
 
 // 在本次 UPDATE 提交后立即插入另一笔写入，确定性地覆盖保存与响应之间的并发窗口。

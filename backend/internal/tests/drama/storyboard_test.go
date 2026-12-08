@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/drama"
+	"lemon/internal/drama"
 )
 
 func TestStoryboardStrictOutput(t *testing.T) {

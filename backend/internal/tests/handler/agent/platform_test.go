@@ -13,14 +13,14 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/agent/canvasgraph"
-	. "video-canvas/internal/handler/agent"
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/logger"
-	agentsvc "video-canvas/internal/service/agent"
+	"lemon/internal/agent/canvasgraph"
+	. "lemon/internal/handler/agent"
+	"lemon/internal/llmgateway"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/logger"
+	agentsvc "lemon/internal/service/agent"
 )
 
 // fakePlatform 记录平台 handler 传给业务层的参数。

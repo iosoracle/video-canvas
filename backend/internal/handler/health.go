@@ -9,8 +9,8 @@ import (
 	"github.com/redis/go-redis/v9"
 	"gorm.io/gorm"
 
-	"video-canvas/internal/pkg/response"
-	"video-canvas/pkg/version"
+	"lemon/internal/pkg/response"
+	"lemon/pkg/version"
 )
 
 type HealthHandler struct {

@@ -7,9 +7,9 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider"
 )
 
 // 虚拟人像库配置的长度限制。

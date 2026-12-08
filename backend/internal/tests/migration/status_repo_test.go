@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"video-canvas/internal/migration"
-	"video-canvas/internal/repository"
+	"lemon/internal/migration"
+	"lemon/internal/repository"
 )
 
 func TestMigrationStatusRepository(t *testing.T) {

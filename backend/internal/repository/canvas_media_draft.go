@@ -14,7 +14,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // ErrCanvasMediaDraftStale 表示当前加工产物无法确认。

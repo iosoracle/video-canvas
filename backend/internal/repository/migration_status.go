@@ -5,8 +5,8 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/migration"
-	"video-canvas/internal/model"
+	"lemon/internal/migration"
+	"lemon/internal/model"
 )
 
 // MigrationStatusRepository 读取数据库迁移的执行状态（只读）。

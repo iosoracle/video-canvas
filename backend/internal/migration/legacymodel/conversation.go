@@ -5,7 +5,7 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/pkg/idcodec" //nolint:depguard // 对外 id 用十六进制串，与画布、任务视图（存量代码）一致
+	"lemon/internal/pkg/idcodec" //nolint:depguard // 对外 id 用十六进制串，与画布、任务视图（存量代码）一致
 )
 
 // Conversation 是首页生成的一段对话：一组按时间排列的生成记录。所有对话地位相同，没有特殊的默认对话。

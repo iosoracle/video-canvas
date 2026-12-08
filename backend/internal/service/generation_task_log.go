@@ -6,9 +6,9 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/repository"
 )
 
 // genRunRef 返回生成任务的运行标识：run_id 是界面上的任务编号；由 Agent、营销脚本、短剧片段发起的任务指向发起者。

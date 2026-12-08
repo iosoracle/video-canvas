@@ -5,8 +5,8 @@ import (
 	"sync"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/ws"
+	"lemon/internal/model"
+	"lemon/internal/pkg/ws"
 )
 
 // RecordCanvasReads 与真实仓储一样，读取失败不记录、重复记录幂等。

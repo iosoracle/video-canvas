@@ -7,11 +7,11 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/agent/prompts"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/agent/prompts"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	. "lemon/internal/service/agent"
 )
 
 type dramaFake struct {

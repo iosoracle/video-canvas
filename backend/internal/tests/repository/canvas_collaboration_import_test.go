@@ -10,11 +10,11 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
-	"video-canvas/internal/storage"
+	"lemon/internal/config"
+	"lemon/internal/model"
+	"lemon/internal/repository"
+	"lemon/internal/service"
+	"lemon/internal/storage"
 )
 
 const imageCollaborationFixture = `{"nodes":[{"id":"node","type":"canvas","position":{"x":0,"y":0},"data":{"kind":"image","label":"图片"}}],"edges":[]}`

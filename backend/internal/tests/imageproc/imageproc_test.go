@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	. "video-canvas/internal/imageproc"
+	. "lemon/internal/imageproc"
 
-	"video-canvas/internal/storage"
+	"lemon/internal/storage"
 )
 
 func boolPtr(b bool) *bool { return &b }

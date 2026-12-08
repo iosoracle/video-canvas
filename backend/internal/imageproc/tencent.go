@@ -9,7 +9,7 @@ import (
 
 	cos "github.com/tencentyun/cos-go-sdk-v5"
 
-	"video-canvas/internal/storage"
+	"lemon/internal/storage"
 )
 
 // tencent 适配腾讯云数据万象（COS 桶上的图片处理与视频截帧）。

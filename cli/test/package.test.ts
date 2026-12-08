@@ -24,12 +24,12 @@ const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"))
 };
 
 test("package.json：只经 GitHub Release 分发，标成 private 防止误发到 npm", () => {
-  assert.equal(pkg.name, "video-canvas-cli");
+  assert.equal(pkg.name, "lemon-cli");
   assert.equal(pkg.private, true);
   assert.equal(pkg.publishConfig, undefined);
   assert.equal(pkg.scripts?.prepublishOnly, undefined);
   assert.equal(pkg.license, "MIT");
-  assert.match(pkg.repository?.url ?? "", /zaylora\/video-canvas/);
+  assert.match(pkg.repository?.url ?? "", /iosoracle\/video-canvas/);
   assert.ok(pkg.homepage);
   assert.ok((pkg.keywords ?? []).length > 0);
   assert.match(pkg.engines?.node ?? "", /22\.18/);

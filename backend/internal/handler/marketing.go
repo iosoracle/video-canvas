@@ -3,10 +3,10 @@ package handler
 import (
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/response"
-	"video-canvas/internal/service"
-	"video-canvas/pkg/pagination"
+	"lemon/internal/model"
+	"lemon/internal/pkg/response"
+	"lemon/internal/service"
+	"lemon/pkg/pagination"
 )
 
 // MarketingHandler 是营销工作室的用户端接口：项目与轮次、拆解与脚本编辑、出片、发到画布。

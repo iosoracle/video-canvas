@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/pkg/videoframe"
+	"lemon/internal/pkg/videoframe"
 )
 
 // composeImage 生成一张纯色 PNG。

@@ -9,7 +9,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // RecordCanvasReads 记录已返回详情的节点与快照版本，乱序完成的读取不会降低版本。

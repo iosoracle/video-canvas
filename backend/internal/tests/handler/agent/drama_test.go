@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"testing"
 
-	"video-canvas/internal/pkg/errcode"
+	"lemon/internal/pkg/errcode"
 )
 
 type dramaModePlatform struct {

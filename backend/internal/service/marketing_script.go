@@ -7,13 +7,13 @@ import (
 	"fmt"
 	"strings"
 
-	"video-canvas/internal/marketing"
-	"video-canvas/internal/marketing/format"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/repository"
+	"lemon/internal/marketing"
+	"lemon/internal/marketing/format"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/repository"
 )
 
 // scriptCtx 是处理一份脚本需要的上下文：脚本、所属轮次、项目和轮次设置。

@@ -45,15 +45,15 @@ describe("动作行常量", () => {
 describe("解析 pet.json", () => {
   test("读出 Codex 字段与扩展声明", () => {
     const m = parsePetManifest({
-      id: "xiaojing",
-      displayName: "小镜",
+      id: "xiaoning",
+      displayName: "小柠",
       description: "折耳小黑猫",
       spritesheetPath: "spritesheet.webp",
       extensions: ["sleeping"],
     });
     expect(m).toEqual({
-      id: "xiaojing",
-      displayName: "小镜",
+      id: "xiaoning",
+      displayName: "小柠",
       description: "折耳小黑猫",
       spritesheetPath: "spritesheet.webp",
       extensions: ["sleeping"],

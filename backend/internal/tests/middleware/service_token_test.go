@@ -8,8 +8,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	. "video-canvas/internal/middleware"
-	"video-canvas/internal/pkg/errcode"
+	. "lemon/internal/middleware"
+	"lemon/internal/pkg/errcode"
 )
 
 func serviceTokenRouter(token string) (*gin.Engine, *int) {

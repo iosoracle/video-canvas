@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
 )
 
 // 渠道列表 / options 的 handler 测试：真实 service + 真实 router，覆盖路由、权限、参数校验和响应结构。

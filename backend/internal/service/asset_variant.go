@@ -6,10 +6,10 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/imageproc"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/storage"
+	"lemon/internal/imageproc"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/storage"
 )
 
 const (
@@ -65,7 +65,7 @@ func (s *AssetService) ResolveVariant(ctx context.Context, key, variant string) 
 
 	// 5. 回退：封面没有可回退的原图；缩略图回到原图，并把缓存压短
 	if variant == imageproc.VariantPoster {
-		return nil, errcode.ErrAssetNotFound
+		return s.localPoster(ctx, h, key)
 	}
 	t, err := s.targetOf(ctx, h, key, a)
 	if err != nil {

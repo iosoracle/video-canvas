@@ -9,13 +9,13 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/agent/canvasgraph"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/pkg/ws"
-	"video-canvas/internal/repository"
+	"lemon/internal/agent/canvasgraph"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/pkg/ws"
+	"lemon/internal/repository"
 )
 
 // DramaScriptCanvas 将现有剧本投影成可用于下游引用的文本节点；保存始终走原剧本接口。

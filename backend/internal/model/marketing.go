@@ -5,7 +5,7 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/pkg/idcodec" //nolint:depguard // 对外 id 用十六进制串，与短剧、画布一致
+	"lemon/internal/pkg/idcodec" //nolint:depguard // 对外 id 用十六进制串，与短剧、画布一致
 )
 
 // 营销轮次状态。

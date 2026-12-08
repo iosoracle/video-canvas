@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	. "video-canvas/internal/storage"
+	. "lemon/internal/storage"
 )
 
 // 真桶集成测试：对一家真实的对象存储跑完整链路。默认跳过，设置环境变量后才运行，用来在上线前验证

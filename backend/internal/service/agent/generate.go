@@ -8,12 +8,12 @@ import (
 	"slices"
 	"strconv"
 
-	"video-canvas/internal/agent/canvasgraph"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/agent/canvasgraph"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
 )
 
 // maxGenerateItems 是一次 generate_media 最多申请几个节点。

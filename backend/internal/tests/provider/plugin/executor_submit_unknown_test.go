@@ -14,12 +14,12 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/provider/plugin"
-	"video-canvas/internal/provider/pluginmeta"
-	"video-canvas/internal/provider/pluginrunner"
+	"lemon/internal/model"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/provider/plugin"
+	"lemon/internal/provider/pluginmeta"
+	"lemon/internal/provider/pluginrunner"
 )
 
 // asyncSubmitCode 是一个普通的异步插件：提交返回 JSON，查询返回运行中。

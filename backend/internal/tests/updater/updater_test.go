@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/updater"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/updater"
 )
 
 const token = "test-token"

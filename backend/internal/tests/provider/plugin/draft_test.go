@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/plugin"
-	"video-canvas/internal/provider/pluginrunner"
-	"video-canvas/plugins"
+	"lemon/internal/provider"
+	"lemon/internal/provider/plugin"
+	"lemon/internal/provider/pluginrunner"
+	"lemon/plugins"
 )
 
 func TestDraftChecker_MediaReferences(t *testing.T) {

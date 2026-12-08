@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/provider/modelcfg"
 )
 
 // 渠道不再绑协议：模型 channels[0].protocol = {plugin, version, settings}，非 Agent 模型必须有，Agent 模型不能有。

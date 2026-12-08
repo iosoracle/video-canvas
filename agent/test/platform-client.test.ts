@@ -61,7 +61,7 @@ test("运行上下文：身份字段必须是规范的十进制字符串（数�
   }
 });
 
-test("小镜把大整数协作代数作为精确的 JSON 整数传给 Go", () => {
+test("小柠把大整数协作代数作为精确的 JSON 整数传给 Go", () => {
   const context = { ...rc, collaboration_epoch: "9007199254740993" as const };
   const header = encodeRunContext(context);
   assert.match(
@@ -197,7 +197,7 @@ test("prepare：POST /runs/prepare，请求体 message 和 max_steps；不传请
       json: {
         code: 0,
         data: {
-          system_prompt: "你是小镜",
+          system_prompt: "你是小柠",
           tools: [],
           model: { context_window: 200000, max_tokens: 8192, vision: true },
           harness: { key: "abc" },
@@ -205,7 +205,7 @@ test("prepare：POST /runs/prepare，请求体 message 和 max_steps；不传请
       },
     });
     const r = await p.prepare(rc, { message: "拆分镜", max_steps: 30 });
-    assert.equal(r.system_prompt, "你是小镜");
+    assert.equal(r.system_prompt, "你是小柠");
     assert.deepEqual(f.seen[0].body, { message: "拆分镜", max_steps: 30 });
     await p.prepare(rc);
     assert.deepEqual(f.seen[1].body, {});

@@ -7,9 +7,9 @@ import (
 	"strconv"
 	"strings"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/repository"
 )
 
 type sharedAsset struct {

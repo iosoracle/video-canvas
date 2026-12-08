@@ -3,7 +3,7 @@ package canvasdoc_test
 import (
 	"testing"
 
-	"video-canvas/internal/canvasdoc"
+	"lemon/internal/canvasdoc"
 )
 
 func TestAudioReferenceUses(t *testing.T) {

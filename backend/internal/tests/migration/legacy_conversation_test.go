@@ -3,8 +3,8 @@ package migration_test
 import (
 	"testing"
 
-	. "video-canvas/internal/migration"
-	"video-canvas/internal/migration/legacymodel"
+	. "lemon/internal/migration"
+	"lemon/internal/migration/legacymodel"
 )
 
 // 旧库里 conversations 带 is_default 列和部分唯一索引：迁移后列与索引都没有，原来的「默认创作」变成普通对话。

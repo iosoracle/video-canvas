@@ -7,13 +7,13 @@ import (
 	"strconv"
 	"strings"
 
-	"video-canvas/internal/drama"
+	"lemon/internal/drama"
 
-	"video-canvas/internal/agent/canvasgraph"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/repository"
+	"lemon/internal/agent/canvasgraph"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/repository"
 )
 
 // SyncVideoCanvas 在画布读取和任务变化时按真实任务对账。每次 CAS 重试都重读采用版本和任务。

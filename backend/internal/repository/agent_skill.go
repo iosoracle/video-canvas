@@ -8,7 +8,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // AgentSkillRepository 是导入技能（agent_skills）、技能版本（agent_skill_versions）和导入暂存（agent_skill_imports）的数据访问。

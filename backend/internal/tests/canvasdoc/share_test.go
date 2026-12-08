@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/canvasdoc"
+	"lemon/internal/canvasdoc"
 )
 
 func TestProjectSharedCanvas_RemovesPrivateStateAndRewritesMedia(t *testing.T) {

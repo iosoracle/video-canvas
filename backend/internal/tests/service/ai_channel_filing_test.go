@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider"
-	. "video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider"
+	. "lemon/internal/service"
 )
 
 type filingGroupReaderFunc func(context.Context, provider.FilingTarget) (provider.FilingGroup, error)

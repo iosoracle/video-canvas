@@ -5,7 +5,7 @@ import { installDom } from "@/tests/helpers/dom";
 import { ApiError } from "@/utils/requests/request";
 import service from "@/utils/requests/service";
 
-test("小镜建议冲突后重新比较，以新版本提交同一条建议", async () => {
+test("小柠建议冲突后重新比较，以新版本提交同一条建议", async () => {
   const dom = await installDom();
   const { CollaborationAgentSuggestions } =
     await import("@/pages/canvas/collaboration-agent-suggestions");

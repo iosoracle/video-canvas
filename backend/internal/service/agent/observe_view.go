@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
 )
 
 // RunExportView 是一次运行的结构化导出：本地 CLI 存成 .json，工具参数和结果完整保留（Markdown 里每段只留 2KB）。

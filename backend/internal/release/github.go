@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 const (

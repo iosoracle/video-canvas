@@ -10,12 +10,12 @@ import (
 
 	"golang.org/x/sync/errgroup"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
-	"video-canvas/internal/storage"
+	"lemon/internal/config"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
+	"lemon/internal/service"
+	"lemon/internal/storage"
 )
 
 func TestCanvasCollaborationLibraryCopy(t *testing.T) {

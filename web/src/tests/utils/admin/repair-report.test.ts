@@ -171,7 +171,7 @@ describe("buildUploadRepairReport：上传预检", () => {
 
   test("开头说明就是约定的那句话", () => {
     expect(REPAIR_INTRO).toBe(
-      "我的 video-canvas 协议插件出错了，请按插件契约修复，输出完整的 .js 文件（版本号不用改，上传时会自动递增）。",
+      "我的 lemon 协议插件出错了，请按插件契约修复，输出完整的 .js 文件（版本号不用改，上传时会自动递增）。",
     );
   });
 

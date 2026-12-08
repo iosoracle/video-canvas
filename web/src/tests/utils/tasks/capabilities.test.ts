@@ -563,3 +563,41 @@ describe("参考素材的共用规则（画布参考卡和首页输入卡片都�
     expect(refUploadError(spec, "image", small, 1)).toBeNull();
   });
 });
+
+/** 只开放图片引用的文生+图生视频模型（mio-Berry1.0 这类）：二元能力，自动切换 */
+const binaryVideo = (): Capabilities => ({
+  ops: ["t2v", "i2v", "omni"],
+  refs: {
+    image: { on: true, max: 10, max_mb: 10 },
+    audio: { on: false, max: 0, max_mb: 15 },
+    video: { on: false, max: 0, max_mb: 100 },
+  },
+  prompt: { max_length: 20000 },
+  params: {},
+});
+
+describe("视频模型文生/图生自动切换", () => {
+  test("只开放图片引用的文生+图生视频模型算自动切换；开了音频/视频引用的不算（omni 有意义）", () => {
+    expect(isAutoOp(binaryVideo())).toBe(true);
+    expect(isAutoOp(video())).toBe(false);
+  });
+
+  test("没图是文生视频，加了图自动转图生视频，不看节点存的 op", () => {
+    expect(currentOp(binaryVideo(), {})).toBe("t2v");
+    expect(currentOp(binaryVideo(), {}, true)).toBe("i2v");
+    expect(currentOp(binaryVideo(), { op: "t2v" }, true)).toBe("i2v");
+  });
+
+  test("文生状态下也摆出参考图入口（refPanelOp 恒按图生视频算）", () => {
+    expect(refPanelOp(binaryVideo(), "t2v")).toBe("i2v");
+    expect(refKindsOf(binaryVideo(), refPanelOp(binaryVideo(), "t2v"))).toEqual(["image"]);
+  });
+
+  test("加了参考图提交：自动用图生视频，图片进 input，不再报「不接收图片参考」", () => {
+    const built = buildTaskInput(binaryVideo(), { prompt: "x", images: ["3"] });
+    expect(built.input.op).toBe("i2v");
+    expect(built.input.images).toEqual([3]);
+    expect(built.errors.images).toBeUndefined();
+  });
+});
+

@@ -11,12 +11,12 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	. "video-canvas/internal/repository"
-	agentsvc "video-canvas/internal/service/agent"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	. "lemon/internal/repository"
+	agentsvc "lemon/internal/service/agent"
 )
 
 // 真实模型验证（默认跳过，不进 CI）：全栈环境（真实 Agent 子进程 + Go 平台 API + PostgreSQL）里把上游换成真实的 OpenAI 兼容渠道，

@@ -3,10 +3,10 @@ package handler
 import (
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/response"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/pkg/response"
+	"lemon/internal/provider"
+	"lemon/internal/service"
 )
 
 // AdminChannelHandler 是渠道的管理接口：列表 / 详情 / 拉取与导入模型（admin 可用），创建 / 更新 / 设 Key / 设 Secret Key / 排序 /

@@ -4,8 +4,8 @@ import (
 	"context"
 	"errors"
 
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
 )
 
 // prechecker 把 runner 的预检接口包装成 provider.Prechecker，service 不必认识线协议。

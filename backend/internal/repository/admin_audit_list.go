@@ -6,7 +6,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // 后台「操作审计」的合并查询：admin_audit_logs 与 ai_audit_logs 各自的主键空间不同，

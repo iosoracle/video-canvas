@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"slices"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 const collaborationDirectorAction = "director-object"

@@ -6,7 +6,7 @@ import (
 	"net"
 	"testing"
 
-	"video-canvas/internal/provider/netguard"
+	"lemon/internal/provider/netguard"
 )
 
 // TestConfig_CheckHost 覆盖 SMTP 等非 HTTP 出站目标的主机校验：字面量 IP 与 DNS 解析后的 IP 都不能落在内网 / 回环 / 链路本地。

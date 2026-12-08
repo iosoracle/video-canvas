@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	. "video-canvas/internal/provider/worker"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	. "lemon/internal/provider/worker"
 )
 
 // ---------------------------------------------------------------------------

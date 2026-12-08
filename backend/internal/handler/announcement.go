@@ -3,9 +3,9 @@ package handler
 import (
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/response"
-	"video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/pkg/response"
+	"lemon/internal/service"
 )
 
 // announcementPublicCacheControl 是公开接口的缓存头：只让浏览器缓存 60 秒（private：接口需要登录，不给 CDN 缓存），

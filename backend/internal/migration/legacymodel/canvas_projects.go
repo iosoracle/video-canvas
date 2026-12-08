@@ -6,7 +6,7 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/pkg/idcodec"
+	"lemon/internal/pkg/idcodec"
 )
 
 // CanvasProject 画布主表，完整画布内容整体存放在 PayloadJSON 中。

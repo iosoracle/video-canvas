@@ -4,9 +4,9 @@ import (
 	"context"
 	"errors"
 
-	"video-canvas/internal/agent/canvasgraph"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
+	"lemon/internal/agent/canvasgraph"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
 )
 
 // PreviewDramaLayout 根据编辑器当前的几何和短剧归属计算分组。仅返回位置补丁，

@@ -9,11 +9,11 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/ws"
-	"video-canvas/internal/repository"
-	"video-canvas/pkg/pagination"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/ws"
+	"lemon/internal/repository"
+	"lemon/pkg/pagination"
 )
 
 type CanvasProjectRepo interface {

@@ -12,11 +12,11 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/response"
-	"video-canvas/internal/pkg/ws"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/response"
+	"lemon/internal/pkg/ws"
 )
 
 // River UI 的会话 cookie 参数。

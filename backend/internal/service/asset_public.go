@@ -9,10 +9,10 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/pkg/outbound"
-	"video-canvas/internal/provider"
+	"lemon/internal/model"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/pkg/outbound"
+	"lemon/internal/provider"
 )
 
 // publicAssetTimeout 是按公网地址取官方音色内容的整体超时；音色都是几百 KB 的短音频。

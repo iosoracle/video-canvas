@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/llmgateway"
+	"lemon/internal/llmgateway"
 )
 
 // piBody 是 pi 的 openai-completions 提供方实际会发来的请求体（含我们不想放行的字段）。

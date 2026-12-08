@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/service/dramasegmentfake"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/service/dramasegmentfake"
 )
 
 // timelineRepo 集10有两个片段：01 采用了结果 101（15 秒，另有 12 秒的 102），02 还没采用；

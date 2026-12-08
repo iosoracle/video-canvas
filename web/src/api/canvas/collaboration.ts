@@ -230,7 +230,7 @@ export type CanvasAgentSuggestion = {
   fields: { recordId: string; field: string; current: unknown; proposed: unknown }[];
 };
 
-/** 读取当前用户在协作会话内待处理的小镜建议。 */
+/** 读取当前用户在协作会话内待处理的小柠建议。 */
 export function listCanvasAgentSuggestions(id: string, epoch: CanvasVersion, signal: AbortSignal) {
   return service.get<CanvasAgentSuggestion[]>(
     `${path(id)}/agent-suggestions`,

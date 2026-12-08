@@ -7,7 +7,7 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/pkg/idcodec"
+	"lemon/internal/pkg/idcodec"
 )
 
 // 任务状态。终态：succeeded / failed / canceled / expired。

@@ -1,4 +1,4 @@
-# video-canvas 开发目录说明
+# lemon 开发目录说明
 
 这是仓库给 Claude、Codex 和其他编码助手使用的入口。全项目的开发逻辑、目录职责、TDD 约定和命令见 [`AGENTS.md`](AGENTS.md)；请先读它，再按目标目录读取更具体的规则。
 
@@ -20,7 +20,7 @@
 
 - 先读项目现状和相关测试，再动手改文件。不要假设 Vite 模板 README 代表本项目的真实架构，真实入口以根 README、后端 README、代码和 CI 为准。
 - 对功能、修复、行为变化和重构，先写能复现需求或 bug 的失败测试，再实现，再重构。测试覆盖用户可观察行为、边界和业务错误。
-- **产品逻辑变更时同步更新小镜知识库**。功能、流程、权限、配置、默认值或数量上限变化时，在同一提交里更新小镜受影响的系统提示词（`backend/internal/agent/prompts/`）、内置技能（`backend/internal/agent/skills/`）、工具说明（`backend/internal/service/agent/tool_decls.json`）及对应示例和测试。涉及后台导入的技能时，同步更新技能源文件，并在代码发布时更新后台启用的版本。代码已定义的规则优先直接注入小镜上下文，避免重复维护。
+- **产品逻辑变更时同步更新小柠知识库**。功能、流程、权限、配置、默认值或数量上限变化时，在同一提交里更新小柠受影响的系统提示词（`backend/internal/agent/prompts/`）、内置技能（`backend/internal/agent/skills/`）、工具说明（`backend/internal/service/agent/tool_decls.json`）及对应示例和测试。涉及后台导入的技能时，同步更新技能源文件，并在代码发布时更新后台启用的版本。代码已定义的规则优先直接注入小柠上下文，避免重复维护。
 - 后端测试放 `backend/internal/tests/`，前端测试放 `web/src/tests/`。先跑定向测试，再跑受影响目录的完整检查；异步测试采用轮询与超时。
 - 不覆盖或回退用户已有的未提交改动。修改前查看 `git status`，只编辑当前任务需要的文件。
 - 不把密钥、令牌、真实数据库连接串或生成的运行时数据写入仓库。
@@ -37,7 +37,7 @@ CI 经常因为格式 / lint 挂掉返工，下面几条是硬约束：
 - 写 Go 就按 golangci 限额写：函数 ≤ 80 行、≤ 50 条语句、认知复杂度 ≤ 20；超了就拆函数，不加 `//nolint` 糊过去。
 - 本机 `BUN_OPTIONS` 带 `--preload` 时 `bun run <脚本>` 会只打印帮助并返回 0（假通过），在 `web/` 下跑脚本前先 `unset BUN_OPTIONS`（PowerShell：`$env:BUN_OPTIONS=''`）。
 - 完整流程和常见报错修法见 `.claude/skills/ci-check/SKILL.md`（Codex 直接读该文件）。
-- **版本日志发版时统一整理**：开发时不改 `CHANGELOG.md`。PR 标题按提交信息格式写清楚，用户能感受到的变化写进 PR 描述的「用户能感受到的变化」；发版时由 `video-canvas-release` 技能据此起草日志，维护者确认后写入。规则见 `CONTRIBUTING.md`「版本日志」。
+- **版本日志发版时统一整理**：开发时不改 `CHANGELOG.md`。PR 标题按提交信息格式写清楚，用户能感受到的变化写进 PR 描述的「用户能感受到的变化」；发版时由 `lemon-release` 技能据此起草日志，维护者确认后写入。规则见 `CONTRIBUTING.md`「版本日志」。
 
 ## 线上 Agent 观测
 
@@ -48,7 +48,7 @@ CI 经常因为格式 / lint 挂掉返工，下面几条是硬约束：
 
 - 仓库根目录 `agent/` 是画布 Agent 服务（TypeScript，Pi Durable + SQLite，独立常驻，零渠道密钥）：会话、运行、审批、事件都在它里面，前端的 Agent 接口由 Go 校验登录态后反向代理过去（`backend/internal/handler/agent/proxy.go`），Go 通过平台 API（`/internal/platform/v1/*`，服务令牌鉴权）提供画布读写、模型代理和计费、生成任务、素材；Go 侧的 Agent 逻辑在 `backend/internal/agent/`、`backend/internal/service/agent/` 和 `backend/internal/handler/agent/`。改动在 `agent/` 下依次跑 `npm run typecheck`、`npm test`、`npm run build`；开发时用 `npm run serve`（Node 22.19+ 的类型剥离，不用先构建，环境变量见 `src/serve.ts` 头部注释），部署镜像里只有 `npm run build` 生成的 `dist/`（`agent/Dockerfile`）。设计与进度见 `docs/design/Agent服务拆分/`，部署、升级备份和恢复见 `docs/docker-production.md`「Agent 服务」。源码只能用「可擦除」的 TS 语法（不用 enum、namespace、参数属性），`tsc` 已通过 `erasableSyntaxOnly` 检查。
 
-- 仓库根目录 `cli/` 是命令行工具（TypeScript，Node >= 22.18，命令名 `video-canvas-cli` / `vc`，经 GitHub Release 分发，不发布到 npm 仓库）：用设备码在网页确认一次登录，之后读写画布、提交生成任务、节点级编辑（`POST /canvas/:id/ops`）；`--json` 输出单行结构化结果供脚本和终端 Agent 解析。后端提供设备授权（`/auth/cli/*`）、业务接口和一键安装脚本（`GET /api/v1/cli/install.sh|.ps1`，内嵌在 `backend/internal/cliinstall/` 的固定文本，不读请求头），不托管安装包。改动在 `cli/` 下依次跑 `npm run format:check`、`npm run lint`、`npm run typecheck`、`npm test`（带 pretest 构建）、`npm run build`，CI 的 cli 任务与之相同。CLI 有独立版本号（`cli/package.json`），与站点版本无关：推 `v*` tag 时 `release-docker.yml` 的 `pack-cli` 任务用 `npm pack` 打包，`release` 任务把 `video-canvas-cli.tgz`、`.tgz.sha256` 和清单 `video-canvas-cli.json` 挂到该 Release 上（文件名固定，`releases/latest/download/…` 永远指向最新一版）。一键安装脚本先校验 sha256 再 `npm i -g` 本地包，最后 `vc skill install`；改脚本时提示文字里的变量写成 `${VAR}`（UTF-8 locale 下 `$VAR）` 会报 unbound variable）。CLI 的升级提示按清单里的 version 判断，所以 CLI 有改动要让用户看到升级提示时，在同一个 PR 里改 `cli/package.json` 的 version。
+- 仓库根目录 `cli/` 是命令行工具（TypeScript，Node >= 22.18，命令名 `lemon-cli` / `vc`，经 GitHub Release 分发，不发布到 npm 仓库）：用设备码在网页确认一次登录，之后读写画布、提交生成任务、节点级编辑（`POST /canvas/:id/ops`）；`--json` 输出单行结构化结果供脚本和终端 Agent 解析。后端提供设备授权（`/auth/cli/*`）、业务接口和一键安装脚本（`GET /api/v1/cli/install.sh|.ps1`，内嵌在 `backend/internal/cliinstall/` 的固定文本，不读请求头），不托管安装包。改动在 `cli/` 下依次跑 `npm run format:check`、`npm run lint`、`npm run typecheck`、`npm test`（带 pretest 构建）、`npm run build`，CI 的 cli 任务与之相同。CLI 有独立版本号（`cli/package.json`），与站点版本无关：推 `v*` tag 时 `release-docker.yml` 的 `pack-cli` 任务用 `npm pack` 打包，`release` 任务把 `lemon-cli.tgz`、`.tgz.sha256` 和清单 `lemon-cli.json` 挂到该 Release 上（文件名固定，`releases/latest/download/…` 永远指向最新一版）。一键安装脚本先校验 sha256 再 `npm i -g` 本地包，最后 `vc skill install`；改脚本时提示文字里的变量写成 `${VAR}`（UTF-8 locale 下 `$VAR）` 会报 unbound variable）。CLI 的升级提示按清单里的 version 判断，所以 CLI 有改动要让用户看到升级提示时，在同一个 PR 里改 `cli/package.json` 的 version。
 - 产品是 React 无限画布 + Go API 的 AI 视频创作应用。
 - 后端链路为 `router → middleware → handler → service → repository/cache`，异步生成经 worker 和 JS plugin-runner 调用模型供应商。
 - 前端通过 HTTP 请求读写资源，通过 WebSocket 接收任务状态，并用任务对账恢复断线期间的更新。

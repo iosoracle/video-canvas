@@ -57,6 +57,8 @@
   --color-sheen: var(--sheen);
   --color-beam: var(--beam);
   --color-beam-bright: var(--beam-bright);
+  --color-lemon: var(--lemon);
+  --color-lemon-deep: var(--lemon-deep);
   --color-stage: var(--stage);
   --color-on-stage: var(--on-stage);
   --color-on-stage-muted: var(--on-stage-muted);
@@ -126,7 +128,7 @@
   --chrome-border: oklch(0 0 0 / 0.08);
   --chrome-hover: oklch(0 0 0 / 0.05);
   --node-ring: oklch(0.2 0 0 / 0.85);
-  --credit: oklch(0.72 0.15 75);
+  --credit: oklch(0.72 0.15 92);
   /* 节点预设 chip 和选中标记（设计稿 6.13） */
   --preset: oklch(0.55 0.2 295);
   --status-running: oklch(0.58 0.15 250);
@@ -136,10 +138,13 @@
   /* 浮层投影（Agent 浮窗等）：近处一层浅的、远处一层柔和的；浅色主题下更轻 */
   --elevation-near: oklch(0 0 0 / 0.06);
   --elevation-far: oklch(0 0 0 / 0.18);
-  /* 品牌「连镜」：Logo 镜间光的琥珀光束。beam 跟随主题（浅底用深琥珀），
+  /* 品牌「Lemon」：Logo 柠檬果肉的柠檬黄。beam 跟随主题（浅底用深柠檬黄），
      beam-bright 给永远偏暗的底用（登录页舞台），两个主题取同一个值 */
-  --beam: oklch(0.62 0.16 55);
-  --beam-bright: oklch(0.78 0.15 70);
+  --beam: oklch(0.64 0.14 95);
+  --beam-bright: oklch(0.877 0.175 92.6);
+  /* Lemon 品牌绿（字标字母色）：lemon 亮档给深色底和深色主按钮，lemon-deep 深档给浅色底的主按钮 */
+  --lemon: oklch(0.849 0.207 128.8);
+  --lemon-deep: oklch(0.6 0.15 128.8);
   /* 登录页舞台：压在视频上的元素。视频永远偏暗，所以深浅主题取同一组值 */
   --stage: oklch(0.13 0 0);
   --on-stage: oklch(0.985 0 0);
@@ -148,8 +153,8 @@
   --stage-glass-border: oklch(1 0 0 / 0.2);
   --stage-scrim-edge: oklch(0 0 0 / 0.55);
   --stage-scrim-center: oklch(0 0 0 / 0.32);
-  --stage-glow-a: oklch(0.45 0.12 270 / 0.55);
-  --stage-glow-b: oklch(0.4 0.1 330 / 0.4);
+  --stage-glow-a: oklch(0.5 0.15 128.8 / 0.55);
+  --stage-glow-b: oklch(0.45 0.1 92.6 / 0.4);
   /* 首页卡片封面底部的渐变遮罩：上面压白字，深浅主题都要深色才看得清 */
   --cover-scrim: oklch(0 0 0 / 0.62);
   /* 节点内容加载占位的扫光高光 */
@@ -214,7 +219,7 @@
   --chrome-border: oklch(1 0 0 / 0.08);
   --chrome-hover: oklch(1 0 0 / 0.07);
   --node-ring: oklch(1 0 0 / 0.72);
-  --credit: oklch(0.82 0.15 85);
+  --credit: oklch(0.82 0.16 92);
   --preset: oklch(0.6 0.19 295);
   --status-running: oklch(0.75 0.12 240);
   --status-success: oklch(0.75 0.15 155);
@@ -222,8 +227,8 @@
   --edge: oklch(1 0 0 / 0.28);
   --elevation-near: oklch(0 0 0 / 0.1);
   --elevation-far: oklch(0 0 0 / 0.42);
-  --beam: oklch(0.78 0.15 70);
-  --beam-bright: oklch(0.78 0.15 70);
+  --beam: oklch(0.877 0.175 92.6);
+  --beam-bright: oklch(0.877 0.175 92.6);
   --stage: oklch(0.13 0 0);
   --on-stage: oklch(0.985 0 0);
   --on-stage-muted: oklch(1 0 0 / 0.68);
@@ -231,8 +236,8 @@
   --stage-glass-border: oklch(1 0 0 / 0.2);
   --stage-scrim-edge: oklch(0 0 0 / 0.55);
   --stage-scrim-center: oklch(0 0 0 / 0.32);
-  --stage-glow-a: oklch(0.45 0.12 270 / 0.55);
-  --stage-glow-b: oklch(0.4 0.1 330 / 0.4);
+  --stage-glow-a: oklch(0.5 0.15 128.8 / 0.55);
+  --stage-glow-b: oklch(0.45 0.1 92.6 / 0.4);
   --cover-scrim: oklch(0 0 0 / 0.7);
   --sheen: oklch(1 0 0 / 0.09);
   --cover-foreground: oklch(0.985 0 0);
@@ -301,7 +306,7 @@
 /*
  * 短剧工作台主题（设计：docs/design/短剧工作室/短剧工作室原型-v2.html）。
  * 只作用在挂了 .drama-theme 的工作台根节点内：覆盖 shadcn 的语义变量，里面的按钮、弹窗、下拉
- * 不用逐个改就跟着换成「暗房片场」——暖黑底 + 钨丝灯琥珀。强调色只有一个（--primary 即琥珀）。
+ * 不用逐个改就跟着换成「暗房片场」——暖黑底 + 柠檬绿。强调色只有一个（--primary 即 Lemon 品牌绿）。
  * 浅色是 .drama-theme 本身，深色是 .dark .drama-theme；站点的明暗开关照常生效。
  */
 .drama-theme {
@@ -311,7 +316,7 @@
   --card-foreground: oklch(0.22 0.01 85);
   --popover: oklch(0.985 0.004 85);
   --popover-foreground: oklch(0.22 0.01 85);
-  --primary: oklch(0.67 0.14 78);
+  --primary: var(--lemon-deep);
   --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.92 0.008 85);
   --secondary-foreground: oklch(0.22 0.01 85);
@@ -322,7 +327,7 @@
   --destructive: oklch(0.58 0.2 28);
   --border: oklch(0.22 0.02 85 / 0.1);
   --input: oklch(0.22 0.02 85 / 0.16);
-  --ring: oklch(0.67 0.14 78);
+  --ring: var(--lemon-deep);
   --sidebar: oklch(0.95 0.007 85);
   --sidebar-foreground: oklch(0.22 0.01 85);
   --sidebar-accent: oklch(0.92 0.008 85);
@@ -333,9 +338,9 @@
   --chrome: oklch(0.95 0.007 85 / 0.78);
   --chrome-border: oklch(0.22 0.02 85 / 0.1);
   --chrome-hover: oklch(0.22 0.02 85 / 0.06);
-  --status-running: oklch(0.67 0.14 78);
+  --status-running: oklch(0.64 0.14 95);
   --status-success: oklch(0.6 0.13 160);
-  --status-warning: oklch(0.67 0.14 78);
+  --status-warning: oklch(0.64 0.14 95);
   --info: oklch(0.55 0.17 265);
   --paper: oklch(0.99 0.006 90);
   --paper-foreground: oklch(0.26 0.012 85);
@@ -348,7 +353,7 @@
   --card-foreground: oklch(0.955 0.008 85);
   --popover: oklch(0.225 0.006 286);
   --popover-foreground: oklch(0.955 0.008 85);
-  --primary: oklch(0.81 0.15 82);
+  --primary: var(--lemon);
   --primary-foreground: oklch(0.2 0.03 85);
   --secondary: oklch(0.275 0.01 286);
   --secondary-foreground: oklch(0.955 0.008 85);
@@ -359,7 +364,7 @@
   --destructive: oklch(0.68 0.2 28);
   --border: oklch(1 0 0 / 0.08);
   --input: oklch(1 0 0 / 0.13);
-  --ring: oklch(0.81 0.15 82);
+  --ring: var(--lemon);
   --sidebar: oklch(0.145 0.002 286);
   --sidebar-foreground: oklch(0.955 0.008 85);
   --sidebar-accent: oklch(0.275 0.01 286);
@@ -370,9 +375,9 @@
   --chrome: oklch(0.145 0.002 286 / 0.72);
   --chrome-border: oklch(1 0 0 / 0.08);
   --chrome-hover: oklch(1 0 0 / 0.06);
-  --status-running: oklch(0.81 0.15 82);
+  --status-running: oklch(0.877 0.175 92.6);
   --status-success: oklch(0.8 0.15 160);
-  --status-warning: oklch(0.81 0.15 82);
+  --status-warning: oklch(0.877 0.175 92.6);
   --info: oklch(0.76 0.12 265);
   --paper: oklch(0.19 0.004 286);
   --paper-foreground: oklch(0.925 0.01 85);
@@ -403,7 +408,7 @@
   --xy-edge-stroke: var(--edge);
   --xy-minimap-background-color: var(--chrome);
   --xy-minimap-mask-background-color: color-mix(in oklch, var(--canvas-bg) 60%, transparent);
-  /* 连线选中、流光都用品牌琥珀光束色，和 Logo、首页「生成」同一档 */
+  /* 连线选中、流光都用品牌柠檬黄，和 Logo、首页「生成」同一档 */
   --edge-shape-color: var(--beam);
   --xy-controls-button-background-color: var(--card);
   --xy-controls-button-background-color-hover: var(--accent);
@@ -623,40 +628,27 @@ html:has([data-shell="home"]) {
 .canvas-loader[data-leaving] .canvas-loader-focus {
   animation: canvas-focus-out 0.32s cubic-bezier(0.4, 0, 1, 1) both;
 }
-/* 连镜 Logo 的加载动画「开镜 · 对焦 · 光铺开」（docs/design/品牌Logo）：
-   Logo 拆成光晕、左弧、右弧、光束四层（<Logo animated />），每层是独立的盒子，只动 transform / opacity。
-   进场放完（0.9s，和 FocusLoader 的 MIN_SHOW_MS 对齐）接着循环「对焦」，两段写在同一条 animation 里，不靠 JS 切状态。 */
+/* Lemon Logo 的加载动画「结果 · 呼吸 · 散开」：
+   Logo 拆成光晕、果肉两层（<Logo animated />），每层是独立的盒子，只动 transform / opacity。
+   进场放完（0.9s，和 FocusLoader 的 MIN_SHOW_MS 对齐）接着循环「呼吸」，两段写在同一条 animation 里，不靠 JS 切状态。 */
 .logo-anim [data-part="glow"] > svg {
   opacity: 0;
 }
-.canvas-loader .logo-anim [data-part="left"] > svg {
+.canvas-loader .logo-anim [data-part="lemon"] > svg {
   animation:
-    logo-anim-left-in 0.9s cubic-bezier(0.2, 0, 0, 1) both,
-    logo-anim-left-focus 1.6s ease-in-out 0.9s infinite;
-}
-.canvas-loader .logo-anim [data-part="right"] > svg {
-  animation:
-    logo-anim-right-in 0.9s cubic-bezier(0.2, 0, 0, 1) both,
-    logo-anim-right-focus 1.6s ease-in-out 0.9s infinite;
-}
-.canvas-loader .logo-anim [data-part="beam"] > svg {
-  animation:
-    logo-anim-beam-in 0.75s cubic-bezier(0.2, 0, 0, 1) 0.15s both,
-    logo-anim-beam-focus 1.6s ease-in-out 0.9s infinite;
+    logo-anim-lemon-in 0.9s cubic-bezier(0.2, 0, 0, 1) both,
+    logo-anim-lemon-focus 1.6s ease-in-out 0.9s infinite;
 }
 .canvas-loader .logo-anim [data-part="glow"] > svg {
   animation: logo-anim-glow 1.6s ease-in-out 0.9s infinite;
 }
-/* 退场「光铺开」：两弧向外散开，光横向铺开，整层随后按 canvas-loader-out 淡出。
-   退场写在外层 span 上，里面的对焦循环照跑、transform 叠加，不会先跳回原位再散开 */
-.canvas-loader[data-leaving] .logo-anim [data-part="left"] {
-  animation: logo-anim-left-out 0.32s cubic-bezier(0.4, 0, 1, 1) both;
+/* 退场「散开」：果肉放大淡出，光晕跟着铺开，整层随后按 canvas-loader-out 淡出。
+   退场写在外层 span 上，里面的呼吸循环照跑、transform 叠加，不会先跳回原位再散开 */
+.canvas-loader[data-leaving] .logo-anim [data-part="lemon"] {
+  animation: logo-anim-lemon-out 0.32s cubic-bezier(0.4, 0, 1, 1) both;
 }
-.canvas-loader[data-leaving] .logo-anim [data-part="right"] {
-  animation: logo-anim-right-out 0.32s cubic-bezier(0.4, 0, 1, 1) both;
-}
-.canvas-loader[data-leaving] .logo-anim :is([data-part="beam"], [data-part="glow"]) {
-  animation: logo-anim-beam-out 0.36s cubic-bezier(0.4, 0, 1, 1) both;
+.canvas-loader[data-leaving] .logo-anim [data-part="glow"] {
+  animation: logo-anim-glow-out 0.36s cubic-bezier(0.4, 0, 1, 1) both;
 }
 /* 分镜表拆分镜的不确定进度条：宽 1/3 的亮条在轨道里左右往返 */
 @keyframes storyboard-split-sweep {
@@ -668,47 +660,19 @@ html:has([data-shell="home"]) {
   }
 }
 
-@keyframes logo-anim-left-in {
+@keyframes logo-anim-lemon-in {
   from {
     opacity: 0;
-    transform: translateX(14%);
-  }
-  40% {
-    opacity: 1;
-  }
-}
-@keyframes logo-anim-right-in {
-  from {
-    opacity: 0;
-    transform: translateX(-14%);
-  }
-  40% {
-    opacity: 1;
-  }
-}
-@keyframes logo-anim-beam-in {
-  from {
-    opacity: 0;
-    transform: scale(0.6, 0.05);
+    transform: scale(0.55);
   }
   55% {
     opacity: 1;
-    transform: scale(1, 1.1);
+    transform: scale(1.06);
   }
 }
-@keyframes logo-anim-left-focus {
+@keyframes logo-anim-lemon-focus {
   50% {
-    transform: translateX(4%);
-  }
-}
-@keyframes logo-anim-right-focus {
-  50% {
-    transform: translateX(-4%);
-  }
-}
-@keyframes logo-anim-beam-focus {
-  50% {
-    transform: scaleY(1.06);
+    transform: scale(1.035);
   }
 }
 @keyframes logo-anim-glow {
@@ -716,25 +680,19 @@ html:has([data-shell="home"]) {
     opacity: 0.7;
   }
 }
-@keyframes logo-anim-left-out {
+@keyframes logo-anim-lemon-out {
   to {
     opacity: 0;
-    transform: translateX(-24%);
+    transform: scale(1.5);
   }
 }
-@keyframes logo-anim-right-out {
-  to {
-    opacity: 0;
-    transform: translateX(24%);
-  }
-}
-@keyframes logo-anim-beam-out {
+@keyframes logo-anim-glow-out {
   40% {
     opacity: 1;
   }
   to {
     opacity: 0;
-    transform: scale(4, 1.4);
+    transform: scale(2.2);
   }
 }
 /* 加载占位的扫光：只动 transform，合成线程跑。
@@ -1096,7 +1054,7 @@ html:has([data-shell="home"]) {
    不加颜色 token：层次靠 1px 顶部内高光（--sheen）、近 + 远两层投影（--elevation-*）、极淡的品牌渐变。
    这几样组合写成工具类，各组件复用，不在组件里拼长串 shadow-[…]。 */
 
-/* 品牌光球的渐变（设计稿 6.12）：「连镜」的琥珀光，加载占位、嵌入式助手和状态行小圆点共用 */
+/* 品牌光球的渐变（设计稿 6.12）：「Lemon」的柠檬黄光，加载占位、嵌入式助手和状态行小圆点共用 */
 @utility agent-orb {
   background: radial-gradient(
     circle at 35% 30%,
@@ -1250,14 +1208,11 @@ html:has([data-shell="home"]) {
 
 /*
  * 首页公告：顶栏正中悬浮的清透胶囊（设计：docs/design/公告/公告.md §13 v5）。
- * 材质和右上角「主题 | 积分」那颗 ChromePill 一样，唯一的彩色是前面的主题黄小圆点（取自 .drama-theme 的琥珀色）。
+ * 材质和右上角「主题 | 积分」那颗 ChromePill 一样，唯一的彩色是前面的主题黄小圆点（品牌柠檬黄，跟 --beam 同档）。
  * 不占布局：挂在顶栏里绝对定位，跟着吸顶顶栏一直可见。
  */
 :root {
-  --announcement-dot: oklch(0.67 0.14 78);
-}
-.dark {
-  --announcement-dot: oklch(0.81 0.15 82);
+  --announcement-dot: var(--beam);
 }
 /* 资产页滚动后会把收起的工具条挂到顶栏正中，这时让出位置，不叠在一起 */
 [data-slot="site-header"]:has(#site-header-center > *) .announcement-float {

@@ -6,8 +6,8 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"video-canvas/internal/marketing"
-	"video-canvas/internal/marketing/format"
+	"lemon/internal/marketing"
+	"lemon/internal/marketing/format"
 )
 
 // repeatScene 生成不含标点的长画面描述，方便按字符数判断截断。

@@ -5,7 +5,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // PendingNotices 读取仍可重放且尚未确认派发的协作版本。

@@ -7,12 +7,12 @@ import (
 	"strings"
 	"testing"
 
-	. "video-canvas/internal/repository"
+	. "lemon/internal/repository"
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/canvasdoc"
-	"video-canvas/internal/model"
+	"lemon/internal/canvasdoc"
+	"lemon/internal/model"
 )
 
 func TestAssetRepository_DeleteOwnedCleansLibraryAndAudioAvailabilityScopesUsers(t *testing.T) {

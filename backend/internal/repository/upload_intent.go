@@ -6,7 +6,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // UploadIntentRepository 浏览器直传上传意图的数据访问。

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/agent/canvasgraph"
+	"lemon/internal/agent/canvasgraph"
 )
 
 // 这两个用例读与前端共用的 fixture（web/src/tests/utils/canvas/agent-graph-fixture.test.ts 读同一份），

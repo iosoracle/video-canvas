@@ -14,12 +14,12 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/agent/canvasgraph"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/pkg/videoframe"
-	"video-canvas/internal/provider"
+	"lemon/internal/agent/canvasgraph"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/pkg/videoframe"
+	"lemon/internal/provider"
 )
 
 // 看视频、截帧的限制。

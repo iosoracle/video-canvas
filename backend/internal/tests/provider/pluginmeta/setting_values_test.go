@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/provider/pluginmeta"
+	"lemon/internal/provider/pluginmeta"
 )
 
 // valuesSchema 是校验取值用的设置项声明：region 有默认值的 enum，tenant 必填字符串，burst 数字，debug 布尔，token 必填且有默认值。

@@ -3,7 +3,7 @@ import { expect, mock, spyOn, test } from "bun:test";
 import { installDom, installStaticMotionDom } from "@/tests/helpers/dom";
 import service from "@/utils/requests/service";
 
-test("协作小镜在打开面板前恢复待审批与后台进度，只通知当前画布并在离开后清理", async () => {
+test("协作小柠在打开面板前恢复待审批与后台进度，只通知当前画布并在离开后清理", async () => {
   const dom = await installDom();
   const { MemoryRouter, Routes, Route } = await import("react-router");
   const { default: CollaborationPage } = await import("@/pages/canvas/collaboration");
@@ -166,7 +166,14 @@ test("同一视频模型在个人和协作节点显示相同的生成方式，�
           kind: "video",
           label: "同一视频模型",
           pricing: { billing: "per_call", unit: 1 },
-          capabilities: { ops: ["t2v", "i2v", "omni"] },
+          capabilities: {
+            ops: ["t2v", "i2v", "omni"],
+            refs: {
+              image: { on: true, max: 2, max_mb: 10 },
+              audio: { on: true, max: 1, max_mb: 15 },
+              video: { on: false, max: 0, max_mb: 0 },
+            },
+          },
         },
       ];
     return [];
@@ -234,7 +241,7 @@ test("同一视频模型在个人和协作节点显示相同的生成方式，�
   }
 });
 
-test("个人和协作共用工具、背景切换及小镜停靠布局", async () => {
+test("个人和协作共用工具、背景切换及小柠停靠布局", async () => {
   const dom = await installDom();
   if (!dom.win.customElements.get("number-flow-react")) {
     dom.win.customElements.define(
@@ -317,9 +324,9 @@ test("个人和协作共用工具、背景切换及小镜停靠布局", async ()
         await dom.act(async () =>
           window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })),
         );
-        expect(headerZone?.querySelector('[aria-label="小镜"]')).toBeNull();
+        expect(headerZone?.querySelector('[aria-label="小柠"]')).toBeNull();
         expect(
-          workbench!.querySelector('[data-position="bottom-right"] [aria-label="小镜"]'),
+          workbench!.querySelector('[data-position="bottom-right"] [aria-label="小柠"]'),
         ).not.toBeNull();
         expect(
           workbench!.querySelector('[data-position="bottom-left"] [aria-label="视图设置"]'),
@@ -346,7 +353,7 @@ test("个人和协作共用工具、背景切换及小镜停靠布局", async ()
         await dom.act(async () => {
           window.dispatchEvent(new KeyboardEvent("keydown", { key: "/", ctrlKey: true }));
         });
-        const dock = mounted.container.querySelector('[data-agent-docked][aria-label="小镜"]');
+        const dock = mounted.container.querySelector('[data-agent-docked][aria-label="小柠"]');
         expect(dock).not.toBeNull();
         expect(dock?.classList.contains("bg-chrome")).toBe(true);
         expect(dock?.querySelector("header [data-slot=logo]")).not.toBeNull();
@@ -491,7 +498,7 @@ test.each([
       );
       expect(Boolean(view.container.querySelector('[aria-label="归档画布"]'))).toBe(false);
       const assistant = view.container.querySelector(
-        '[data-position="bottom-right"] [aria-label="小镜"]',
+        '[data-position="bottom-right"] [aria-label="小柠"]',
       );
       expect(Boolean(assistant)).toBe(showCredits);
       if (showCredits) expect(assistant?.getAttribute("aria-disabled")).toBe("true");

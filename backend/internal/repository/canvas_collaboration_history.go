@@ -13,7 +13,7 @@ import (
 	"gorm.io/datatypes"
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // ErrCanvasVersionUnavailable 表示历史版本没有可用的检查点或可回放日志。

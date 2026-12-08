@@ -9,10 +9,10 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"video-canvas/internal/drama"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
+	"lemon/internal/drama"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
 )
 
 // dramaPages 只开放契约允许的五个环节，每个环节对应一页任务提示词。

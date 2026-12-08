@@ -11,14 +11,14 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/agent/canvasgraph"
-	"video-canvas/internal/drama"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/ws"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
+	"lemon/internal/agent/canvasgraph"
+	"lemon/internal/drama"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/ws"
+	"lemon/internal/repository"
+	"lemon/internal/service"
 )
 
 type dramaCanvasFake struct {

@@ -5,12 +5,12 @@ import (
 	"errors"
 	"testing"
 
-	. "video-canvas/internal/service"
+	. "lemon/internal/service"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
+	"lemon/internal/config"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
 )
 
 type assetDeleteRepo struct {

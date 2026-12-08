@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	"video-canvas/internal/model"
-	. "video-canvas/internal/repository"
+	"lemon/internal/model"
+	. "lemon/internal/repository"
 )
 
 // 本文件是 showcase_items 与 AssetRepository.ListByIDs 的集成测试，连接专用测试库（TEST_DATABASE_DSN），未设置时跳过。

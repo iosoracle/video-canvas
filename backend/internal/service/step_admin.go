@@ -6,11 +6,11 @@ import (
 	"sync"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
+	"lemon/internal/stepkit"
 )
 
 // 环节后台的运行参数。

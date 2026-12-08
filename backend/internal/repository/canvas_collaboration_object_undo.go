@@ -5,7 +5,7 @@ import (
 	"maps"
 	"slices"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 type collaborationObjectUndo struct {

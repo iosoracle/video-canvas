@@ -8,11 +8,11 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider"
-	. "video-canvas/internal/service"
-	"video-canvas/internal/service/aiconfigfake"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider"
+	. "lemon/internal/service"
+	"lemon/internal/service/aiconfigfake"
 )
 
 // achEnv 是渠道服务测试的环境：真实的凭证与模型配置服务（AES-GCM）+ 内存仓储 + 替身的上游拉取。

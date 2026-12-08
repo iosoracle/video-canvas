@@ -17,7 +17,7 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/pkg/idcodec"
+	"lemon/internal/pkg/idcodec"
 )
 
 func TestCanvasMixedRealClients(t *testing.T) {

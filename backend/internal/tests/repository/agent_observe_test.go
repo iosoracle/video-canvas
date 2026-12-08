@@ -11,8 +11,8 @@ import (
 	"gorm.io/datatypes"
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
-	. "video-canvas/internal/repository"
+	"lemon/internal/model"
+	. "lemon/internal/repository"
 )
 
 func observeDB(t *testing.T) *gorm.DB {

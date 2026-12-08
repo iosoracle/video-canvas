@@ -6,12 +6,12 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/llmgateway"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/repository"
+	. "lemon/internal/service/agent"
 )
 
 // fakeBillingRepo 是内存版 AgentBillingRepo：记下结算入参，按预设返回实扣额。

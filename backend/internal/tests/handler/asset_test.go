@@ -20,16 +20,16 @@ import (
 	"testing"
 	"time"
 
-	. "video-canvas/internal/handler"
+	. "lemon/internal/handler"
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
-	"video-canvas/internal/storage"
+	"lemon/internal/config"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/repository"
+	"lemon/internal/service"
+	"lemon/internal/storage"
 )
 
 // fakeAssetHandlerRepo 实现 service.AssetRepo，按 user_id 校验归属。

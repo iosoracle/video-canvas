@@ -3,8 +3,8 @@ package service
 import (
 	"context"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/payment"
+	"lemon/internal/model"
+	"lemon/internal/payment"
 )
 
 // RunMaintenance 跑一轮补单与超时处理，由后台定时器每 30 秒调用一次。三件事互相独立，一件失败不影响其它：

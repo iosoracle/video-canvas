@@ -9,7 +9,7 @@ import { notificationFor, showNotice } from "@/utils/agent/watch";
  * （权限在用户第一次批准生成时请求，见 ensureNotificationPermission）。
  * @param canvasId 当前画布
  * @param canvasTitle 画布名，写进通知标题
- * @param enabled 当前会话是否有小镜权限
+ * @param enabled 当前会话是否有小柠权限
  */
 export function useAgentNotifications(canvasId: string, canvasTitle: string, enabled: boolean) {
   const title = useRef(canvasTitle);

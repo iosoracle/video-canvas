@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	. "video-canvas/internal/pkg/ws"
+	. "lemon/internal/pkg/ws"
 
 	"github.com/gorilla/websocket"
 )

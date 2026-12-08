@@ -5,10 +5,10 @@ import (
 	"context"
 	"encoding/json"
 
-	"video-canvas/internal/marketing"
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/marketing"
+	"lemon/internal/model"
+	"lemon/internal/provider"
+	"lemon/internal/stepkit"
 )
 
 // prepareError 是准备输入阶段的业务失败，msg 直接给用户看。

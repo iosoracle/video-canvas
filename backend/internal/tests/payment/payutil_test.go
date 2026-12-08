@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/payment"
-	"video-canvas/internal/payment/payutil"
+	"lemon/internal/payment"
+	"lemon/internal/payment/payutil"
 )
 
 func TestYuanFromFen(t *testing.T) {

@@ -11,12 +11,12 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"video-canvas/internal/imageproc"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/storage"
-	"video-canvas/pkg/pagination"
+	"lemon/internal/imageproc"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
+	"lemon/internal/storage"
+	"lemon/pkg/pagination"
 )
 
 const (

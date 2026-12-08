@@ -9,11 +9,11 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/agent/canvasgraph"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/pkg/ws"
-	"video-canvas/internal/repository"
+	"lemon/internal/agent/canvasgraph"
+	"lemon/internal/model"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/pkg/ws"
+	"lemon/internal/repository"
 )
 
 // CanvasNodeBackfillRepo 是写回节点要的最小存储：读画布、按 revision 原子写回。

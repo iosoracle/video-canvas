@@ -6,10 +6,10 @@ import (
 	"sync"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
+	. "lemon/internal/service"
 )
 
 // 本文件是注册服务 + 真实仓储的集成测试：验证并发注册在真实 PostgreSQL 上的行为（首个账号只有一个超管）。需要 TEST_DATABASE_DSN，未设置时跳过。

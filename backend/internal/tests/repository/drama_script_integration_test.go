@@ -8,8 +8,8 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/repository"
 )
 
 func scriptFixture(t *testing.T) (*repository.DramaRepository, *gorm.DB, uint64, uint64) {

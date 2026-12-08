@@ -9,17 +9,17 @@ import (
 	"strings"
 	"testing"
 
-	. "video-canvas/internal/handler"
+	. "lemon/internal/handler"
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
-	"video-canvas/internal/storage"
+	"lemon/internal/config"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
+	"lemon/internal/service"
+	"lemon/internal/storage"
 )
 
 type assetDeleteHandlerRepo struct {

@@ -169,7 +169,7 @@ export async function fakeGo(opts: FakeGoOptions) {
             });
           return ok(res, {
             model: { name: "Claude", context_window: 200000, max_tokens: 8192, vision: true },
-            system_prompt: "你是小镜",
+            system_prompt: "你是小柠",
             tools: DECLS,
             disabled_tools: [],
             ...(body?.message

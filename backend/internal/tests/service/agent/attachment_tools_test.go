@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/model"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/model"
+	. "lemon/internal/service/agent"
 )
 
 // newAssetToolEnv 装一个既能看图、又能把素材落成节点的桥：素材 1 是 owner(=1) 的 PNG，2 是 JPEG，6 是视频。

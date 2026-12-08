@@ -11,11 +11,11 @@ import (
 	"sync"
 	"testing"
 
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/plugin"
-	"video-canvas/internal/provider/pluginmeta"
-	"video-canvas/internal/provider/pluginrunner"
-	"video-canvas/plugins"
+	"lemon/internal/provider"
+	"lemon/internal/provider/plugin"
+	"lemon/internal/provider/pluginmeta"
+	"lemon/internal/provider/pluginrunner"
+	"lemon/plugins"
 )
 
 // sunoapimusicEnv 用真实 runner 预检并装载内置 sunoapi-music.js，元数据取自预检结果。

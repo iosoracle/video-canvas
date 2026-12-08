@@ -3,7 +3,7 @@ package canvasgraph_test
 import (
 	"testing"
 
-	"video-canvas/internal/agent/canvasgraph"
+	"lemon/internal/agent/canvasgraph"
 )
 
 func TestDramaLayoutPairsSegmentsAndKeepsManualGroups(t *testing.T) {

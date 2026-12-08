@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/drama"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/service"
+	"lemon/internal/drama"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/service"
 )
 
 // 「剧本改编」拆成「分集规划」(plan) 与「分集剧本」(scripts) 两个独立环节：

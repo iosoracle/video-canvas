@@ -6,11 +6,11 @@ import (
 	"errors"
 	"strings"
 
-	"video-canvas/internal/drama"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
+	"lemon/internal/drama"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
 )
 
 type sharedWorkspace struct {

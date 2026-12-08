@@ -8,11 +8,11 @@ import (
 	"strings"
 	"testing"
 
-	. "video-canvas/internal/service"
+	. "lemon/internal/service"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/service/aiconfigfake"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/service/aiconfigfake"
 )
 
 // aicNewSvc 组装一个使用内存 fake 的配置服务，带主密钥；仓储同时充当渠道 / 插件的只读依赖。

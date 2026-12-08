@@ -6,10 +6,10 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/repository"
 )
 
 // CheckModelDelete 删除预检：返回阻断删除模型的原因（blockers 为空数组表示可以删）。模型不存在（含已删除）返回 ErrConfigNotFound。

@@ -12,8 +12,8 @@ import (
 	"gorm.io/gorm"
 	gormlogger "gorm.io/gorm/logger"
 
-	"video-canvas/internal/model"
-	. "video-canvas/internal/repository"
+	"lemon/internal/model"
+	. "lemon/internal/repository"
 )
 
 // assetRepoTestDB 连接专用测试库并迁移 assets 表；未设置 TEST_DATABASE_DSN 时跳过。

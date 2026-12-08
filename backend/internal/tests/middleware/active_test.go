@@ -10,10 +10,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	. "video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/utils"
+	. "lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/utils"
 )
 
 const activeTestSecret = "active-test-secret"

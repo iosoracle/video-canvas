@@ -6,9 +6,9 @@ import (
 	"errors"
 	"fmt"
 
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
 )
 
 // UpgradeFailure 是批量升级里失败的一个模型。

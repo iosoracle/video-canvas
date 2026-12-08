@@ -8,10 +8,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/payment"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/response"
+	"lemon/internal/model"
+	"lemon/internal/payment"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/response"
 )
 
 // PaymentService 是用户侧支付接口依赖的业务能力，由 service.PaymentService 实现。

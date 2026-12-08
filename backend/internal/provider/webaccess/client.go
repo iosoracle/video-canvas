@@ -20,10 +20,10 @@ import (
 	"go.uber.org/zap"
 	"golang.org/x/net/html/charset"
 
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/pkg/outbound"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/netguard"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/pkg/outbound"
+	"lemon/internal/provider"
+	"lemon/internal/provider/netguard"
 )
 
 // 默认值。

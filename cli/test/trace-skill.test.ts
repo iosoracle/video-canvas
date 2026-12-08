@@ -75,7 +75,7 @@ test("skill install：默认装进 Claude Code，已有 ~/.codex 时也装进 Co
   const res = await runCli(["skill", "install"], { HOME: home, XDG_CONFIG_HOME: tempConfig() });
   assert.equal(res.code, 0, res.stderr);
   for (const root of [".claude", ".codex"]) {
-    const skillMd = path.join(home, root, "skills", "video-canvas-cli", "SKILL.md");
+    const skillMd = path.join(home, root, "skills", "lemon-cli", "SKILL.md");
     assert.ok(fs.existsSync(skillMd), `${skillMd} 应该存在`);
   }
   assert.equal(fs.existsSync(path.join(home, ".agents")), false, "没装过的助手不替它建目录");
@@ -85,7 +85,7 @@ test("skill install：默认装进 Claude Code，已有 ~/.codex 时也装进 Co
 
 test("skill install：重装会覆盖旧版本，残留文件不留下", async () => {
   const home = mkdir();
-  const dest = path.join(home, ".claude", "skills", "video-canvas-cli");
+  const dest = path.join(home, ".claude", "skills", "lemon-cli");
   fs.mkdirSync(dest, { recursive: true });
   fs.writeFileSync(path.join(dest, "stale.md"), "old");
   const res = await runCli(["skill", "install"], { HOME: home, XDG_CONFIG_HOME: tempConfig() });
@@ -106,7 +106,7 @@ test("skill install --to：只装到指定的技能目录，--json 列出装好�
     ok: boolean;
     data: { installed: Array<{ agent: string; path: string }> };
   };
-  const dest = path.join(custom, "video-canvas-cli");
+  const dest = path.join(custom, "lemon-cli");
   assert.deepEqual(body.data.installed, [{ agent: "custom", path: dest }]);
   assert.ok(fs.existsSync(path.join(dest, "SKILL.md")));
   assert.equal(fs.existsSync(path.join(home, ".claude")), false, "给了 --to 就不再装默认位置");

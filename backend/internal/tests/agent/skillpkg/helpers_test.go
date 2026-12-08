@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	. "video-canvas/internal/agent/skillpkg"
+	. "lemon/internal/agent/skillpkg"
 )
 
 // zent 描述测试 zip 里的一个条目。

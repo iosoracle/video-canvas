@@ -9,8 +9,8 @@ import (
 	"go.uber.org/zap/zapcore"
 	"gopkg.in/natefinch/lumberjack.v2"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/pkg/idcodec"
+	"lemon/internal/config"
+	"lemon/internal/pkg/idcodec"
 )
 
 // 在 Init 之前调用也是安全的，只是不输出任何内容。

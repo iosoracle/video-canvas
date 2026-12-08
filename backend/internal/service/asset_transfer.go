@@ -10,10 +10,10 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/storage"
+	"lemon/internal/model"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/repository"
+	"lemon/internal/storage"
 )
 
 var (

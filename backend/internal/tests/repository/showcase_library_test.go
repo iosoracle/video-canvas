@@ -8,8 +8,8 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/model"
-	. "video-canvas/internal/repository"
+	"lemon/internal/model"
+	. "lemon/internal/repository"
 )
 
 // 本文件是素材库列表用到的几个查询的集成测试（AssetRepository.ListByKindSource、GenerationTaskRepository.ListBriefByIDs、

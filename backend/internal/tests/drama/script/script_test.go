@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/drama/script"
+	"lemon/internal/drama/script"
 )
 
 // fakeRoster 同时实现 Resolver 与 Names；resolve 未命中时按 auto 决定是否登记。

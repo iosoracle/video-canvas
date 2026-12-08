@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/pkg/idcodec"
+	"lemon/internal/pkg/idcodec"
 )
 
 func TestRoundTrip(t *testing.T) {

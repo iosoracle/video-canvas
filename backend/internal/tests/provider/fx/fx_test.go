@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	. "video-canvas/internal/provider/fx"
-	"video-canvas/internal/service/pricingfake"
+	"lemon/internal/model"
+	. "lemon/internal/provider/fx"
+	"lemon/internal/service/pricingfake"
 )
 
 type fxTransport func(*http.Request) (*http.Response, error)

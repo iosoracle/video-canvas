@@ -5,10 +5,10 @@ import (
 	"regexp"
 	"testing"
 
-	"video-canvas/internal/provider/plugin"
-	"video-canvas/internal/provider/pluginmeta"
-	"video-canvas/internal/provider/pluginrunner"
-	"video-canvas/plugins"
+	"lemon/internal/provider/plugin"
+	"lemon/internal/provider/pluginmeta"
+	"lemon/internal/provider/pluginrunner"
+	"lemon/plugins"
 )
 
 var builtinSemver = regexp.MustCompile(`^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$`)

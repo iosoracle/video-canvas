@@ -12,8 +12,8 @@ import (
 	"net/url"
 	"strings"
 
-	"video-canvas/internal/payment"
-	"video-canvas/internal/payment/payutil"
+	"lemon/internal/payment"
+	"lemon/internal/payment/payutil"
 )
 
 // Key 是本渠道的标识，和 model.ProviderEpay 一致。

@@ -5,7 +5,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/pkg/utils"
+	"lemon/internal/pkg/utils"
 )
 
 // Created 返回 201：资源已创建，响应结构与 OK 一致。

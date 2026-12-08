@@ -12,7 +12,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // CanvasModePreview 描述切换到目标模式时受影响的现有成员范围。

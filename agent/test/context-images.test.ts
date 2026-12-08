@@ -21,7 +21,7 @@ const urlsOf = (payload: { messages: { content: unknown }[] }) =>
 test("只保留最近 2 条带图片的消息里的图片，更早的换成文字说明", () => {
   const payload = {
     messages: [
-      { role: "system", content: "你是小镜" },
+      { role: "system", content: "你是小柠" },
       user(text("第一条"), img("data:image/png;base64,AAA")),
       { role: "assistant", content: "好" },
       user(text("第二条"), img("https://cdn/b.png")),

@@ -4,9 +4,9 @@ import (
 	"encoding/json"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/model"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
 )
 
 func TestVocalSeparationRequiresTwoDistinctAudioStems(t *testing.T) {

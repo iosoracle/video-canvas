@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"video-canvas/internal/stepkit"
+	"lemon/internal/stepkit"
 )
 
 // factsMethod 是商品事实卡的内置方法正文。

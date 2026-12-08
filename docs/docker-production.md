@@ -3,9 +3,9 @@
 GitHub Actions 只在推送 `v*` tag 或发布 GitHub Release 时运行。流水线先执行后端和前端的格式、类型、lint、单元测试检查，全部通过后再构建并推送三个 GHCR 镜像（updater 只在启用一键升级时用到）：
 
 ```text
-ghcr.io/<GitHub 用户或组织>/video-canvas-backend:<tag>
-ghcr.io/<GitHub 用户或组织>/video-canvas-web:<tag>
-ghcr.io/<GitHub 用户或组织>/video-canvas-updater:<tag>
+ghcr.io/<GitHub 用户或组织>/lemon-backend:<tag>
+ghcr.io/<GitHub 用户或组织>/lemon-web:<tag>
+ghcr.io/<GitHub 用户或组织>/lemon-updater:<tag>
 ```
 
 ## 发布
@@ -59,7 +59,7 @@ docker compose up -d
 不用脚本时，先手动备份（迁移只向前，没有自动回滚），再把 `.env` 里的 `IMAGE_TAG` 改成目标版本，执行 `docker compose pull && docker compose up -d`：
 
 ```bash
-docker compose exec -T postgres pg_dump -U postgres -Fc video_canvas > backup-$(date +%Y%m%d%H%M).dump
+docker compose exec -T postgres pg_dump -U postgres -Fc lemon > backup-$(date +%Y%m%d%H%M).dump
 ```
 
 ### 后台一键升级（可选）
@@ -86,7 +86,7 @@ docker compose --profile updater up -d    # 启动 updater
 
 ### Agent 服务
 
-画布 Agent 是独立的常驻服务（`agent` 容器，镜像 `video-canvas-agent`，Pi Durable + SQLite），**默认随 Compose 一起启动**：
+画布 Agent 是独立的常驻服务（`agent` 容器，镜像 `lemon-agent`，Pi Durable + SQLite），**默认随 Compose 一起启动**：
 
 - 会话、运行、审批、事件和对话历史都在 agent 容器自己的数据里（`agent_data` 卷）；backend 负责登录校验、反向代理前端的接口，并提供平台能力（画布读写、模型代理和计费、生成任务、素材）；
 - 服务重启后没跑完的运行，停机时间不超过 `AGENT_RESUME_WINDOW_SECONDS`（默认 300 秒）会自动续跑，界面显示「恢复中」，超过就标为「已中断」由用户点「继续」。backend 重启不影响运行；
@@ -152,5 +152,5 @@ docker compose run --rm --no-deps backend migrate status
 
 ```bash
 docker compose stop backend plugin-runner
-docker compose exec -T postgres pg_restore -U postgres -d video_canvas --clean --if-exists < backup-xxx.dump
+docker compose exec -T postgres pg_restore -U postgres -d lemon --clean --if-exists < backup-xxx.dump
 ```

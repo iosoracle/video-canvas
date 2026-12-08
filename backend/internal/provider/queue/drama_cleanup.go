@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"video-canvas/internal/pkg/logger"
+	"lemon/internal/pkg/logger"
 
 	"github.com/riverqueue/river"
 )

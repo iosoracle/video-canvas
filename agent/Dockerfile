@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Agent 服务镜像：一个常驻的 HTTP 服务（src/serve.ts），只带编译产物 dist/ 和生产依赖。
-# 构建上下文是 agent/ 目录，可以脱离整个仓库单独构建：docker build -t video-canvas-agent agent
+# 构建上下文是 agent/ 目录，可以脱离整个仓库单独构建：docker build -t lemon-agent agent
 
 # 依赖层放在源码之前，源码改动不会让依赖层失效；版本由 package-lock.json 精确锁定
 FROM node:22-alpine AS build

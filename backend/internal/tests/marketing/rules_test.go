@@ -3,7 +3,7 @@ package marketing_test
 import (
 	"testing"
 
-	"video-canvas/internal/marketing"
+	"lemon/internal/marketing"
 )
 
 // shot 构造一个只含画面与旁白的测试镜头。

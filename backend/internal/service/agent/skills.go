@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"strings"
 
-	"video-canvas/internal/pkg/errcode"
+	"lemon/internal/pkg/errcode"
 )
 
 const (

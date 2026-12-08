@@ -3,8 +3,8 @@ package repository
 import (
 	"context"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
 )
 
 // VideoSegmentRow 给画布投影提供片段的归属、顺序和当前采用。

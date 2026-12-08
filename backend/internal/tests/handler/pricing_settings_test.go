@@ -9,10 +9,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	. "video-canvas/internal/handler"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/service"
-	"video-canvas/internal/service/pricingfake"
+	. "lemon/internal/handler"
+	"lemon/internal/middleware"
+	"lemon/internal/service"
+	"lemon/internal/service/pricingfake"
 )
 
 func TestPricingSettingsHandler(t *testing.T) {

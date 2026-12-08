@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/llmgateway"
+	"lemon/internal/llmgateway"
 )
 
 // upstream 是一个假的 OpenAI 兼容上游：记下收到的请求，按脚本回放响应。

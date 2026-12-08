@@ -3,7 +3,7 @@ package pagination_test
 import (
 	"testing"
 
-	"video-canvas/pkg/pagination"
+	"lemon/pkg/pagination"
 )
 
 func TestNewQuery(t *testing.T) {

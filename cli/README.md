@@ -1,7 +1,7 @@
-# video-canvas-cli（beta）
+# lemon-cli（beta）
 
-连镜（video-canvas）的命令行。用设备码登录，不用把密码或长期令牌交给脚本；画布、模型与积分、生成任务、
-画布 Agent（小镜）、短剧只读、运行记录都走已有的 HTTP 接口。
+Lemon（lemon）的命令行。用设备码登录，不用把密码或长期令牌交给脚本；画布、模型与积分、生成任务、
+画布 Agent（小柠）、短剧只读、运行记录都走已有的 HTTP 接口。
 
 **beta 渠道**：相当一段时间内保持测试状态，命令与参数尽量稳定，但输出格式与子命令仍可能调整。
 每次在终端里运行会在后台查一次 GitHub 最新 Release 的版本，有更新时在 stderr 提示升级命令（`VC_NO_UPDATE_CHECK=1` 可关掉）。
@@ -21,13 +21,13 @@ irm <站点>/api/v1/cli/install.ps1 | iex               # Windows PowerShell
 脚本内嵌在后端（`backend/internal/cliinstall/`），由 `GET /api/v1/cli/install.sh|.ps1` 下发。也可以手动装（不校验 sha256）：
 
 ```bash
-npm i -g https://github.com/zaylora/video-canvas/releases/latest/download/video-canvas-cli.tgz
+npm i -g https://github.com/iosoracle/video-canvas/releases/latest/download/lemon-cli.tgz
 vc skill install    # 把技能装进终端助手
-vc --version        # 与 video-canvas-cli --version 等价；--json 给脚本读
+vc --version        # 与 lemon-cli --version 等价；--json 给脚本读
 ```
 
 升级就是重跑同一条命令。版本只看 `package.json`，**与站点版本无关**；发版时 `release-docker.yml` 用 `npm pack` 打包，
-连同 `.sha256` 与清单 `video-canvas-cli.json` 一起挂到 Release 上。
+连同 `.sha256` 与清单 `lemon-cli.json` 一起挂到 Release 上。
 运行时零第三方依赖。
 
 ## 配套技能
@@ -171,7 +171,7 @@ vc canvas resume <code> --run <操作编号> --json
 - `--budget-key <编号> --budget-credits N` 为同一账号、画布和协作代数下的自动拆分镜、普通生成、扩图和角色组合生成设置共用累计上限。每次请求仍须提供 `--max-credits`。同一预算编号的上限固定，服务端以在途冻结或预留加实际结算计算用量。重试沿用原编号及金额。
 - `vc canvas media separate-voice <画布> <音频节点> --source-asset ID --epoch E --revision N --model KEY --max-credits N --idempotency-key ID` 提交人声分离。选择站点已启用的人声分离模型。节点历史保留原音频和两条产物，产物的 `stem` 区分人声和伴奏。用 `task get|wait <任务>` 查询或等待。
 - 用 `vc canvas automation issue <画布> --scope read|edit --hours 24 --output <凭据文件>` 签发可限时使用的画布凭据。脚本将 `VC_AUTOMATION_CREDENTIALS` 指向该文件。`read` 可读快照、图谱回放和收据，`edit` 还可提交授权范围的普通编辑。用 `canvas automation list|revoke` 查看或吊销本人签发的凭据。
-- 有生成权限的所有者或编辑者可以签发 `--scope generate --budget-credits N` 的付费凭据。站点按该凭据的累计积分上限计入在途冻结和已结算费用。每次调用指定 `--max-credits`，省略预算组参数。凭据可提交普通生成和查询自身任务。拆分镜、小镜、媒体上传及高影响管理使用普通登录。吊销、撤权、账号会话换代、画布换代或到期会使凭据失效。
+- 有生成权限的所有者或编辑者可以签发 `--scope generate --budget-credits N` 的付费凭据。站点按该凭据的累计积分上限计入在途冻结和已结算费用。每次调用指定 `--max-credits`，省略预算组参数。凭据可提交普通生成和查询自身任务。拆分镜、小柠、媒体上传及高影响管理使用普通登录。吊销、撤权、账号会话换代、画布换代或到期会使凭据失效。
 - `canvas comment list/add`、`canvas mention list` 和 `canvas history list/show/copy` 复用节点讨论、提及和版本活动。`canvas undo/redo --target N` 需在终端确认目标版本。
 - `canvas collaboration enable/disable`、`canvas member list/role/grant` 和 `canvas share invite/revoke/leave/copy/transfer/receipt` 处理共享授权和交付。退出、转移和其他改权限的操作需要终端确认。
 - 所有者用 `vc canvas rename <画布> --title <标题>` 修改标题，协作成员通过增量同步看到更新。`vc canvas archive <画布>` 在终端显示将失去访问的编辑者和查看者人数，确认后从作品列表移除原画布。版本、成员范围变化或有在途任务时，站点拒绝归档。
@@ -234,7 +234,7 @@ vc generate image --model agnes-image-2.5-flash \
   请求结果不确定（响应丢了、进程被杀）时，加 `--idempotency-key <同一个键>` 重跑同一条命令，不会重复扣费。
 - 等待过程中遇到网络错误或服务端 5xx 会退避重试到截止时间；4xx 与业务错误立刻失败。
 
-## 画布 Agent（小镜）
+## 画布 Agent（小柠）
 
 ```bash
 vc agent sessions <画布编号>

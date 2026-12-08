@@ -3,9 +3,9 @@ package handler_test
 import (
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
 )
 
 func TestDramaTimelineHandler_Contracts(t *testing.T) {

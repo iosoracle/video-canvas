@@ -6,7 +6,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"video-canvas/internal/drama/script"
+	"lemon/internal/drama/script"
 )
 
 // UnitSource 按单元号拼完整原文，供规划和剧本使用。

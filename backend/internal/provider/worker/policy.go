@@ -5,8 +5,8 @@ import (
 	"strings"
 	"time"
 
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/pluginmeta"
+	"lemon/internal/provider"
+	"lemon/internal/provider/pluginmeta"
 )
 
 // 仅 worker 内部使用的伪分类，用来复用 failureFor 的统一映射。

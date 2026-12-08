@@ -5,7 +5,7 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/pkg/idcodec" //nolint:depguard // 对外 id 用十六进制串，与资产库一致
+	"lemon/internal/pkg/idcodec" //nolint:depguard // 对外 id 用十六进制串，与资产库一致
 )
 
 // VirtualHuman 真人库里的一个真人：名字 + 若干张图片（VirtualHumanImage）。

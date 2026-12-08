@@ -11,16 +11,16 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/ws"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
-	"video-canvas/internal/service/stepfake"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/llmgateway"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/ws"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/repository"
+	"lemon/internal/service"
+	"lemon/internal/service/stepfake"
+	"lemon/internal/stepkit"
 )
 
 // sbRepo 是拆分镜用的内存仓储：积分原语复用 stepfake.Repo，画布归属按 owned 判断，任务存在内存里。

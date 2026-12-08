@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"strings"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
 )
 
 // GenerateItem 是生成审批里的一项：给哪个节点、用哪个模型、生成几张、预估多少积分。

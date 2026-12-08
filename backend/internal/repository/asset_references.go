@@ -9,7 +9,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // assetReferencePath 是普通画布的 JSONB 候选筛选；实际类型、当前版本和节点位置由 canvasdoc 精确解析。

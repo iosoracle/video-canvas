@@ -5,8 +5,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/pkg/response"
-	"video-canvas/internal/service"
+	"lemon/internal/pkg/response"
+	"lemon/internal/service"
 )
 
 // CanvasOpsHandler 处理节点级编辑：一批 canvasgraph 操作 + 可选删除的节点 id。

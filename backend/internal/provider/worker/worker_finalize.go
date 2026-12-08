@@ -8,9 +8,9 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/model"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
 )
 
 // errInvalidOutput 表示产物本身不合规（类型未知、缺少地址、文本模型给了 URL 产物等），重试也不会变好，直接失败。

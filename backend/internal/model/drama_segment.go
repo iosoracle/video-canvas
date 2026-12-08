@@ -5,7 +5,7 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/pkg/idcodec" //nolint:depguard // 对外 ID 与短剧项目沿用十六进制契约
+	"lemon/internal/pkg/idcodec" //nolint:depguard // 对外 ID 与短剧项目沿用十六进制契约
 )
 
 // DramaSegment 单集内可独立生成的片段，任务和素材保留各自的生命周期。

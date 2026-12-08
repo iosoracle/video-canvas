@@ -5,7 +5,7 @@ import (
 	"errors"
 	"strconv"
 
-	"video-canvas/internal/pkg/errcode"
+	"lemon/internal/pkg/errcode"
 )
 
 // MaxTaskStatusBatch 是一次最多查多少个任务：一批生成最多 8 个节点，留出几批合并唤醒的余量。

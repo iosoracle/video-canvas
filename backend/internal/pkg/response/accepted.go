@@ -5,7 +5,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/pkg/utils"
+	"lemon/internal/pkg/utils"
 )
 
 // Accepted 返回 202：请求已受理但处理尚未完成（如提交长任务），响应结构与 OK 一致。

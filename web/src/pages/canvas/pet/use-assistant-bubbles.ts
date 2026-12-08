@@ -9,7 +9,7 @@ import type { AgentRunLive } from "@/utils/agent/session-state";
  * 助手的冒泡（只在浮窗收起时冒；队列本身也会在浮窗打开时丢掉助手类气泡）：
  * - 出现待审批或提问：不自动消失的气泡，点击打开浮窗；审批处理完或浮窗打开时按 id 收起；
  * - 一轮跑完（busy 从 true 变 false）：成功说「好啦，回复写完了」，出错说「卡住了：原因」，用户自己停掉的不冒；
- *   浮窗打开时不冒，改让输入框上沿的小镜播一次庆祝或沮丧。
+ *   浮窗打开时不冒，改让输入框上沿的小柠播一次庆祝或沮丧。
  */
 export function useAssistantBubbles({
   open,

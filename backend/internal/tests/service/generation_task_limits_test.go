@@ -7,12 +7,12 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/repository"
+	. "lemon/internal/service"
 )
 
 // fakeLimits 实现 service.TaskLimits：按用户返回并发上限，并给出初始积分。

@@ -12,12 +12,12 @@ import (
 	"strconv"
 	"strings"
 
-	"video-canvas/internal/drama"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/videoframe"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
+	"lemon/internal/drama"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/videoframe"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
 )
 
 // CanvasCutQueue 提交和读取当前用户的画布剪辑任务。

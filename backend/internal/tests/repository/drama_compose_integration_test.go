@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/repository"
 )
 
 func TestDramaComposeRepository_SegmentVersions(t *testing.T) {

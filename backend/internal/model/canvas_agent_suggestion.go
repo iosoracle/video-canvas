@@ -6,7 +6,7 @@ import (
 	"gorm.io/datatypes"
 )
 
-// CanvasAgentSuggestion 保存小镜被拒绝、等待编辑者确认的字段改动。
+// CanvasAgentSuggestion 保存小柠被拒绝、等待编辑者确认的字段改动。
 type CanvasAgentSuggestion struct {
 	ID             string         `gorm:"primaryKey;size:64"`
 	Canvas         CanvasProject  `gorm:"foreignKey:CanvasID;references:ID;constraint:OnDelete:CASCADE"`
@@ -19,7 +19,7 @@ type CanvasAgentSuggestion struct {
 	CreatedAt      time.Time      `gorm:"not null;index:idx_canvas_agent_suggestion_scope,priority:4;index:idx_canvas_agent_suggestion_created"`
 }
 
-// TableName 返回小镜协作建议表名。
+// TableName 返回小柠协作建议表名。
 func (CanvasAgentSuggestion) TableName() string { return "canvas_agent_suggestions" }
 
 // CanvasAgentSuggestionDecision 约束一次应用或放弃请求。

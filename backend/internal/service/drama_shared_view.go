@@ -5,13 +5,13 @@ import (
 	"fmt"
 	"strconv"
 
-	"video-canvas/internal/agent/canvasgraph"
-	"video-canvas/internal/canvasdoc"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
+	"lemon/internal/agent/canvasgraph"
+	"lemon/internal/canvasdoc"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
 )
 
 type dramaReadView struct {

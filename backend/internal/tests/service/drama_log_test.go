@@ -10,10 +10,10 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/logger"
+	"lemon/internal/config"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/logger"
 )
 
 // serviceLog 把日志写进临时文件，返回读取全部行的函数。

@@ -69,9 +69,7 @@ export function ParamsPopover({
       >
         <SlidersHorizontal className="size-4 shrink-0" />
         <span className="truncate">
-          {[showOps && op ? OP_LABEL[op] : "", paramSummary(caps, params)]
-            .filter(Boolean)
-            .join(" · ")}
+          {[op ? OP_LABEL[op] : "", paramSummary(caps, params)].filter(Boolean).join(" · ")}
         </span>
       </PopoverTrigger>
       {/* 高度不超过触发器下方的剩余空间，放不下时参数区在弹层内滚动，不把页面撑出滚动条 */}

@@ -7,10 +7,10 @@ import (
 	"sync"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/repository"
 )
 
 // AIConfigRepo 是 AI 配置服务依赖的数据访问接口（模型配置的 revision 与指针行、渠道凭证），

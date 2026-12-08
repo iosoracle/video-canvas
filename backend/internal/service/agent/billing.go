@@ -6,11 +6,11 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/repository"
+	"lemon/internal/llmgateway"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/repository"
 )
 
 // maxCallErrorRunes 是调用记录里错误原因的最大字数，与列宽 255 对应。

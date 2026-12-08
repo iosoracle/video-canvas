@@ -5,7 +5,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // UserRepository 是用户的数据访问层。

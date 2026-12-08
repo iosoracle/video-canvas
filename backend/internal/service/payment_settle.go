@@ -5,9 +5,9 @@ import (
 	"errors"
 	"fmt"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/payment"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/payment"
+	"lemon/internal/repository"
 )
 
 // settleTrade 是「渠道说这笔订单已付」的唯一汇合点：回调、用户主动查单、补单任务、管理员查单都调用它。

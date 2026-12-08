@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"video-canvas/internal/agent/canvasgraph"
+	"lemon/internal/agent/canvasgraph"
 )
 
 // dramaEpisodesOf 读节点 data.drama.episodes 的原始 JSON（null / [] / [1,2] 原样返回）。

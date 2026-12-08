@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/repository"
 )
 
 func TestDramaDraftsRetentionExpiryAndOwnership(t *testing.T) {

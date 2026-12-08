@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 func TestAIConfigTrialIdempotencyReusesTaskAndQueue(t *testing.T) {

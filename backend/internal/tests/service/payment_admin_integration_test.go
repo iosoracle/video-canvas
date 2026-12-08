@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/repository"
 )
 
 // 本文件是后台支付管理的真实仓储集成测试：乐观锁、唯一索引、删除检查、排序、联表分页在真实 PostgreSQL 上的行为。

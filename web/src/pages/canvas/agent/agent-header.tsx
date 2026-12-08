@@ -191,7 +191,7 @@ export function AgentHeader({
   canDock: boolean | null;
   /** 消息流已滚离顶部 */
   scrolled: boolean;
-  /** 显示连镜标识。 */
+  /** 显示 Lemon 标识。 */
   branded?: boolean;
   onToggleDock: () => void;
   /** 收起；嵌在页面里的助手（短剧工作台右栏）没有「收起」，不传 */

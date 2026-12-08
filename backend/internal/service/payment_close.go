@@ -3,9 +3,9 @@ package service
 import (
 	"context"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/payment"
-	"video-canvas/internal/pkg/errcode"
+	"lemon/internal/model"
+	"lemon/internal/payment"
+	"lemon/internal/pkg/errcode"
 )
 
 // queryAndSettle 向渠道查单：已付就入账。先记下查单时间用于限频（即使这次查询失败也算一次），

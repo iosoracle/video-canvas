@@ -7,7 +7,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // ProjectCreditUsageRepository aggregates settlement rows for authorized projects.

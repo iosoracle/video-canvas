@@ -7,13 +7,13 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/drama"
-	"video-canvas/internal/handler"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/service"
+	"lemon/internal/drama"
+	"lemon/internal/handler"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/service"
 )
 
 // deleteEpisodeCanvas 是删集接口测试用的画布写入者：第 3 集模拟「有任务在跑」，其余成功并记下集号。

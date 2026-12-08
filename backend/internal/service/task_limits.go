@@ -5,8 +5,8 @@ import (
 	"errors"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/repository"
 )
 
 // TaskLimits 提供生成任务服务需要的运行时参数：新账户的初始积分、用户的并发上限与排队参数。

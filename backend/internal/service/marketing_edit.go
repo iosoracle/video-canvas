@@ -8,11 +8,11 @@ import (
 	"fmt"
 	"maps"
 
-	"video-canvas/internal/marketing"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/repository"
+	"lemon/internal/marketing"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/repository"
 )
 
 // 决定分镜的视频参数：画幅（两种叫法）与时长。

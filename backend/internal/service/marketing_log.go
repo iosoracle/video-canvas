@@ -5,10 +5,10 @@ import (
 	"context"
 	"errors"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/llmgateway"
+	"lemon/internal/model"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/stepkit"
 
 	"go.uber.org/zap"
 )

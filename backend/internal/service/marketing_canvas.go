@@ -6,13 +6,13 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"video-canvas/internal/agent/canvasgraph"
-	"video-canvas/internal/marketing"
-	"video-canvas/internal/marketing/format"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/agent/canvasgraph"
+	"lemon/internal/marketing"
+	"lemon/internal/marketing/format"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider/modelcfg"
 
 	"go.uber.org/zap"
 )

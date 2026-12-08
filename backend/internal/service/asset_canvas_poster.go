@@ -7,10 +7,10 @@ import (
 	"net/http"
 	"time"
 
-	"video-canvas/internal/imageproc"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/outbound"
-	"video-canvas/internal/provider"
+	"lemon/internal/imageproc"
+	"lemon/internal/model"
+	"lemon/internal/pkg/outbound"
+	"lemon/internal/provider"
 )
 
 const canvasPosterMaxBytes = 8 << 20

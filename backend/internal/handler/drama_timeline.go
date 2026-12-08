@@ -3,8 +3,8 @@ package handler
 import (
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/response"
+	"lemon/internal/model"
+	"lemon/internal/pkg/response"
 )
 
 // Timeline 返回分集对账后的粗剪时间线；没保存过返回默认时间线（revision 为 0）。

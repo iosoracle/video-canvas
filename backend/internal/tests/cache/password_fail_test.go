@@ -9,7 +9,7 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	. "video-canvas/internal/cache"
+	. "lemon/internal/cache"
 )
 
 // 本文件用同一组用例验证改密码失败计数器的内存与 Redis 两个实现。

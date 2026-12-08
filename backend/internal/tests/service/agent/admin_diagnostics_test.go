@@ -7,11 +7,11 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/model"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
+	"lemon/internal/service"
+	. "lemon/internal/service/agent"
 )
 
 type diagnosticHistory struct{ filter repository.AdminRequestFilter }

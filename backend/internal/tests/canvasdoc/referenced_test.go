@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/canvasdoc"
+	"lemon/internal/canvasdoc"
 )
 
 func TestReferencedSets(t *testing.T) {

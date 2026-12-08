@@ -14,14 +14,14 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	. "video-canvas/internal/handler"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/utils"
-	"video-canvas/internal/router"
-	"video-canvas/internal/service"
-	"video-canvas/internal/service/showcasefake"
+	. "lemon/internal/handler"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/utils"
+	"lemon/internal/router"
+	"lemon/internal/service"
+	"lemon/internal/service/showcasefake"
 )
 
 // 本文件测试 GET /showcase（公开）与 /admin/settings/showcase/*（后台）。路由用真实的 router.New

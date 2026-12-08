@@ -9,8 +9,8 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/logger"
+	"lemon/internal/model"
+	"lemon/internal/pkg/logger"
 )
 
 // MaxModelRequestBytes 是单次模型请求体完整留存的上限（脱敏后、压缩前）；超过的只留摘要。

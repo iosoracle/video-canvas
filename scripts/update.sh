@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # 生产环境更新脚本（Linux / macOS），无需克隆仓库，可直接通过管道运行：
-#   curl -fsSL https://raw.githubusercontent.com/zaylora/video-canvas/master/scripts/update.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/iosoracle/video-canvas/master/scripts/update.sh | bash
 #
 # 流程：改 IMAGE_TAG → 取目标版本的 compose 文件 → 确保有 Agent 服务令牌 → 拉镜像 → 备份数据库和 Agent 的数据（在线）→ 重建 → 等新版本健康
 # 任何一步失败都会退回更新前的 IMAGE_TAG 和 compose 文件。后台「一键升级」（updater 容器）调用的也是这个脚本。
 set -euo pipefail
 
-REPO="zaylora/video-canvas"
+REPO="iosoracle/video-canvas"
 RAW="https://raw.githubusercontent.com/$REPO"
 ROOT=""
 TAG=""
@@ -21,7 +21,7 @@ usage() {
   cat <<'EOF'
 用法：update.sh [选项]
 
-部署目录按以下顺序确定：--dir 指定 > 当前目录（含 .env）> 脚本所在目录（含 .env）> ./video-canvas
+部署目录按以下顺序确定：--dir 指定 > 当前目录（含 .env）> 脚本所在目录（含 .env）> ./lemon
 
 拉取镜像并重建 backend / plugin-runner / web，数据卷（数据库、素材）保持不变。
 新版本 backend 启动时会自动执行数据库迁移；迁移只向前，所以重建前默认先备份数据库。
@@ -110,7 +110,7 @@ if [ -z "$ROOT" ]; then
   elif [ -n "$script_dir" ] && [ -f "$script_dir/.env" ] && [ -f "$script_dir/docker-compose.yml" ]; then
     ROOT="$script_dir"
   else
-    ROOT="$PWD/video-canvas"
+    ROOT="$PWD/lemon"
   fi
 fi
 [ -d "$ROOT" ] || { echo "[错误] 部署目录不存在：$ROOT，请用 --dir 指定。" >&2; exit 1; }
@@ -165,7 +165,7 @@ if [ -z "$TAG" ]; then
 fi
 NEW_TAG="$TAG"
 PG_USER="$(env_value POSTGRES_USER)"; PG_USER="${PG_USER:-postgres}"
-PG_DB="$(env_value POSTGRES_DB)"; PG_DB="${PG_DB:-video_canvas}"
+PG_DB="$(env_value POSTGRES_DB)"; PG_DB="${PG_DB:-lemon}"
 
 echo "==> 部署目录：$ROOT"
 status prepare running "当前版本 $OLD_TAG，目标版本 $NEW_TAG"

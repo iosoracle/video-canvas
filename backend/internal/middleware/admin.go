@@ -6,9 +6,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/response"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/response"
 )
 
 // RoleLookup 按用户 ID 查询角色（user / admin / super_admin）。用户不存在时返回空字符串和 nil 错误，

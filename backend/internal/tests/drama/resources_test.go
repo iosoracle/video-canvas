@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	. "video-canvas/internal/drama"
+	. "lemon/internal/drama"
 )
 
 func docxFile(t *testing.T, name, document string) []byte {

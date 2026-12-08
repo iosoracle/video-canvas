@@ -11,10 +11,10 @@ import (
 	"testing"
 	"time"
 
-	. "video-canvas/internal/service"
+	. "lemon/internal/service"
 
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/service/aiconfigfake"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/service/aiconfigfake"
 )
 
 func TestDeriveAISecretKey(t *testing.T) {

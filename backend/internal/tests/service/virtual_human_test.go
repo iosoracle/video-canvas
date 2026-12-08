@@ -10,12 +10,12 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
+	. "lemon/internal/service"
 )
 
 // 本文件测试真人库服务（VirtualHumanService）：加入 / 加图 / 重新提交时的备案提交，审核状态刷新与节流，

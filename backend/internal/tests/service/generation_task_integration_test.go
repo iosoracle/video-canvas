@@ -11,17 +11,17 @@ import (
 	"testing"
 	"time"
 
-	. "video-canvas/internal/service"
+	. "lemon/internal/service"
 
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 	gormlogger "gorm.io/gorm/logger"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
 )
 
 // 本文件是任务服务 + 真实仓储的集成测试：验证积分事务、幂等、并发迁移在真实 PostgreSQL 上的行为。

@@ -9,8 +9,8 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
-	. "video-canvas/internal/repository"
+	"lemon/internal/model"
+	. "lemon/internal/repository"
 )
 
 // slotDB 为名额用例建独立 schema：名额的占用数是全表统计，需要和其它用例隔离。

@@ -7,8 +7,8 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
 )
 
 // 平台 API 里审批的三个无状态操作。方案二里审批记录和状态流转归 Agent 服务，Go 只保留和钱、画布、生成任务有关的规则：

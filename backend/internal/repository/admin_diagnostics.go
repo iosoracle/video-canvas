@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // AdminRequestFilter 只查询发起管理员自己的失败生成与试跑记录。

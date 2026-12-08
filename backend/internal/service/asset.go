@@ -18,14 +18,16 @@ import (
 	"unicode/utf8"
 
 	"go.uber.org/zap"
+	"golang.org/x/sync/singleflight"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/storage"
+	"lemon/internal/config"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/pkg/videoframe"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
+	"lemon/internal/storage"
 )
 
 const (
@@ -87,6 +89,8 @@ type AssetService struct {
 	assetReferences      AssetReferenceRepo
 	dramaAssetReferences DramaAssetReferenceRepo
 	referenceCanvases    AssetReferenceCanvasRepo
+	posterFrames         *videoframe.Extractor // 本地首帧封面抽帧器（ffmpeg）；为 nil 时封面回退 404
+	posterGroup          singleflight.Group    // 同一视频封面并发只生成一次
 }
 
 // SetCanvasReferences 配置协作模型调用所需的素材授权来源。
@@ -696,6 +700,8 @@ type FileTarget struct {
 	Local       *storage.LocalStorage // 非空：由后端直接提供文件
 	RedirectURL string                // 非空：302 跳转目标
 	MaxAge      time.Duration         // 允许浏览器缓存这次跳转的时长
+	Inline      io.ReadCloser         // 非空：直接内联返回这些字节（本地生成的视频封面）
+	ContentType string                // Inline 的 MIME 类型
 }
 
 // ResolveFile 按对象 key 找到素材所在的存储，并决定怎么提供这个文件。

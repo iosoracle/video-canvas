@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"video-canvas/internal/provider"
+	"lemon/internal/provider"
 )
 
 func TestCatalog_ModelLimits(t *testing.T) {

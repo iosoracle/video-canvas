@@ -7,7 +7,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 func collaborationCandidatePrefix(task *model.GenerationTask) string {

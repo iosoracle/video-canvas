@@ -3,8 +3,8 @@ package handler
 import (
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/pkg/response"
+	"lemon/internal/middleware"
+	"lemon/internal/pkg/response"
 )
 
 // AdminMeHandler 返回当前管理员的身份，前端据此决定是否显示写操作（插件 / 渠道的写接口只有 super_admin 能调）。

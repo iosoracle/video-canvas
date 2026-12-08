@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/provider"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/provider"
+	. "lemon/internal/service/agent"
 )
 
 // fakeWeb 扮演联网能力：记下调用，按脚本回放。
@@ -179,7 +179,7 @@ func TestWebTools_PerSegmentCallLimit(t *testing.T) {
 	}
 }
 
-// 后台的小镜要查官方文档、价格页来对接平台，搜索和读网页次数多，不受每轮 20 次的限制；画布照旧有上限。
+// 后台的小柠要查官方文档、价格页来对接平台，搜索和读网页次数多，不受每轮 20 次的限制；画布照旧有上限。
 func TestWebTools_AdminModeHasNoCallLimit(t *testing.T) {
 	web := &fakeWeb{}
 	svc, _, rc := adminEnv(newAdminFake())

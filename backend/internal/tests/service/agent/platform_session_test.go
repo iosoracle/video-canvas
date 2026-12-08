@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/pkg/errcode"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/pkg/errcode"
+	. "lemon/internal/service/agent"
 )
 
 // 方案二里会话、运行归 Agent 服务，REST 接口由它实现；但画布归属、模型清单、消息里引用的校验、撤销所依据的改动记录

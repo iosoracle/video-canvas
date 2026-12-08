@@ -7,8 +7,8 @@ import (
 	"regexp"
 	"strings"
 
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
 )
 
 // 渠道下的模型管理：拉取时标记已存在的模型、导入“待配置”模型、渠道内排序。

@@ -9,9 +9,9 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/service"
 )
 
 // deleteEpisodeFake 是三集、没有进行中任务、画布上有各种出现集数资产的短剧。

@@ -3,9 +3,9 @@ package handler
 import (
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/response"
-	"video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/pkg/response"
+	"lemon/internal/service"
 )
 
 // AdminStatsHandler 是后台总览页的任务统计接口（admin 与 super_admin 都能读）。

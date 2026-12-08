@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	. "video-canvas/internal/drama"
-	"video-canvas/migrations"
+	. "lemon/internal/drama"
+	"lemon/migrations"
 )
 
 // fakeCatalog 构造一个目录快照，enabled 里的键是 EnabledKey(kind, key)。

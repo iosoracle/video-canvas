@@ -8,12 +8,12 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/cache"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/utils"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service"
+	"lemon/internal/cache"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/utils"
+	"lemon/internal/repository"
+	. "lemon/internal/service"
 )
 
 func codeOf(err error) int {

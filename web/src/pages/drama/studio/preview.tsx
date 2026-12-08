@@ -25,7 +25,7 @@ const aspectValue = (ratio: string) => {
 
 /**
  * 播放器背后的氛围光：把当前画面的海报放大、虚化、压低透明度铺在底下，
- * 换片段时淡入淡出；没有画面时只有一团琥珀色的暗光。
+ * 换片段时淡入淡出；没有画面时只有一团柠檬绿色的暗光。
  */
 function Ambient({ src }: { src: string | null }) {
   return (

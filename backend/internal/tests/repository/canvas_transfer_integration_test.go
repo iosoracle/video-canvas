@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	"video-canvas/internal/model"
-	. "video-canvas/internal/repository"
+	"lemon/internal/model"
+	. "lemon/internal/repository"
 )
 
 // 导入事务：任何一步失败都整体回滚，成功时素材、画布两类行都落库。

@@ -4,8 +4,8 @@ import (
 	"errors"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/repository"
 )
 
 const collaborationFixture = `{"nodes":[{"id":"group","type":"group"},{"id":"node","type":"canvas","parentId":"group"}],"edges":[],"appearance":{"background":"grid"},"viewport":{"x":5,"y":8,"zoom":0.6}}`

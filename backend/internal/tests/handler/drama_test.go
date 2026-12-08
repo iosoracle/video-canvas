@@ -12,14 +12,14 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/drama"
-	"video-canvas/internal/handler"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
-	"video-canvas/internal/tests/dramafake"
+	"lemon/internal/drama"
+	"lemon/internal/handler"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/repository"
+	"lemon/internal/service"
+	"lemon/internal/tests/dramafake"
 )
 
 // httpDramaRepo 只提供 HTTP 场景需要的读取原语，其他调用会暴露为测试失败。

@@ -5,7 +5,7 @@
 // 视频提示词格式化器在子包 format（依赖本包的类型）。
 package marketing
 
-import "video-canvas/internal/stepkit"
+import "lemon/internal/stepkit"
 
 // Studio 是营销环节在后台「环节技能」页的分组。
 const Studio = "marketing"

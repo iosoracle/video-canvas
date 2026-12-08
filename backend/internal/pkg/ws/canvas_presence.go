@@ -7,7 +7,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"video-canvas/internal/pkg/idcodec"
+	"lemon/internal/pkg/idcodec"
 )
 
 // TypeCanvasPresence carries temporary canvas presence without edit content.

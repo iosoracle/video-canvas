@@ -9,13 +9,13 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/provider/plugin"
-	"video-canvas/internal/provider/pluginmeta"
-	"video-canvas/internal/provider/pluginrunner"
-	"video-canvas/plugins"
+	"lemon/internal/config"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/provider/plugin"
+	"lemon/internal/provider/pluginmeta"
+	"lemon/internal/provider/pluginrunner"
+	"lemon/plugins"
 )
 
 type imagePluginCode string

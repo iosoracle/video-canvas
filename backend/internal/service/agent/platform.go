@@ -6,9 +6,9 @@ import (
 	"strings"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider"
 )
 
 // 平台 API 的「上下文模式」。

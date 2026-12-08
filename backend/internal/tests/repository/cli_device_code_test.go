@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	. "video-canvas/internal/repository"
+	"lemon/internal/model"
+	. "lemon/internal/repository"
 )
 
 // 发起方 IP 要随记录落库、能读回来（授权页展示它）；过期清理只删过期早于截止时间的记录。

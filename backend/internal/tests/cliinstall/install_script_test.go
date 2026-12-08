@@ -14,13 +14,13 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/cliinstall"
+	"lemon/internal/cliinstall"
 )
 
-const latest = "https://github.com/zaylora/video-canvas/releases/latest/download"
+const latest = "https://github.com/iosoracle/video-canvas/releases/latest/download"
 
 // 假安装包的内容与它真实的 sha256
-const packageBody = "fake video-canvas-cli package"
+const packageBody = "fake lemon-cli package"
 
 func packageSHA() string {
 	sum := sha256.Sum256([]byte(packageBody))
@@ -68,7 +68,7 @@ func newFakeEnv(t *testing.T, opts fakeOpts) fakeEnv {
 	writeExec(t, filepath.Join(env.bin, "node"),
 		fmt.Sprintf("#!/bin/sh\nif [ \"$1\" = \"-v\" ]; then echo v%s; exit 0; fi\nexit %d\n", version, nodeOK))
 	writeExec(t, filepath.Join(root, "vc-template"),
-		fmt.Sprintf("#!/bin/sh\necho \"vc $*\" >> %q\necho \"video-canvas-cli 1.0.0\"\n", env.log))
+		fmt.Sprintf("#!/bin/sh\necho \"vc $*\" >> %q\necho \"lemon-cli 1.0.0\"\n", env.log))
 	sha := packageSHA()
 	if opts.badChecksum {
 		sha = strings.Repeat("0", 64)
@@ -83,7 +83,7 @@ done
 echo "curl $url" >> %q
 case "$url" in
   *missing*) exit 22 ;;
-  *.tgz.sha256) printf '%%s  video-canvas-cli.tgz\n' %q > "$out" ;;
+  *.tgz.sha256) printf '%%s  lemon-cli.tgz\n' %q > "$out" ;;
   *.tgz) printf '%%s' %q > "$out" ;;
   *) exit 22 ;;
 esac
@@ -160,13 +160,13 @@ func TestInstallSh_DownloadsVerifiesInstallsThenSkill(t *testing.T) {
 	if res.code != 0 {
 		t.Fatalf("退出码 %d：%s", res.code, res.stderr)
 	}
-	for _, want := range []string{"curl " + latest + "/video-canvas-cli.tgz", "curl " + latest + "/video-canvas-cli.tgz.sha256"} {
+	for _, want := range []string{"curl " + latest + "/lemon-cli.tgz", "curl " + latest + "/lemon-cli.tgz.sha256"} {
 		if !contains(res.calls, want) {
 			t.Fatalf("缺少调用 %q：%v", want, res.calls)
 		}
 	}
 	installs := npmInstalls(res.calls)
-	if len(installs) != 1 || !regexp.MustCompile(`^npm install -g /.+/video-canvas-cli\.tgz$`).MatchString(installs[0]) {
+	if len(installs) != 1 || !regexp.MustCompile(`^npm install -g /.+/lemon-cli\.tgz$`).MatchString(installs[0]) {
 		t.Fatalf("npm 安装调用不对：%v", installs)
 	}
 	if res.calls[len(res.calls)-1] != "vc skill install" {
@@ -203,11 +203,11 @@ func TestInstallSh_DownloadFailureMentionsMirrorInEveryLocale(t *testing.T) {
 
 func TestInstallSh_VersionAndMirrorOverrides(t *testing.T) {
 	res := runInstall(t, newFakeEnv(t, fakeOpts{}), "VC_CLI_VERSION=v0.7.3")
-	if want := "curl https://github.com/zaylora/video-canvas/releases/download/v0.7.3/video-canvas-cli.tgz"; !contains(res.calls, want) {
+	if want := "curl https://github.com/iosoracle/video-canvas/releases/download/v0.7.3/lemon-cli.tgz"; !contains(res.calls, want) {
 		t.Fatalf("指定版本没走对应 tag：%v", res.calls)
 	}
 	res = runInstall(t, newFakeEnv(t, fakeOpts{}), "VC_DOWNLOAD_BASE=https://mirror.example.com/vc/")
-	if want := "curl https://mirror.example.com/vc/video-canvas-cli.tgz"; !contains(res.calls, want) {
+	if want := "curl https://mirror.example.com/vc/lemon-cli.tgz"; !contains(res.calls, want) {
 		t.Fatalf("镜像地址没生效：%v", res.calls)
 	}
 }
@@ -219,7 +219,7 @@ func TestInstallSh_FallsBackToHomeLocalWithoutGlobalPermission(t *testing.T) {
 	}
 	installs := npmInstalls(res.calls)
 	last := installs[len(installs)-1]
-	if !regexp.MustCompile(`^npm install -g --prefix .+/\.local .+video-canvas-cli\.tgz$`).MatchString(last) {
+	if !regexp.MustCompile(`^npm install -g --prefix .+/\.local .+lemon-cli\.tgz$`).MatchString(last) {
 		t.Fatalf("没有退到 ~/.local：%v", installs)
 	}
 	if !contains(res.calls, "vc skill install") || !strings.Contains(res.stdout, ".local/bin") {
@@ -238,7 +238,7 @@ func TestInstallSh_RejectsOldNodeBeforeDownloading(t *testing.T) {
 func TestScripts_AreStaticAndPointAtGitHubRelease(t *testing.T) {
 	for name, body := range map[string][]byte{"install.sh": cliinstall.UnixScript, "install.ps1": cliinstall.WindowsScript} {
 		s := string(body)
-		for _, want := range []string{"github.com/zaylora/video-canvas/releases", "video-canvas-cli.tgz", ".sha256", "skill install"} {
+		for _, want := range []string{"github.com/iosoracle/video-canvas/releases", "lemon-cli.tgz", ".sha256", "skill install"} {
 			if !strings.Contains(s, want) {
 				t.Fatalf("%s 缺少 %q", name, want)
 			}

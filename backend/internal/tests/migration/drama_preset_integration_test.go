@@ -7,14 +7,14 @@ import (
 	"sync"
 	"testing"
 
-	"video-canvas/internal/drama"
-	"video-canvas/internal/migration"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
-	"video-canvas/migrations"
+	"lemon/internal/drama"
+	"lemon/internal/migration"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/repository"
+	"lemon/internal/service"
+	"lemon/migrations"
 )
 
 func TestDramaPresetMigrationSeedsOriginalsAndDoesNotOverwriteEdits(t *testing.T) {

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/agent/canvasgraph"
+	"lemon/internal/agent/canvasgraph"
 )
 
 // storyboardPayload 是一张带分镜表节点的画布：剧本连着分镜表，分镜表里有三个镜头。

@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
 )
 
 // Markdown 导出的截断规则：单段最多 2KB，思考摘要取前 600 字。完整内容在同一运行的 JSON 导出里。

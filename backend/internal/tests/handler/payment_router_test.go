@@ -11,12 +11,12 @@ import (
 
 	"context"
 
-	. "video-canvas/internal/handler"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/payment"
-	"video-canvas/internal/pkg/utils"
-	"video-canvas/internal/router"
+	. "lemon/internal/handler"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/payment"
+	"lemon/internal/pkg/utils"
+	"lemon/internal/router"
 )
 
 const payRouterSecret = "pay-router-secret"

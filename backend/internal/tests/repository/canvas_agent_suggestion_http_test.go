@@ -12,11 +12,11 @@ import (
 	"github.com/redis/go-redis/v9"
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/utils"
-	"video-canvas/internal/pkg/ws"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/utils"
+	"lemon/internal/pkg/ws"
+	"lemon/internal/repository"
 )
 
 func TestCanvasAgentSuggestionDoesNotApplyToRestoredNode(t *testing.T) {

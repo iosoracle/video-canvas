@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/pkg/errcode"
-	agentsvc "video-canvas/internal/service/agent"
+	"lemon/internal/pkg/errcode"
+	agentsvc "lemon/internal/service/agent"
 )
 
 func TestPlatformAdminProposeIdempotencyAndErrors(t *testing.T) {

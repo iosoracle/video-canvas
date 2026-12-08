@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/agent/canvasgraph"
+	"lemon/internal/agent/canvasgraph"
 )
 
 // 本文件覆盖 Agent 建节点、建组时的尺寸与放置：节点框按画幅算（与前端 node-frame.ts 一致），

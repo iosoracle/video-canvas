@@ -9,8 +9,8 @@ import (
 	"net/http"
 	"strings"
 
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/pluginproto"
+	"lemon/internal/provider"
+	"lemon/internal/provider/pluginproto"
 )
 
 const maxImageJSONBytes = 64 << 20

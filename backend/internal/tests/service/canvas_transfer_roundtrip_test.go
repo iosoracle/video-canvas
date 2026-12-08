@@ -11,7 +11,7 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // TestCanvasTransfer_ExportThenImport 走一遍完整往返：用户 1 导出一张内容丰富的画布，文件经 JSON 序列化后由用户 9 导入。

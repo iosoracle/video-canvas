@@ -12,10 +12,10 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/migration"
-	"video-canvas/internal/migration/legacymodel"
-	"video-canvas/internal/model"
-	"video-canvas/migrations"
+	"lemon/internal/migration"
+	"lemon/internal/migration/legacymodel"
+	"lemon/internal/model"
+	"lemon/migrations"
 )
 
 // autoMigrateOnly 是 GORM 标签表达不了、只在 SQL 迁移里存在的结构，结构一致性比较时跳过。

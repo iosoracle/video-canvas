@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"slices"
 
-	"video-canvas/internal/drama"
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
+	"lemon/internal/drama"
+	"lemon/internal/model"
+	"lemon/internal/provider"
 )
 
 // runAnalyze 使用入队时冻结的全书抽样，只请求一次，不再合并分块摘要。

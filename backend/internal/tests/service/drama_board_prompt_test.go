@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/drama"
-	"video-canvas/internal/model"
+	"lemon/internal/drama"
+	"lemon/internal/model"
 )
 
 // 故事板提示词是第六个环节：内置模板随项目视图返回（前端据此拼宫格图提示词），其他环节的正文照旧不外露。

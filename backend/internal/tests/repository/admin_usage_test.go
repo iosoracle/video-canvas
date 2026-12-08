@@ -8,8 +8,8 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/model"
-	. "video-canvas/internal/repository"
+	"lemon/internal/model"
+	. "lemon/internal/repository"
 )
 
 type usageSeed struct {

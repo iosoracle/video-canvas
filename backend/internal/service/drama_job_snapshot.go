@@ -7,11 +7,11 @@ import (
 	"slices"
 	"unicode/utf8"
 
-	"video-canvas/internal/drama"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
+	"lemon/internal/drama"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
 )
 
 // dramaJobConfig 保持原模型快照顶层兼容，同时冻结本任务正文和实时名单。

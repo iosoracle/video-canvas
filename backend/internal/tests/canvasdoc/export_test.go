@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/canvasdoc"
+	"lemon/internal/canvasdoc"
 )
 
 // legacyCardID 是旧版画布节点上遗留的 characterId（角色卡已下线，导出时必须被丢弃）。

@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"strings"
 
-	"video-canvas/internal/agent/canvasgraph"
-	"video-canvas/internal/pkg/idcodec"
+	"lemon/internal/agent/canvasgraph"
+	"lemon/internal/pkg/idcodec"
 )
 
 const collaborationTimelineField = "data.timeline"

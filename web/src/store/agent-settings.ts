@@ -15,11 +15,11 @@ export type PetSettings = {
   mode: PetMode;
   /** 相对最近一个角的偏移，null 是默认位置（右下角） */
   anchor: PetAnchor | null;
-  /** 皮肤目录名（web/public/pets/{skin}）；一期只有 xiaojing */
+  /** 皮肤目录名（web/public/pets/{skin}）；一期只有 xiaoning */
   skin: string;
 };
 
-export const DEFAULT_PET_SETTINGS: PetSettings = { mode: "lively", anchor: null, skin: "xiaojing" };
+export const DEFAULT_PET_SETTINGS: PetSettings = { mode: "lively", anchor: null, skin: "xiaoning" };
 
 const PET_MODES: readonly PetMode[] = ["lively", "quiet", "hidden"];
 const PET_CORNERS: readonly PetCorner[] = ["br", "bl", "tr", "tl"];
@@ -43,7 +43,13 @@ function normalizePet(raw: unknown): PetSettings {
     anchor: anchorOk
       ? { corner: a.corner as PetCorner, dx: a.dx as number, dy: a.dy as number }
       : null,
-    skin: typeof src.skin === "string" && src.skin ? src.skin : DEFAULT_PET_SETTINGS.skin,
+    // 旧皮肤 id 兼容：小柠时期存的是 xiaoning，改名小柠后映射到 xiaoning，老用户的桌宠不丢
+    skin:
+      typeof src.skin === "string" && src.skin
+        ? src.skin === "xiaoning"
+          ? "xiaoning"
+          : src.skin
+        : DEFAULT_PET_SETTINGS.skin,
   };
 }
 

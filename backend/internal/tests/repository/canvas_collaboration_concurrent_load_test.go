@@ -15,10 +15,10 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/canvasdoc"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/ws"
-	"video-canvas/internal/repository"
+	"lemon/internal/canvasdoc"
+	"lemon/internal/model"
+	"lemon/internal/pkg/ws"
+	"lemon/internal/repository"
 )
 
 func TestCanvasCollaborationSampleTargets(t *testing.T) {

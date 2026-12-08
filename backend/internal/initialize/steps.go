@@ -1,8 +1,8 @@
 package initialize
 
 import (
-	"video-canvas/internal/marketing"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/marketing"
+	"lemon/internal/stepkit"
 )
 
 // registerSteps 把各业务包的环节登记到注册表。

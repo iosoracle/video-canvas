@@ -10,12 +10,12 @@ import (
 	"math"
 	"strings"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/configbody"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/pkg/configbody"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/repository"
+	"lemon/internal/service"
 )
 
 // RequireAdmin 实时读取数据库角色，保护所有后台读工具与运行准备。

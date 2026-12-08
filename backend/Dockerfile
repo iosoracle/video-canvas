@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # 构建上下文是仓库根目录：docker build -f backend/Dockerfile .
-# 画布 Agent 是独立的服务（agent/Dockerfile，镜像 video-canvas-agent），这个镜像里没有 Node。
+# 画布 Agent 是独立的服务（agent/Dockerfile，镜像 lemon-agent），这个镜像里没有 Node。
 
 FROM --platform=$BUILDPLATFORM golang:1.27-bookworm AS build
 
@@ -17,7 +17,7 @@ ARG BUILDTIME=unknown
 ARG TARGETOS
 ARG TARGETARCH
 RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
-    go build -trimpath -ldflags "-s -w -X video-canvas/pkg/version.Version=${VERSION} -X video-canvas/pkg/version.GitCommit=${COMMIT} -X video-canvas/pkg/version.BuildTime=${BUILDTIME}" \
+    go build -trimpath -ldflags "-s -w -X lemon/pkg/version.Version=${VERSION} -X lemon/pkg/version.GitCommit=${COMMIT} -X lemon/pkg/version.BuildTime=${BUILDTIME}" \
     -o /out/server ./cmd/server
 
 FROM alpine:3.22

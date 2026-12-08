@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/provider/netguard"
+	"lemon/internal/llmgateway"
+	"lemon/internal/provider/netguard"
 )
 
 const geminiUserBody = `{"messages":[{"role":"user","content":"x"}]}`

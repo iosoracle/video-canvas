@@ -4,9 +4,9 @@ import (
 	"context"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/payment"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/payment"
+	"lemon/internal/repository"
 )
 
 // PaymentTx 是支付订单与积分在同一个事务里的 SQL 原语，定义在 repository 包（和任务服务的 GenerationTaskTx 同样的做法）。

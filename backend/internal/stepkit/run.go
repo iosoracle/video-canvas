@@ -10,9 +10,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/llmgateway"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
 )
 
 // maxAttempts 是一次运行最多调用模型的次数：首次加一次带原因的重写。

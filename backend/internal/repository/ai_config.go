@@ -10,8 +10,8 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/configbody"
+	"lemon/internal/model"
+	"lemon/internal/pkg/configbody"
 )
 
 // AIConfigRepository 是 AI 配置（模型 / 凭证）的数据访问。

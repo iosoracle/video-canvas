@@ -1,4 +1,4 @@
-// 小镜（画布里的 Agent）：复杂操作交给它；需要人拍板的动作它停下来等审批，命令行只负责把条目摊开、把人的决定送回去。
+// 小柠（画布里的 Agent）：复杂操作交给它；需要人拍板的动作它停下来等审批，命令行只负责把条目摊开、把人的决定送回去。
 
 import { APIError, request } from "../client.ts";
 import { retryNotice, withRetry } from "../retry.ts";
@@ -38,7 +38,7 @@ const AGENT_USAGE =
   "      agent approve <审批编号> [--session 会话编号] [--items 0,1] [--reject] [--answer 文本]\n" +
   "      agent cancel <运行编号>";
 
-/** 小镜事件里的审批条目：一行一条，approval.created 的展示与 approve 前的摘要共用。 */
+/** 小柠事件里的审批条目：一行一条，approval.created 的展示与 approve 前的摘要共用。 */
 function describeApprovalItems(payload: Record<string, unknown>): string[] {
   const items = Array.isArray(payload.items) ? payload.items : [];
   return items.map((raw, i) => {
@@ -254,7 +254,7 @@ async function pullAgentEvents(
 }
 
 /**
- * 把一件事交给小镜做。默认只提交并打印运行编号；加 --watch 才跟到它有回复或需要审批。
+ * 把一件事交给小柠做。默认只提交并打印运行编号；加 --watch 才跟到它有回复或需要审批。
  *
  * 为什么默认不跟：Agent 跑一轮可能几分钟、也可能停在审批等一整夜，脚本不该被它挂住。
  */
@@ -278,7 +278,7 @@ export async function agentRun(ctx: Ctx, args: Args): Promise<void> {
 
   const snapshot = await tryCollaboration(ctx, code);
   if (snapshot?.role === "viewer") {
-    throw new CollaborationError(-1, "仅查看成员不能启动小镜", 403, "permission_denied");
+    throw new CollaborationError(-1, "仅查看成员不能启动小柠", 403, "permission_denied");
   }
   if (snapshot) body.collaboration_epoch = encodeWireVersion(snapshot.epoch);
   const { sid, cursor: startCursor } = await resolveAgentSession(
@@ -302,7 +302,7 @@ export async function agentRun(ctx: Ctx, args: Args): Promise<void> {
       ctx,
       { session_id: sid, run },
       [
-        `已交给小镜：运行 ${run.id}（会话 ${sid}）`,
+        `已交给小柠：运行 ${run.id}（会话 ${sid}）`,
         "加 --watch 可以跟到它跑完；停下来要你确认时，用 vc agent approve 决策。",
       ].join("\n"),
     );
@@ -342,7 +342,7 @@ export async function agentRun(ctx: Ctx, args: Args): Promise<void> {
     ? "它停下来等你确认：按上面列出的编号批准，或 --reject 驳回。"
     : watch.finished
       ? `运行已结束（${watch.finished}）。`
-      : "小镜已回复。它若还在后台收尾，用 vc agent events 接着看。";
+      : "小柠已回复。它若还在后台收尾，用 vc agent events 接着看。";
   emit(ctx, { session_id: sid, run, events: printed, waiting: watch.waiting }, tail);
 }
 
@@ -461,7 +461,7 @@ export async function agentSessions(ctx: Ctx, args: Args): Promise<void> {
   emit(
     ctx,
     sessions,
-    sessions.map(({ id, title }) => `${id}\t${title}`).join("\n") || "还没有小镜会话",
+    sessions.map(({ id, title }) => `${id}\t${title}`).join("\n") || "还没有小柠会话",
   );
 }
 
@@ -502,7 +502,7 @@ export async function agentControl(
   } else if (action === "resume") {
     body = { add_budget: intFlag(args.flags, "add-budget", 0, { min: 0, max: 100_000 }) };
   } else {
-    await askYes(ctx, `撤销小镜运行 ${rid} 对画布的修改？输入 yes 确认：`, "已取消撤销");
+    await askYes(ctx, `撤销小柠运行 ${rid} 对画布的修改？输入 yes 确认：`, "已取消撤销");
   }
   const result = await request<unknown>({
     base: baseOf(ctx),

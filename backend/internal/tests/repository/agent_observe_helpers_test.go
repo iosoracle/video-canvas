@@ -1,9 +1,9 @@
 package repository_test
 
 import (
-	"video-canvas/internal/model"
-	. "video-canvas/internal/repository"
-	agentsvc "video-canvas/internal/service/agent"
+	"lemon/internal/model"
+	. "lemon/internal/repository"
+	agentsvc "lemon/internal/service/agent"
 )
 
 // runsOf 让仓储测试里的观测服务只认这一个运行：按用户和 id 读运行。

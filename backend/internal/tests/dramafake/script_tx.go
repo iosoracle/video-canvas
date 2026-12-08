@@ -7,8 +7,8 @@ import (
 	"context"
 	"slices"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/repository"
 )
 
 // ScriptTx 在内存里实现剧本结构相关的 DramaTx 方法，其余方法仍由内嵌的接口承接（未实现的会 panic，暴露漏掉的调用）。

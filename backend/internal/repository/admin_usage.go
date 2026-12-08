@@ -6,7 +6,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // AdminUsageRepository 是后台「使用记录」的只读查询：全站生成任务的流水、摘要与详情。

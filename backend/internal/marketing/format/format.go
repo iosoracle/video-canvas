@@ -16,7 +16,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"video-canvas/internal/marketing"
+	"lemon/internal/marketing"
 )
 
 // ErrTooLong 表示按全部删减规则处理后，提示词仍超出模型上限。调用方把它翻译成业务错误码（68008）。

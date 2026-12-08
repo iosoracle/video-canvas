@@ -7,8 +7,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"video-canvas/internal/model"
-	"video-canvas/pkg/pagination"
+	"lemon/internal/model"
+	"lemon/pkg/pagination"
 )
 
 // 素材库列表的分页规则。

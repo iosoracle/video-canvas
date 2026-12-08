@@ -8,13 +8,13 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	. "video-canvas/internal/service"
-	"video-canvas/internal/service/stepfake"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/llmgateway"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	. "lemon/internal/service"
+	"lemon/internal/service/stepfake"
+	"lemon/internal/stepkit"
 )
 
 const (

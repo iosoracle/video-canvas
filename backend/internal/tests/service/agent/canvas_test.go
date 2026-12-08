@@ -12,13 +12,13 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/agent/canvasgraph"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/ws"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/agent/canvasgraph"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/ws"
+	"lemon/internal/repository"
+	. "lemon/internal/service/agent"
 )
 
 // fakeAgentCanvasRepo 是内存版 AgentCanvasRepo：画布带 revision，提交时按乐观锁校验，

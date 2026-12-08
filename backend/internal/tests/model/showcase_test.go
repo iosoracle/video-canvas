@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	. "video-canvas/internal/model"
+	. "lemon/internal/model"
 )
 
 // TestUpdateShowcaseItemReq_PosterAssetID 验证“没传 / 传 null / 传数字”三种情形能被可靠区分，

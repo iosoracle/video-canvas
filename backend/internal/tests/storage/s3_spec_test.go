@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	. "video-canvas/internal/storage"
+	. "lemon/internal/storage"
 )
 
 func specOSS() Spec {

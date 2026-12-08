@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/llmgateway"
+	"lemon/internal/llmgateway"
 )
 
 // 上游连着、一直发心跳（注释行）却一个事件都没有：空闲计时被注释行反复重置，只有首事件看门狗能收它。

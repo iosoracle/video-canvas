@@ -24,7 +24,7 @@ export const REPAIR_COPY_FAILED =
 
 /** 每段修复信息的开头：交代要做什么，并说明版本号不用管 */
 export const REPAIR_INTRO =
-  "我的 video-canvas 协议插件出错了，请按插件契约修复，输出完整的 .js 文件（版本号不用改，上传时会自动递增）。";
+  "我的 lemon 协议插件出错了，请按插件契约修复，输出完整的 .js 文件（版本号不用改，上传时会自动递增）。";
 
 /** 修复信息里的插件：key 拿不到就整行省略；版本号拿不到只省略版本号 */
 export type RepairPlugin = {

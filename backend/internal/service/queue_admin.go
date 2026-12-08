@@ -6,10 +6,10 @@ import (
 	"strconv"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
 )
 
 // QueueAdminRepo 是后台「任务队列」页的统计数据来源（真实实现是 repository.QueueRepository）。

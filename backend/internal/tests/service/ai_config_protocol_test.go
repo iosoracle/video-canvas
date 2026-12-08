@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	. "video-canvas/internal/service"
-	"video-canvas/internal/service/aiconfigfake"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	. "lemon/internal/service"
+	"lemon/internal/service/aiconfigfake"
 )
 
 // 渠道不绑协议、协议在模型里选之后，Registry、模型排序与批量升级的行为。

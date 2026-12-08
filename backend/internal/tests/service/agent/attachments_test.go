@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	. "lemon/internal/service/agent"
 )
 
 // newAttachmentEnv 装一个能校验附件的桥：素材 1、2 是 owner(=1) 的图片，3 太大，4 是 svg，5 是别人的。

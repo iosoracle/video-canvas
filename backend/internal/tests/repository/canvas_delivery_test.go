@@ -14,12 +14,12 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
+	"lemon/internal/service"
 )
 
 type canvasTestAssets struct {

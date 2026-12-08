@@ -15,9 +15,9 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider/netguard"
+	"lemon/internal/model"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider/netguard"
 )
 
 const endpoint = "https://api.frankfurter.dev/v1/latest?from=USD&to=CNY"

@@ -3,9 +3,9 @@ package handler
 import (
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/response"
-	"video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/pkg/response"
+	"lemon/internal/service"
 )
 
 // AdminLogHandler 处理后台日志管理接口（/admin/logs）。必须挂在 JWTAuth + RequireActive + RequireAdmin 之后，全部只读。

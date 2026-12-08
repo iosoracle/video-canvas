@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
 )
 
 // mcAsAgent 把夹具改成合法的 Agent 模型：对话用的大语言模型，有上下文窗口，按 Token 计费，可以声明能看图。

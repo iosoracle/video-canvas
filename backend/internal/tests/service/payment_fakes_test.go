@@ -8,11 +8,11 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/payment"
-	"video-canvas/internal/pkg/ws"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/payment"
+	"lemon/internal/pkg/ws"
+	"lemon/internal/repository"
+	. "lemon/internal/service"
 )
 
 // ---------- 内存版支付仓储 ----------

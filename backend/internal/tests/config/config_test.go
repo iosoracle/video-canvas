@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	. "video-canvas/internal/config"
+	. "lemon/internal/config"
 )
 
 // 并发上限、初始积分、登录记录保留天数已改为后台「注册设置」的库值 + service 里的代码常量，

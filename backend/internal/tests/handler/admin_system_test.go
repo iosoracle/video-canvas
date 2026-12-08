@@ -9,13 +9,13 @@ import (
 	"strings"
 	"testing"
 
-	. "video-canvas/internal/handler"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/pkg/errcode"
+	. "lemon/internal/handler"
+	"lemon/internal/middleware"
+	"lemon/internal/pkg/errcode"
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // fakeSystemService 实现 handler.SystemService，记录 force 参数。

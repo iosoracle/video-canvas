@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	. "lemon/internal/service/agent"
 )
 
 func gzipJSON(t *testing.T, s string) []byte {

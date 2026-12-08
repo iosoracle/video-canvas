@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	. "video-canvas/internal/migration"
-	"video-canvas/internal/migration/legacymodel"
+	. "lemon/internal/migration"
+	"lemon/internal/migration/legacymodel"
 )
 
 // 模型取消版本管理后，老库里的多版本数据要收敛成每个模型一份配置：有草稿以最新草稿为准，没有草稿用已发布版本。

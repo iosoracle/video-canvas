@@ -3,9 +3,9 @@ package agent
 import (
 	"context"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/model"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
 )
 
 // RegistryAgentModels 把后台已发布、已上架的 agent 类型模型，作为画布 Agent 可选的大语言模型。

@@ -1,8 +1,8 @@
 #!/bin/sh
-# 连镜（video-canvas）命令行一键安装：装 CLI 并把配套技能装进终端助手。
+# Lemon（lemon）命令行一键安装：装 CLI 并把配套技能装进终端助手。
 # 用法：curl -fsSL <站点>/api/v1/cli/install.sh | sh
 #
-# 安装包来自 GitHub Release（每次发版附带 video-canvas-cli.tgz 与它的 .sha256），
+# 安装包来自 GitHub Release（每次发版附带 lemon-cli.tgz 与它的 .sha256），
 # 先校验 sha256 再交给 npm 本地安装。脚本是静态文件，不含任何站点地址。
 #
 # 可选环境变量：
@@ -10,8 +10,8 @@
 #   VC_DOWNLOAD_BASE  换成镜像地址（GitHub 访问不畅时），目录下要有同名的 .tgz 与 .tgz.sha256
 set -eu
 
-REPO="https://github.com/zaylora/video-canvas/releases"
-ASSET="video-canvas-cli.tgz"
+REPO="https://github.com/iosoracle/video-canvas/releases"
+ASSET="lemon-cli.tgz"
 
 say() { printf '%s\n' "$*"; }
 die() {
@@ -48,7 +48,7 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "${TMP}"' EXIT INT TERM
 PKG="${TMP}/${ASSET}"
 
-say "下载 video-canvas-cli：${BASE}/${ASSET}"
+say "下载 lemon-cli：${BASE}/${ASSET}"
 curl -fsSL "${BASE}/${ASSET}" -o "${PKG}" || die "下载失败：${BASE}/${ASSET}（GitHub 访问不畅时可设 VC_DOWNLOAD_BASE 指向镜像）"
 curl -fsSL "${BASE}/${ASSET}.sha256" -o "${TMP}/sum" || die "下载校验文件失败：${BASE}/${ASSET}.sha256"
 
@@ -68,7 +68,7 @@ else
 fi
 
 [ -x "${BIN}/vc" ] || die "安装完成但找不到 ${BIN}/vc"
-say "已装好：$("${BIN}/vc" --version 2>/dev/null || echo video-canvas-cli)"
+say "已装好：$("${BIN}/vc" --version 2>/dev/null || echo lemon-cli)"
 
 say ""
 "${BIN}/vc" skill install || say "提示：技能没装上，稍后可以手动执行 vc skill install"

@@ -5,9 +5,9 @@ import (
 	"errors"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/service"
 )
 
 func TestDramaRejectsMissingDraft(t *testing.T) {

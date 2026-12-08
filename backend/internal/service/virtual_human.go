@@ -12,12 +12,12 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
 )
 
 // VirtualHumanRepo 是真人库的数据访问接口（真实实现是 repository.VirtualHumanRepository）。

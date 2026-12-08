@@ -8,10 +8,10 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
+	. "lemon/internal/service"
 )
 
 // 本文件用真实 PostgreSQL 验证积分调整与任务冻结 / 结算并发时的正确性（行锁 + 事务）。需要 TEST_DATABASE_DSN。

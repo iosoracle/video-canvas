@@ -11,9 +11,9 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/agent/canvasgraph"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
+	"lemon/internal/agent/canvasgraph"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
 )
 
 // ErrCanvasCollaborationInput 表示生成输入与已确认的节点版本不一致。

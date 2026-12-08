@@ -7,7 +7,7 @@ import (
 	"gorm.io/datatypes"
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // ConversationRepository 是首页对话与生成记录的数据访问层。所有查询都带 user_id。

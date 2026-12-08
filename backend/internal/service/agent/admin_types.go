@@ -8,10 +8,10 @@ import (
 	"sync"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
+	"lemon/internal/service"
 )
 
 // AdminModelReader 提供后台模型原始快照，包含未启用的配置。

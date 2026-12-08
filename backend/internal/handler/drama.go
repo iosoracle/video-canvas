@@ -3,12 +3,12 @@ package handler
 import (
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/drama"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/response"
-	"video-canvas/internal/service"
-	"video-canvas/pkg/pagination"
+	"lemon/internal/drama"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/response"
+	"lemon/internal/service"
+	"lemon/pkg/pagination"
 )
 
 // maxDramaMultipartBytes 限制包含 docx 图片等附件的上传体；正文字符上限仍由服务解析后校验。

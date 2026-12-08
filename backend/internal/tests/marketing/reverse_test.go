@@ -4,9 +4,9 @@ import (
 	"encoding/base64"
 	"testing"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/marketing"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/llmgateway"
+	"lemon/internal/marketing"
+	"lemon/internal/stepkit"
 )
 
 func reverseInput(duration float64) stepkit.Input {

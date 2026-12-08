@@ -12,12 +12,12 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	. "video-canvas/internal/handler"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/payment"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/pkg/pagination"
+	. "lemon/internal/handler"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/payment"
+	"lemon/internal/pkg/errcode"
+	"lemon/pkg/pagination"
 )
 
 // ---------- 用户侧 + 回调 + 后台的 fake service ----------

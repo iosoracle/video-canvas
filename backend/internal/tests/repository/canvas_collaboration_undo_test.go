@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/repository"
 )
 
 func TestCanvasCollaborationUndoExpectedRevision(t *testing.T) {

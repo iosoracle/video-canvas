@@ -3,11 +3,11 @@ package agent
 import (
 	"context"
 
-	"video-canvas/internal/imageproc"
-	"video-canvas/internal/model"
-	"video-canvas/internal/service"
-	"video-canvas/internal/storage"
-	"video-canvas/pkg/pagination"
+	"lemon/internal/imageproc"
+	"lemon/internal/model"
+	"lemon/internal/service"
+	"lemon/internal/storage"
+	"lemon/pkg/pagination"
 )
 
 // AdminManagedUsers 是后台用户查询与管控服务，权限与积分规则仍由原服务负责。

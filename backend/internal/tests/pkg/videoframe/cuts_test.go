@@ -8,7 +8,7 @@ import (
 	"sort"
 	"testing"
 
-	"video-canvas/internal/pkg/videoframe"
+	"lemon/internal/pkg/videoframe"
 )
 
 // makeThreeScenes 合成 3 段纯色（红、蓝、绿，各 1 秒）拼成的视频，切点在 1 秒和 2 秒；没有 ffmpeg 时跳过。

@@ -10,7 +10,7 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 type collaborationFields struct {

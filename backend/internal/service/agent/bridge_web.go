@@ -8,8 +8,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
+	"lemon/internal/model"
+	"lemon/internal/provider"
 )
 
 // 联网工具的限制。

@@ -130,7 +130,7 @@
 
 - `POST /channels/:key/filing-groups` 接收 `base_url`、`project_name`、`group_type`（`AIGC` 或 `LivenessFace`）、可选 `next_token` 和 IAM 凭证。返回 `items`（每项为 `id`、`name`、`type`、`project`）、可选 `next_token` 和上游 `request_id`。下一页保持查询条件不变并原样传入 `next_token`。
 - `POST /channels/:key/filing-test` 接收 `base_url`、`project_name`、`group_id` 和可选 IAM 凭证。返回 `site`、`group`（同上，可带上游 `request_id`）。查询成功表示该组可读，上传权限由实际提交验证。
-- `POST /channels/:key/filing-groups/initialize` 仅使用渠道已保存的 IAM 凭证，自动复用同项目下名称为 `video-canvas-<channel_key>` 的唯一 `AIGC` 组；没有候选时调用方舟 `CreateAssetGroup`，再用 `GetAssetGroup` 核验并把方舟返回的 `group_id` 写回渠道。重复初始化在进程内串行，创建超时或响应丢失时先重新查询同名组，不自动重复创建。返回 `site`、`group`、`created`，待确认或失败时返回脱敏 `diagnostic`。
+- `POST /channels/:key/filing-groups/initialize` 仅使用渠道已保存的 IAM 凭证，自动复用同项目下名称为 `lemon-<channel_key>` 的唯一 `AIGC` 组；没有候选时调用方舟 `CreateAssetGroup`，再用 `GetAssetGroup` 核验并把方舟返回的 `group_id` 写回渠道。重复初始化在进程内串行，创建超时或响应丢失时先重新查询同名组，不自动重复创建。返回 `site`、`group`、`created`，待确认或失败时返回脱敏 `diagnostic`。
 - 方舟查询失败时返回 `diagnostic`（`message`、可选 `code` 和方舟 `request_id`）。缺少 `ListAssetGroups` 权限时，可在高级设置手填已有素材组 ID，通过 `filing-test` 验证读取权限。
 
 ### 审计日志

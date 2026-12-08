@@ -9,12 +9,12 @@ import (
 	"strconv"
 	"testing"
 
-	"video-canvas/internal/handler"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/router"
-	"video-canvas/internal/service"
+	"lemon/internal/handler"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/router"
+	"lemon/internal/service"
 )
 
 func verifyPaidAutomationHTTP(t *testing.T, env *gtiEnv, access *service.CanvasCollaborationService, issued *service.CanvasAutomationKeyView, key model.CanvasAutomationKey, task uint64, overBudget *model.CreateGenerationTaskReq) {

@@ -3,8 +3,8 @@ package handler
 import (
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/response"
+	"lemon/internal/model"
+	"lemon/internal/pkg/response"
 )
 
 // PlanningPause 在当前任务完成后暂停规划。

@@ -5,8 +5,8 @@ import (
 	"maps"
 	"testing"
 
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/pluginmeta"
+	"lemon/internal/provider"
+	"lemon/internal/provider/pluginmeta"
 )
 
 // 三个 OpenAI 协议插件（文本 / 图片 / 对话生图）都声明协议设置 pathPrefix：接口路径里的版本段，默认 /v1。

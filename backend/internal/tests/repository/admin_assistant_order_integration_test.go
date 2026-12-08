@@ -7,11 +7,11 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/configbody"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
-	agentsvc "video-canvas/internal/service/agent"
+	"lemon/internal/model"
+	"lemon/internal/pkg/configbody"
+	"lemon/internal/repository"
+	"lemon/internal/service"
+	agentsvc "lemon/internal/service/agent"
 )
 
 func TestAdminAssistantShortOrderAndLegacyRollbackRealDB(t *testing.T) {

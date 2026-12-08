@@ -298,7 +298,7 @@ describe("拖动", () => {
 });
 
 describe("浮窗打开", () => {
-  // 浮窗打开时画布上的小镜收起，气泡没处显示：这期间什么都不收，画布提醒由 canvasNotice 改走 toast
+  // 浮窗打开时画布上的小柠收起，气泡没处显示：这期间什么都不收，画布提醒由 canvasNotice 改走 toast
   test("打开时不收任何气泡", () => {
     const assistant = make({ source: "assistant", priority: "approval" });
     const result = make({ source: "result", priority: "result" });

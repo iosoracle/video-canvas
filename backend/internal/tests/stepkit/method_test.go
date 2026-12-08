@@ -7,7 +7,7 @@ import (
 	"errors"
 	"testing"
 
-	"video-canvas/internal/stepkit"
+	"lemon/internal/stepkit"
 )
 
 // fakeLibrary 是内存技能库：按「名字 + 版本」存正文，enabled 控制启停。

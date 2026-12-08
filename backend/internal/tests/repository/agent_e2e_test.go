@@ -17,16 +17,16 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/agent/canvasgraph"
-	agenthandler "video-canvas/internal/handler/agent"
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	. "video-canvas/internal/repository"
-	"video-canvas/internal/router"
-	agentsvc "video-canvas/internal/service/agent"
+	"lemon/internal/agent/canvasgraph"
+	agenthandler "lemon/internal/handler/agent"
+	"lemon/internal/llmgateway"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	. "lemon/internal/repository"
+	"lemon/internal/router"
+	agentsvc "lemon/internal/service/agent"
 )
 
 // 端到端：真正的 Node 进程 + 真正的 Go 桥 HTTP 服务 + 真实 PostgreSQL + 假的 LLM 上游。

@@ -5,8 +5,8 @@ import (
 	"sort"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
 )
 
 // AIStatsRepo 是总览统计的数据访问接口，由 repository.AIStatsRepository 实现，测试里用内存 fake 替换。

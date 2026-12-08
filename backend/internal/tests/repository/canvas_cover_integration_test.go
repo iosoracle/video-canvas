@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"video-canvas/internal/model"
-	. "video-canvas/internal/repository"
+	"lemon/internal/model"
+	. "lemon/internal/repository"
 )
 
 // 封面写回的条件更新与列表联查，在真实数据库上验证。

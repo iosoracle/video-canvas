@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/model"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/model"
+	. "lemon/internal/service/agent"
 )
 
 func TestAdminPricingRound(t *testing.T) {

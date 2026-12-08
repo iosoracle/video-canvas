@@ -12,12 +12,12 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	. "video-canvas/internal/handler/agent"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	agentsvc "video-canvas/internal/service/agent"
-	"video-canvas/pkg/pagination"
+	. "lemon/internal/handler/agent"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	agentsvc "lemon/internal/service/agent"
+	"lemon/pkg/pagination"
 )
 
 // fakeSkillAPI 记录 handler 传给业务层的参数，并按 err 返回业务错误。

@@ -12,7 +12,7 @@ import (
 	"github.com/redis/go-redis/v9"
 	"go.uber.org/zap"
 
-	"video-canvas/internal/pkg/logger"
+	"lemon/internal/pkg/logger"
 )
 
 // TicketTTL 是 ticket 的有效期。ticket 只用来换一次 WebSocket 连接，所以要短。

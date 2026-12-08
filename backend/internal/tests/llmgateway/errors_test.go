@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/provider/netguard"
+	"lemon/internal/llmgateway"
+	"lemon/internal/provider/netguard"
 )
 
 func streamOnce(t *testing.T, g *llmgateway.Gateway, tg llmgateway.Target) (*llmgateway.Result, error) {

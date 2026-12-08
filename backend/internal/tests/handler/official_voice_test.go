@@ -8,11 +8,11 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	. "video-canvas/internal/handler"
+	. "lemon/internal/handler"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/model"
-	"video-canvas/internal/service"
+	"lemon/internal/config"
+	"lemon/internal/model"
+	"lemon/internal/service"
 )
 
 // GET /assets/official 返回官方音色列表，带缩略图地址与官方溯源 ID，

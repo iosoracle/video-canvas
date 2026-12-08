@@ -8,7 +8,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // ErrAdminOperationUncertain 表示条目已开始但未确认完成，必须核对业务现状后新建审批。

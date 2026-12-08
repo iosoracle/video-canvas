@@ -3,8 +3,8 @@ package service
 import (
 	"errors"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/provider"
+	"lemon/internal/llmgateway"
+	"lemon/internal/provider"
 )
 
 // upstreamText 取文本模型调用错误里上游返回的错误原文，给用户看真实的失败原因；

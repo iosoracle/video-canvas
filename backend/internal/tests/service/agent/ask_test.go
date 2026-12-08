@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/model"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/model"
+	. "lemon/internal/service/agent"
 )
 
 // 提问卡一次列多个问题：提议（参数校验和归一化）、解析（逐题校验回答）、给模型的文字。

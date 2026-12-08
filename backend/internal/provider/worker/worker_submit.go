@@ -8,8 +8,8 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
+	"lemon/internal/model"
+	"lemon/internal/provider"
 )
 
 // submit 处理 pending 任务：交给插件宿主提交，按结果进入轮询（异步）、直接转存（同步即时成功）或失败。

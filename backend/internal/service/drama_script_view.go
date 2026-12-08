@@ -1,6 +1,6 @@
 package service
 
-import "video-canvas/internal/pkg/idcodec"
+import "lemon/internal/pkg/idcodec"
 
 // DramaScriptElementView 是剧本里的一行；请求里 id 为空表示新增，没有出现在请求里的已有行视为删除。
 type DramaScriptElementView struct {

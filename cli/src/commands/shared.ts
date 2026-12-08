@@ -118,12 +118,12 @@ export function requireToken(ctx: Ctx): string {
       [
         `已保存的登录态属于 ${saved ?? "（凭据里没有记录登录站点）"}，而这次要访问的是 ${requested}。`,
         "令牌只在登录时的站点上有效，不会带到别的站点；",
-        `要用这个站点请先执行：video-canvas-cli login --base ${requested}`,
+        `要用这个站点请先执行：lemon-cli login --base ${requested}`,
       ].join("\n"),
       2,
     );
   }
-  if (!ctx.token) throw new APIError(-1, "还没有登录，先执行 `video-canvas-cli login`", 0);
+  if (!ctx.token) throw new APIError(-1, "还没有登录，先执行 `lemon-cli login`", 0);
   return ctx.token;
 }
 

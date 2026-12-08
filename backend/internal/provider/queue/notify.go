@@ -11,9 +11,9 @@ import (
 	"github.com/riverqueue/river/rivertype"
 	"go.uber.org/zap"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider"
+	"lemon/internal/model"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider"
 )
 
 // notifyWorker 是通知 Agent 的 River worker：读任务的最终状态，交给 provider.AgentNotifier 送达。

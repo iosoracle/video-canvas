@@ -12,15 +12,15 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	. "video-canvas/internal/handler"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/utils"
-	"video-canvas/internal/router"
-	"video-canvas/internal/service"
-	"video-canvas/internal/service/stepfake"
-	"video-canvas/internal/stepkit"
+	. "lemon/internal/handler"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/utils"
+	"lemon/internal/router"
+	"lemon/internal/service"
+	"lemon/internal/service/stepfake"
+	"lemon/internal/stepkit"
 )
 
 // 本文件测试环节后台接口 /admin/steps、/admin/step-trials：鉴权、参数校验、业务错误码、成功响应。

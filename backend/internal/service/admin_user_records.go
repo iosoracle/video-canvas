@@ -5,9 +5,9 @@ import (
 	"encoding/base64"
 	"strconv"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
 )
 
 // 后台用户详情的三个记录列表：游标分页，按 id 倒序。

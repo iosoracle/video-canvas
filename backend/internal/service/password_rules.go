@@ -4,7 +4,7 @@ import (
 	_ "embed" // 弱密码表随二进制分发
 	"strings"
 
-	"video-canvas/internal/pkg/errcode"
+	"lemon/internal/pkg/errcode"
 )
 
 // 统一密码规则（docs/design/个人中心/个人中心.md §6.8）：注册、个人中心改密码、后台手填重置三处共用 validateNewPassword。

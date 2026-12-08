@@ -10,7 +10,7 @@ import (
 	"github.com/gorilla/websocket"
 	"go.uber.org/zap"
 
-	"video-canvas/internal/pkg/logger"
+	"lemon/internal/pkg/logger"
 )
 
 // 连接参数默认值，可用 Option 覆盖（测试里会缩短）。

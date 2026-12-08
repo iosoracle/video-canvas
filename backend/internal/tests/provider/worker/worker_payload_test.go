@@ -10,10 +10,10 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider"
+	"lemon/internal/config"
+	"lemon/internal/model"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider"
 )
 
 // logFilesWk 把日志写进临时目录，返回读 app.log / payload.log 的函数。

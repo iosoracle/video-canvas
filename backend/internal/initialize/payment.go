@@ -9,17 +9,17 @@ import (
 	"go.uber.org/zap"
 	"gorm.io/gorm"
 
-	"video-canvas/internal/handler"
-	"video-canvas/internal/payment"
-	"video-canvas/internal/payment/alipay"
-	"video-canvas/internal/payment/epay"
-	"video-canvas/internal/payment/wechat"
-	"video-canvas/internal/payment/xunhupay"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/pkg/ws"
-	"video-canvas/internal/provider/netguard"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
+	"lemon/internal/handler"
+	"lemon/internal/payment"
+	"lemon/internal/payment/alipay"
+	"lemon/internal/payment/epay"
+	"lemon/internal/payment/wechat"
+	"lemon/internal/payment/xunhupay"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/pkg/ws"
+	"lemon/internal/provider/netguard"
+	"lemon/internal/repository"
+	"lemon/internal/service"
 )
 
 const (

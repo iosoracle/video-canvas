@@ -4,9 +4,9 @@ import (
 	"context"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/storage"
+	"lemon/internal/model"
+	"lemon/internal/repository"
+	"lemon/internal/storage"
 )
 
 // SkillRepo 是技能管理依赖的数据访问，由 repository.AgentSkillRepository 实现。

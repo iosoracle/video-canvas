@@ -15,7 +15,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/config"
+	"lemon/internal/config"
 )
 
 // filesRoutePrefix 是本地存储静态路由的对外前缀，URL() 与 FileServer 必须一致。

@@ -7,7 +7,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // CreateAutomationKey records a secret hash after checking the issuing member and epoch.

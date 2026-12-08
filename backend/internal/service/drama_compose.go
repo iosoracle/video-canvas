@@ -11,14 +11,14 @@ import (
 	"slices"
 	"time"
 
-	"video-canvas/internal/drama"
+	"lemon/internal/drama"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/pkg/videoframe"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/pkg/videoframe"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
 
 	"go.uber.org/zap"
 )

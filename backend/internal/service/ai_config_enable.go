@@ -7,12 +7,12 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/provider/pluginmeta"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/provider/pluginmeta"
+	"lemon/internal/repository"
 )
 
 // aiResolvedChannel 是模型 channels[0] 解析出来的渠道行，以及（非 Agent 模型）它选的协议：固定的插件版本、meta 与规范化后的协议设置。

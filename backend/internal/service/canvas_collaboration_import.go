@@ -6,9 +6,9 @@ import (
 	"errors"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
 )
 
 // StageMediaImports 暂存编辑者的素材副本，画布确认事务负责接收副本。

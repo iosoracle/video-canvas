@@ -3,8 +3,8 @@ package middleware
 import (
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/pkg/utils"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/pkg/utils"
 )
 
 // RequestID 沿用上游传入的 X-Request-ID，没有则生成一个，并回写到响应头；同时挂到请求 context 上，

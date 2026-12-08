@@ -3,7 +3,7 @@ package handler
 import (
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // AgentSuggestions 列出当前成员在当前协作代数的建议。

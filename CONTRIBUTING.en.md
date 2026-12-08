@@ -1,6 +1,6 @@
 # Contributing guide
 
-Thanks for helping improve 连镜 (`video-canvas`). This guide explains how to file issues, commit code and open pull requests. For environment setup, architecture and check commands, see the [development guide](docs/development.en.md). Some linked documents are in Chinese.
+Thanks for helping improve Lemon (`lemon`). This guide explains how to file issues, commit code and open pull requests. For environment setup, architecture and check commands, see the [development guide](docs/development.en.md). Some linked documents are in Chinese.
 
 [简体中文](CONTRIBUTING.md)
 

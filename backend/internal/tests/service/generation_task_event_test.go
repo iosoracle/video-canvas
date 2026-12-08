@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // 失败 / 超时 / 取消迁移时，要把运营排查需要的原因交给仓储写进任务事件：

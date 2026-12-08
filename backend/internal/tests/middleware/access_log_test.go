@@ -11,9 +11,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/config"
-	. "video-canvas/internal/middleware"
-	"video-canvas/internal/pkg/logger"
+	"lemon/internal/config"
+	. "lemon/internal/middleware"
+	"lemon/internal/pkg/logger"
 )
 
 // accessLog 把日志写进临时文件，返回读取全部行的函数。

@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/repository"
+	. "lemon/internal/service"
 )
 
 // 真实 PostgreSQL 上走一遍：任务服务推进状态（创建 → 受理 → 失败带上游原文），后台使用记录读详情，

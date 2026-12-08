@@ -7,13 +7,13 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/handler"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/utils"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/router"
-	"video-canvas/internal/service"
+	"lemon/internal/handler"
+	"lemon/internal/middleware"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/utils"
+	"lemon/internal/repository"
+	"lemon/internal/router"
+	"lemon/internal/service"
 )
 
 func TestCanvasShareHTTPScopedMedia(t *testing.T) {

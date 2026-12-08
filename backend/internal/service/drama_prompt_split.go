@@ -5,9 +5,9 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"video-canvas/internal/drama"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
+	"lemon/internal/drama"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
 )
 
 // AdaptSplitRepo 是启动修补「剧本改编」项目快照要用的仓储：还带 adapt 的项目、迁移 0041 留下的 id 对照、写回快照。

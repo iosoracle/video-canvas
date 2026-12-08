@@ -1,29 +1,30 @@
 {
-  "name": "video-canvas-cli",
+  "name": "lemon-cli",
   "version": "0.7.0",
   "private": true,
-  "description": "连镜（video-canvas）命令行：设备授权登录、画布读写与节点编辑、生成与任务等待、小镜 Agent、运行记录导出",
+  "description": "Lemon（lemon）命令行：设备授权登录、画布读写与节点编辑、生成与任务等待、小柠 Agent、运行记录导出",
   "keywords": [
     "agent-skill",
     "ai-video",
     "canvas",
     "cli",
     "storyboard",
-    "video-canvas"
+    "lemon"
   ],
-  "homepage": "https://github.com/zaylora/video-canvas/tree/master/cli#readme",
+  "homepage": "https://github.com/iosoracle/video-canvas/tree/master/cli#readme",
   "bugs": {
-    "url": "https://github.com/zaylora/video-canvas/issues"
+    "url": "https://github.com/iosoracle/video-canvas/issues"
   },
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zaylora/video-canvas.git",
+    "url": "git+https://github.com/iosoracle/video-canvas.git",
     "directory": "cli"
   },
   "bin": {
-    "vc": "./dist/cli.js",
-    "video-canvas-cli": "./dist/cli.js"
+    "lemon": "./dist/cli.js",
+    "lemon-cli": "./dist/cli.js",
+    "vc": "./dist/cli.js"
   },
   "files": [
     "dist",

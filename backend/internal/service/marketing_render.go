@@ -10,12 +10,12 @@ import (
 	"sync"
 	"unicode/utf8"
 
-	"video-canvas/internal/marketing"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/marketing"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
 )
 
 // assetIDString 把素材 id 转成任务输入里的十进制字符串。

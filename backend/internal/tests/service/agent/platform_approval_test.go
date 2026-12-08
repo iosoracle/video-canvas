@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	. "lemon/internal/service/agent"
 )
 
 // 方案二里审批记录和状态流转归 Agent 服务，Go 只提供三个无状态的平台操作：

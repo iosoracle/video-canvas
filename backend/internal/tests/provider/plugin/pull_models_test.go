@@ -10,9 +10,9 @@ import (
 	"sync"
 	"testing"
 
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/plugin"
-	"video-canvas/internal/provider/pluginrunner"
+	"lemon/internal/provider"
+	"lemon/internal/provider/plugin"
+	"lemon/internal/provider/pluginrunner"
 )
 
 func pullExecutor(ipAllowed func() bool) *plugin.Executor {

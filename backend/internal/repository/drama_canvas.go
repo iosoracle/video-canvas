@@ -8,7 +8,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // DramaCanvasTx 是拆解写画布事务内可用的原语，所有方法都绑定同一数据库事务。

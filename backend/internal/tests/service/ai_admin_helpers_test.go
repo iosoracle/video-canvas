@@ -6,11 +6,11 @@ import (
 	"errors"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service/aiconfigfake"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
+	"lemon/internal/service/aiconfigfake"
 )
 
 // 本文件是插件 / 渠道服务测试共用的小工具。

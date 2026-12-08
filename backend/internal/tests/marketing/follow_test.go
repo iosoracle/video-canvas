@@ -3,8 +3,8 @@ package marketing_test
 import (
 	"testing"
 
-	"video-canvas/internal/marketing"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/marketing"
+	"lemon/internal/stepkit"
 )
 
 func followInput() stepkit.Input {

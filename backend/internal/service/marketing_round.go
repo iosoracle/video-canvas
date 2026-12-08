@@ -5,10 +5,10 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"video-canvas/internal/marketing"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
+	"lemon/internal/marketing"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
 )
 
 // roundSpec 是开一轮写脚本需要的全部已校验输入。

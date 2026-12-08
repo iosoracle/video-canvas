@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"testing"
 
-	"video-canvas/internal/agent/canvasgraph"
+	"lemon/internal/agent/canvasgraph"
 )
 
 // basePayload 是一张只有「剧本」节点的画布，带视口和一个未知字段，用来验证往返不丢数据。

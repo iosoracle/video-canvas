@@ -14,12 +14,12 @@ import (
 	"github.com/google/uuid"
 	"go.uber.org/zap"
 
-	"video-canvas/internal/drama"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
+	"lemon/internal/drama"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
 )
 
 // DramaPreflightInput 是文件或粘贴文本与可选的预估参数。

@@ -9,10 +9,10 @@ import (
 	"text/tabwriter"
 	"time"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/initialize"
-	"video-canvas/internal/migration"
-	"video-canvas/internal/pkg/logger"
+	"lemon/internal/config"
+	"lemon/internal/initialize"
+	"lemon/internal/migration"
+	"lemon/internal/pkg/logger"
 )
 
 const migrateUsage = `用法：server [-c 配置文件] migrate <status|up> [-c 配置文件]

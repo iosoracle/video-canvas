@@ -7,10 +7,10 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/agent/canvasgraph"
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/agent/canvasgraph"
+	"lemon/internal/model"
+	"lemon/internal/repository"
+	. "lemon/internal/service/agent"
 )
 
 // 让 fakeAgentCanvasRepo 满足 AgentRepo（会话侧只读画布）。运行记录在 Go 库里只剩旧数据，这里只存测试要用的几条。

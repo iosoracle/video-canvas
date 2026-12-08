@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/pkg/videoframe"
+	"lemon/internal/pkg/videoframe"
 )
 
 // needFFmpeg 没有 ffmpeg / ffprobe 的环境跳过，不假通过。

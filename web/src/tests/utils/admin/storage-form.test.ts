@@ -46,7 +46,7 @@ const ACCOUNT = "0123456789abcdef0123456789abcdef";
 const filled = (patch: Partial<StorageFormState>): StorageFormState => ({
   ...emptyStorageForm(PRESETS),
   name: "  OSS 杭州  ",
-  bucket: " video-canvas ",
+  bucket: " lemon ",
   accessKeyId: " LTAIxxxx ",
   secretKey: "secret",
   ...patch,
@@ -60,7 +60,7 @@ const view = (patch: Partial<StorageView>): StorageView => ({
   account_id: "",
   endpoint: "oss-cn-hangzhou.aliyuncs.com",
   region: "cn-hangzhou",
-  bucket: "video-canvas",
+  bucket: "lemon",
   path_prefix: "assets",
   addressing: "virtual",
   use_ssl: true,
@@ -110,7 +110,7 @@ describe("emptyStorageForm / changeProvider", () => {
   test("切换服务商保留名称、桶、凭证这些通用字段", () => {
     const next = changeProvider(filled({}), "s3", PRESETS);
     expect(next.name).toBe("  OSS 杭州  ");
-    expect(next.bucket).toBe(" video-canvas ");
+    expect(next.bucket).toBe(" lemon ");
     expect(next.accessKeyId).toBe(" LTAIxxxx ");
   });
 });
@@ -122,7 +122,7 @@ describe("buildCreateBody", () => {
       name: "OSS 杭州",
       provider: "aliyun_oss",
       region: "cn-hangzhou",
-      bucket: "video-canvas",
+      bucket: "lemon",
       path_prefix: "assets/",
       use_ssl: true,
       access_key_id: "LTAIxxxx",
@@ -199,7 +199,7 @@ describe("buildTestBody", () => {
   test("连接与凭证同创建，但不含名称、有效期、直传开关", () => {
     const body = buildTestBody(filled({ directUpload: true }));
     expect(body.provider).toBe("aliyun_oss");
-    expect(body.bucket).toBe("video-canvas");
+    expect(body.bucket).toBe("lemon");
     expect(body.secret_key).toBe("secret");
     expect("name" in body).toBe(false);
     expect("signed_ttl_sec" in body).toBe(false);
@@ -216,7 +216,7 @@ describe("storageFormFromView / buildUpdateBody", () => {
       name: "OSS 杭州",
       provider: "aliyun_oss",
       region: "cn-hangzhou",
-      bucket: "video-canvas",
+      bucket: "lemon",
       pathPrefix: "assets",
       access: "public",
       publicBaseUrl: "https://cdn.x.com",
@@ -250,7 +250,7 @@ describe("storageFormFromView / buildUpdateBody", () => {
       account_id: "",
       region: "cn-hangzhou",
       endpoint: "",
-      bucket: "video-canvas",
+      bucket: "lemon",
       path_prefix: "assets",
       addressing: "",
       use_ssl: true,

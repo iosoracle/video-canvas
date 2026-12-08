@@ -6,9 +6,9 @@ import (
 	"net/url"
 	"time"
 
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
 )
 
 // toolAdminRecentErrors 找到已发生的失败请求，不触发上游调用，也不把“已配密钥”视为鉴权成功。

@@ -11,11 +11,11 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider/netguard"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider/netguard"
+	"lemon/internal/repository"
 )
 
 // SMTPSettingRepo 是 SMTP 配置的数据访问接口（真实实现是 repository.SMTPSettingRepository）。

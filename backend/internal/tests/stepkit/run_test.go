@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/llmgateway"
+	"lemon/internal/stepkit"
 )
 
 func runStep(t *testing.T, caller stepkit.Caller, step stepkit.Step, in stepkit.Input) (*stepkit.Result, error) {

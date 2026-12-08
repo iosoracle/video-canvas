@@ -11,16 +11,16 @@ import (
 	"sync"
 	"testing"
 
-	. "video-canvas/internal/service"
+	. "lemon/internal/service"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/plugin"
-	"video-canvas/internal/provider/pluginrunner"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service/aiconfigfake"
-	"video-canvas/plugins"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider"
+	"lemon/internal/provider/plugin"
+	"lemon/internal/provider/pluginrunner"
+	"lemon/internal/repository"
+	"lemon/internal/service/aiconfigfake"
+	"lemon/plugins"
 )
 
 // 编译期契约：各服务声明的依赖接口必须能被真实实现直接满足，接线时不需要写适配层。

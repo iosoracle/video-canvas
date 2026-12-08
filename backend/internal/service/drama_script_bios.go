@@ -4,9 +4,9 @@ import (
 	"context"
 	"strings"
 
-	"video-canvas/internal/drama/script"
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
+	"lemon/internal/drama/script"
+	"lemon/internal/model"
+	"lemon/internal/repository"
 )
 
 // ensureBiosImported 把研读生成的人物传记（characters_md）导入人物表，之后小传以人物表的 note 为准。

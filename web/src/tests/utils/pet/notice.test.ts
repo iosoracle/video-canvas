@@ -38,7 +38,7 @@ describe("canvasNotice：桌宠不活跃时走 toast", () => {
 });
 
 describe("canvasNotice：浮窗打开时走 toast", () => {
-  test("桌宠活跃但浮窗打开：画布上的小镜收起了，提醒退回 toast", () => {
+  test("桌宠活跃但浮窗打开：画布上的小柠收起了，提醒退回 toast", () => {
     usePetStore.setState({ active: true });
     usePetStore.getState().setContext({ panelOpen: true });
     canvasNotice("error", "另存失败", { id: "save-as-failed" });

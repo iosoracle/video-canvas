@@ -15,35 +15,35 @@ import (
 	"go.uber.org/zap"
 	"gorm.io/gorm"
 
-	"video-canvas/internal/cache"
-	"video-canvas/internal/canvasdoc"
-	"video-canvas/internal/config"
-	"video-canvas/internal/drama"
-	"video-canvas/internal/handler"
-	agenthandler "video-canvas/internal/handler/agent"
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/llmgateway/llmlog"
-	"video-canvas/internal/mailer"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/pkg/videoframe"
-	"video-canvas/internal/pkg/ws"
-	"video-canvas/internal/provider/arkasset"
-	"video-canvas/internal/provider/fx"
-	"video-canvas/internal/provider/plugin"
-	"video-canvas/internal/provider/pluginrunner"
-	"video-canvas/internal/provider/queue"
-	"video-canvas/internal/release"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/router"
-	"video-canvas/internal/service"
-	agentsvc "video-canvas/internal/service/agent"
-	"video-canvas/internal/stepkit"
-	"video-canvas/internal/storage"
-	"video-canvas/internal/updater"
-	"video-canvas/pkg/version"
+	"lemon/internal/cache"
+	"lemon/internal/canvasdoc"
+	"lemon/internal/config"
+	"lemon/internal/drama"
+	"lemon/internal/handler"
+	agenthandler "lemon/internal/handler/agent"
+	"lemon/internal/llmgateway"
+	"lemon/internal/llmgateway/llmlog"
+	"lemon/internal/mailer"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/pkg/videoframe"
+	"lemon/internal/pkg/ws"
+	"lemon/internal/provider/arkasset"
+	"lemon/internal/provider/fx"
+	"lemon/internal/provider/plugin"
+	"lemon/internal/provider/pluginrunner"
+	"lemon/internal/provider/queue"
+	"lemon/internal/release"
+	"lemon/internal/repository"
+	"lemon/internal/router"
+	"lemon/internal/service"
+	agentsvc "lemon/internal/service/agent"
+	"lemon/internal/stepkit"
+	"lemon/internal/storage"
+	"lemon/internal/updater"
+	"lemon/pkg/version"
 )
 
 type App struct {
@@ -151,7 +151,8 @@ func NewApp(cfg *config.Config) (*App, error) {
 	// 图片处理服务：给素材所在存储配置的云厂商缩略图 / 视频封面；素材服务通过它解析 /files?v=thumb|poster
 	processorSvc := service.NewImageProcessorService(repository.NewImageProcessorRepository(db), storageRepo, storeRegistry, service.NewHTTPProcessorFetcher())
 	assetSvc.SetVariantResolver(processorSvc)
-	assetSvc.SetAvatarLocator(userRepo) // /files/avatars/... 从用户表反查头像所在的存储
+	assetSvc.SetPosterExtractor(videoframe.New(videoframe.Options{Timeout: time.Minute, MaxConcurrent: 2})) // 无云处理服务时用本地 ffmpeg 抽视频首帧封面
+	assetSvc.SetAvatarLocator(userRepo)                                                                     // /files/avatars/... 从用户表反查头像所在的存储
 
 	// 登录页展示：条目引用素材表里的视频 / 封面，地址复用素材服务的稳定地址（/files/<key>），设置走 system_settings 键值表；
 	// 后台素材库列表另需生成任务（带出提示词 / 模型名）和用户名（显示作者）
@@ -948,7 +949,7 @@ func newAdminSystemHandler(cfg *config.Config, db *gorm.DB, tasks *repository.Ge
 	updates := service.NewSystemUpdateService(service.SystemUpdateOptions{
 		CurrentVersion: version.Version,
 		CheckEnabled:   cfg.Update.CheckEnabled,
-		Releases:       release.NewGitHubClient(cfg.Update.Repo, release.Options{UserAgent: "video-canvas/" + version.Version}),
+		Releases:       release.NewGitHubClient(cfg.Update.Repo, release.Options{UserAgent: "lemon/" + version.Version}),
 		Migrations:     migrations,
 	})
 	opts := service.SystemUpgradeOptions{

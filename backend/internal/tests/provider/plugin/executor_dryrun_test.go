@@ -6,8 +6,8 @@ import (
 	"errors"
 	"testing"
 
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/plugin"
+	"lemon/internal/provider"
+	"lemon/internal/provider/plugin"
 )
 
 const dryRunImagesPlugin = `

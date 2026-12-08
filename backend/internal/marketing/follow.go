@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"video-canvas/internal/stepkit"
+	"lemon/internal/stepkit"
 )
 
 // followMethod 是跟拍改写的内置方法正文。

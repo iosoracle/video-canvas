@@ -9,11 +9,11 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	. "video-canvas/internal/handler"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/utils"
-	"video-canvas/internal/router"
+	. "lemon/internal/handler"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/pkg/utils"
+	"lemon/internal/router"
 )
 
 // GET /admin/formatters：管理员能读，列出 seedance、h3、generic 三个格式化器；普通用户 403。

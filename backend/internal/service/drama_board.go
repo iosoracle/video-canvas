@@ -10,11 +10,11 @@ import (
 
 	"github.com/google/uuid"
 
-	"video-canvas/internal/agent/canvasgraph"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/repository"
+	"lemon/internal/agent/canvasgraph"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/repository"
 )
 
 // DramaBoardCanvasRepo 故事板读写短剧画布要的原语：读画布、事务里 CAS 写回，以及认领任务时判断画布属于短剧。

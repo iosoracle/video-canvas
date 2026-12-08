@@ -8,12 +8,12 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/handler"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/response"
-	agentsvc "video-canvas/internal/service/agent"
+	"lemon/internal/handler"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/response"
+	agentsvc "lemon/internal/service/agent"
 )
 
 // ObserveAPI 是 handler 依赖的观测业务，由 *agentsvc.ObserveService 实现。

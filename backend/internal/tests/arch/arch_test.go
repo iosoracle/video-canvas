@@ -99,8 +99,8 @@ func scan(t *testing.T, root string) []violation {
 // scanFile 检查一个文件。
 func scanFile(fset *token.FileSet, f *ast.File, rel string) []violation {
 	names := importNames(f)
-	httpName, netguardName, riverName, outboundName := names["net/http"], names["video-canvas/internal/provider/netguard"],
-		names["github.com/riverqueue/river"], names["video-canvas/internal/pkg/outbound"]
+	httpName, netguardName, riverName, outboundName := names["net/http"], names["lemon/internal/provider/netguard"],
+		names["github.com/riverqueue/river"], names["lemon/internal/pkg/outbound"]
 	zapName := names["go.uber.org/zap"]
 	inLogger := strings.HasPrefix(rel, "pkg/logger/")
 
@@ -246,8 +246,8 @@ import (
 
 	"github.com/riverqueue/river"
 	"go.uber.org/zap"
-	"video-canvas/internal/pkg/outbound"
-	"video-canvas/internal/provider/netguard"
+	"lemon/internal/pkg/outbound"
+	"lemon/internal/provider/netguard"
 )
 
 func bad(w *river.Workers) {

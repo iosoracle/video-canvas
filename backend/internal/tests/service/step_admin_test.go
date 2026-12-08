@@ -6,10 +6,10 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/model"
-	"video-canvas/internal/service/stepfake"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/llmgateway"
+	"lemon/internal/model"
+	"lemon/internal/service/stepfake"
+	"lemon/internal/stepkit"
 )
 
 // 本文件测试环节后台：列表与详情、发起试跑与冻结积分、River 任务执行与结算。设计见 营销工作室.md §6.9、§6.11。

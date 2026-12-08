@@ -11,12 +11,12 @@ import (
 	"strings"
 	"time"
 
-	"video-canvas/internal/imageproc"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider/netguard"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/storage"
+	"lemon/internal/imageproc"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider/netguard"
+	"lemon/internal/repository"
+	"lemon/internal/storage"
 )
 
 const (

@@ -19,7 +19,7 @@ const SESSIONS = [
   { id: "s2", canvas_id: "c1", title: "另一条", mode: "m", last_seq: 42 },
 ];
 
-/** 小镜的假站点：events 按「第几次拉取」返回预设的一批事件。 */
+/** 小柠的假站点：events 按「第几次拉取」返回预设的一批事件。 */
 function agentSite(batches: Array<Ev[] | number>, extra?: Handler) {
   let pull = 0;
   const handler: Handler = (req: Recorded, count) => {
@@ -72,7 +72,7 @@ const status = (seq: number, value: string): Ev => ({
   data: { status: value },
 });
 
-test("小镜绑定当前协作代数，查看者不能创建会话或启动运行", async (context) => {
+test("小柠绑定当前协作代数，查看者不能创建会话或启动运行", async (context) => {
   let role = "editor";
   const site = await agentSite([], ({ path }) => {
     if (path.endsWith("/collaboration"))
@@ -94,7 +94,7 @@ test("小镜绑定当前协作代数，查看者不能创建会话或启动运�
   assert.equal(site.requests.filter(({ method }) => method === "POST").length, 1);
 });
 
-test("小镜读取会话历史并通过现有接口追加指令、续跑和撤销", async (context) => {
+test("小柠读取会话历史并通过现有接口追加指令、续跑和撤销", async (context) => {
   const site = await agentSite([], ({ path }) => {
     if (path.endsWith("/history")) return ok({ events: [], has_more: false });
     if (path.endsWith("/interject")) return ok(null);

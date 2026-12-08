@@ -68,7 +68,7 @@ test("一轮对话：发起 → 模型回答 → 成功；事件、用量、会�
       selection: [],
     });
     const msgs = req.body.messages as Array<{ role: string; content: any }>;
-    assert.match(JSON.stringify(msgs[0]), /你是小镜/);
+    assert.match(JSON.stringify(msgs[0]), /你是小柠/);
     assert.match(JSON.stringify(msgs.find((m) => m.role === "user")), /拆分镜[\s\S]*画布目录/);
   }));
 

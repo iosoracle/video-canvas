@@ -6,12 +6,12 @@ import (
 	"fmt"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/repository"
+	"lemon/internal/stepkit"
 )
 
 // trialDraft 是待写入的一条试跑：候选加按预估冻结的积分。

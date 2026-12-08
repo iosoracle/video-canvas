@@ -8,10 +8,10 @@ import (
 	"strconv"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
+	"lemon/internal/service"
 )
 
 // adminProposalSignature 绑定运行身份和全部展示、执行快照。

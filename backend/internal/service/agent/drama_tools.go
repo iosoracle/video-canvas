@@ -10,9 +10,9 @@ import (
 	"slices"
 	"unicode/utf8"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
 )
 
 // DramaApprovalPayload 是短剧审批的不可变内容；签名绑定用户、画布、会话、运行与工具。

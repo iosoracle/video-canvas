@@ -8,12 +8,12 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
+	"lemon/internal/stepkit"
 )
 
 // stepTrialErrorRunes 是写进试跑 error 列的失败原因的最大字符数。

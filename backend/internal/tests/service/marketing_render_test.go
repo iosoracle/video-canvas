@@ -9,9 +9,9 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
 )
 
 // readyScripts 建无参考项目并跑完第一轮，返回项目 id 与两份创意脚本。

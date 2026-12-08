@@ -9,12 +9,12 @@ import (
 	"slices"
 	"strings"
 
-	"video-canvas/internal/marketing"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/marketing"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/stepkit"
 )
 
 // Options 返回平台与角度预设，以及参考视频时长上限。

@@ -3,7 +3,7 @@ package repository
 import (
 	"context"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // ListChannels 返回已有配置的全部渠道（没配置过的渠道没有行），按 id 升序。

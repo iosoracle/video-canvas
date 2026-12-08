@@ -3,7 +3,7 @@ package service
 import (
 	"slices"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // dramaJobsConflict 两条任务线互不阻塞；用户文本互斥，媒体仅同集互斥。

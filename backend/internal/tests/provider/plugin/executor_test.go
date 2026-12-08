@@ -14,12 +14,12 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/provider/plugin"
-	"video-canvas/internal/provider/pluginmeta"
-	"video-canvas/internal/provider/pluginrunner"
+	"lemon/internal/model"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/provider/plugin"
+	"lemon/internal/provider/pluginmeta"
+	"lemon/internal/provider/pluginrunner"
 )
 
 // allowLoopback 让宿主把回环地址当作可连接：测试上游都是本机 httptest 服务；其余内网地址仍然被拒。

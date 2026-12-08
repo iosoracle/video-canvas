@@ -10,8 +10,8 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/pkg/logger"
+	"lemon/internal/llmgateway"
+	"lemon/internal/pkg/logger"
 )
 
 // 调用结果。

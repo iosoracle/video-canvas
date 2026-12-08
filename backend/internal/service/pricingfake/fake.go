@@ -6,8 +6,8 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/repository"
 )
 
 // Repo 模拟配置和审计一同提交或回滚。

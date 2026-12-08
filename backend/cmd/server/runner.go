@@ -13,10 +13,10 @@ import (
 	"syscall"
 	"time"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider/plugin"
-	"video-canvas/internal/provider/pluginrunner"
+	"lemon/internal/config"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider/plugin"
+	"lemon/internal/provider/pluginrunner"
 )
 
 // healthcheckTimeout 是 -healthcheck 探活的总时限，要小于 compose 里 healthcheck 的 timeout。

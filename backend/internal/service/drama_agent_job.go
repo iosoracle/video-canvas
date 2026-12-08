@@ -4,9 +4,9 @@ import (
 	"context"
 	"errors"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
 )
 
 // CreateAgentJob 使用审批ID幂等提交任务，审批重试返回原任务且不重复冻结积分。

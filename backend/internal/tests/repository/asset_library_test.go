@@ -10,8 +10,8 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/model"
-	. "video-canvas/internal/repository"
+	"lemon/internal/model"
+	. "lemon/internal/repository"
 )
 
 // 本文件是资产库与生成历史的仓储集成测试（连专用测试库，未设置 TEST_DATABASE_DSN 时跳过）。

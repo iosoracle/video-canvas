@@ -23,11 +23,11 @@ import (
 	"github.com/redis/go-redis/v9"
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/ws"
-	"video-canvas/internal/repository"
-	agentsvc "video-canvas/internal/service/agent"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/ws"
+	"lemon/internal/repository"
+	agentsvc "lemon/internal/service/agent"
 )
 
 func TestRealCLICollaborationConcurrent(t *testing.T) {
@@ -91,8 +91,8 @@ func verifyWebCLIAgentConflict(t *testing.T, bin string) {
 	if webErr := <-confirmWeb; webErr != nil || cliErr != nil || !bytes.Contains(output, []byte(`"ok":true`)) {
 		t.Fatalf("网页和 CLI 应分别确认: 网页 %v, CLI %v %s", webErr, cliErr, output)
 	}
-	if _, err := svc.ApplyOps(ctx, run, "agent-stale", []byte(`[{"op":"update_node","id":"node-0","prompt":"小镜的旧计划"}]`)); err == nil || !strings.Contains(err.Error(), "data.prompt") {
-		t.Fatalf("小镜应返回同字段冲突: %v", err)
+	if _, err := svc.ApplyOps(ctx, run, "agent-stale", []byte(`[{"op":"update_node","id":"node-0","prompt":"小柠的旧计划"}]`)); err == nil || !strings.Contains(err.Error(), "data.prompt") {
+		t.Fatalf("小柠应返回同字段冲突: %v", err)
 	}
 	replay, err := repo.Replay(ctx, owner, project.ID, project.CollaborationEpoch, project.Revision, 10)
 	if err != nil || len(replay.Events) != 2 || replay.Cursor != project.Revision+2 {

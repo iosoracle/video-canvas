@@ -7,10 +7,10 @@ import (
 	"strings"
 	"sync"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/llmgateway"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/stepkit"
 )
 
 // testSchema 是测试环节的输出 Schema：必填 title（字符串）和 shots（1 到 3 条）。

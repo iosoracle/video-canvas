@@ -6,9 +6,9 @@ import (
 	"net/http"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
 )
 
 const canvasMediaStageTimeout = 10 * time.Minute

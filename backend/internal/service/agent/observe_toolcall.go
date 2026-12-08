@@ -9,8 +9,8 @@ import (
 	"go.uber.org/zap"
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/logger"
+	"lemon/internal/model"
+	"lemon/internal/pkg/logger"
 )
 
 // maxToolArgsBytes 是单次工具调用参数完整留存的上限；超过的只留一个带 _truncated 标记的摘要。

@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"video-canvas/internal/model"
-	agentsvc "video-canvas/internal/service/agent"
+	"lemon/internal/model"
+	agentsvc "lemon/internal/service/agent"
 )
 
 func TestAdminPendingDraftApprovalRealDB(t *testing.T) {

@@ -11,12 +11,12 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	. "video-canvas/internal/handler/agent"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	agentsvc "video-canvas/internal/service/agent"
+	. "lemon/internal/handler/agent"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	agentsvc "lemon/internal/service/agent"
 )
 
 // ---- 反馈 ----

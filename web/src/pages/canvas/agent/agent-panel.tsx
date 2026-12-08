@@ -105,7 +105,7 @@ export function AgentPanel({
    * embedded 填满父容器的一栏（短剧工作台右栏），不能拖动、不能停靠，没有进出场动画
    */
   variant?: "floating" | "embedded";
-  /** 在标题栏和欢迎区显示连镜品牌。 */
+  /** 在标题栏和欢迎区显示 Lemon 品牌。 */
   branded?: boolean;
   /** 无障碍名称 */
   label?: string;
@@ -120,7 +120,7 @@ export function AgentPanel({
   onRemoveContextRef?: (id: string) => void;
   /** 「收起」按钮提示里的快捷键，缺省是画布的 ⌘/ */
   closeShortcut?: string;
-  /** 趴在输入框上沿探头的形象（画布里桌宠活跃时是小镜）：靠右，只露出上半身，下半身被框沿挡住 */
+  /** 趴在输入框上沿探头的形象（画布里桌宠活跃时是小柠）：靠右，只露出上半身，下半身被框沿挡住 */
   mascot?: ReactNode;
 }) {
   const mobile = useIsMobile();

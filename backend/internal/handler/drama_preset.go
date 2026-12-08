@@ -3,8 +3,8 @@ package handler
 import (
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/response"
+	"lemon/internal/model"
+	"lemon/internal/pkg/response"
 )
 
 // PromptPresetCatalog 返回登录用户可选择的内置模板目录。

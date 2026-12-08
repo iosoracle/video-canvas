@@ -10,14 +10,14 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/plugin"
-	"video-canvas/internal/provider/pluginrunner"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/provider"
+	"lemon/internal/provider/plugin"
+	"lemon/internal/provider/pluginrunner"
+	"lemon/internal/repository"
+	"lemon/internal/service"
 
-	. "video-canvas/internal/service/agent"
+	. "lemon/internal/service/agent"
 )
 
 func TestAdminPhaseTwoToolsOnlyAdmin(t *testing.T) {

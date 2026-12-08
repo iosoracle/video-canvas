@@ -9,9 +9,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
 )
 
 // 公告字段的长度上限与公开展示条数（设计：docs/design/公告/公告.md §8.3）。

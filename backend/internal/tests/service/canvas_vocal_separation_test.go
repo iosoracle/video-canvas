@@ -6,10 +6,10 @@ import (
 	"strconv"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/repository"
 )
 
 func TestCanvasVocalSeparationBindsSourceAndPreservesHistory(t *testing.T) {

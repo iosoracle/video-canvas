@@ -91,7 +91,7 @@ export function AgentHostProvider({
 export function AgentDock() {
   const nodes = useCanvasEditorNodes();
   const { ctl, models, open, toggle } = useAgentHost();
-  // 桌宠活跃时，浮窗打开后画布上的小镜收起，换成趴在输入框上沿探头
+  // 桌宠活跃时，浮窗打开后画布上的小柠收起，换成趴在输入框上沿探头
   const petActive = usePetStore((s) => s.active);
   // 画布选中的节点 id（含组）。nodes 拖动时每帧都是新数组，这里拼成字符串再拆，选中没变时引用不变
   const selectionKey = nodes

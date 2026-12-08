@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/marketing"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/marketing"
+	"lemon/internal/stepkit"
 )
 
 func TestRegisterSteps_四个环节(t *testing.T) {

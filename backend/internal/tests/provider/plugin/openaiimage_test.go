@@ -18,14 +18,14 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/provider/plugin"
-	"video-canvas/internal/provider/pluginmeta"
-	"video-canvas/internal/provider/pluginproto"
-	"video-canvas/internal/provider/pluginrunner"
-	"video-canvas/plugins"
+	"lemon/internal/model"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/provider/plugin"
+	"lemon/internal/provider/pluginmeta"
+	"lemon/internal/provider/pluginproto"
+	"lemon/internal/provider/pluginrunner"
+	"lemon/plugins"
 )
 
 // openaiimageEnv 用真实 runner 预检并装载内置 openai-image.js，元数据取自预检结果。

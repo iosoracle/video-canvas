@@ -10,10 +10,10 @@ import (
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
 
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/service"
-	"video-canvas/internal/storage"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/service"
+	"lemon/internal/storage"
 )
 
 // FileResolver 决定一个对象 key 怎么提供给浏览器，由 service.AssetService 实现。
@@ -49,6 +49,13 @@ func NewFilesHandler(res FileResolver) gin.HandlerFunc {
 			}
 			logger.Error("解析素材文件失败", zap.String("key", key), zap.Error(err))
 			c.AbortWithStatus(http.StatusInternalServerError)
+			return
+		}
+
+		if target.Inline != nil {
+			defer target.Inline.Close()
+			c.Writer.Header().Set("Cache-Control", "private, max-age="+strconv.Itoa(int(target.MaxAge.Seconds())))
+			c.DataFromReader(http.StatusOK, -1, target.ContentType, target.Inline, nil)
 			return
 		}
 

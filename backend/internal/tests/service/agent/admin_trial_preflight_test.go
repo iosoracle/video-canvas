@@ -8,11 +8,11 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
 
-	. "video-canvas/internal/service/agent"
+	. "lemon/internal/service/agent"
 )
 
 func TestAdminHarnessCanAskAndPreview(t *testing.T) {

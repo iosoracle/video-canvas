@@ -16,10 +16,10 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/repository"
 )
 
 // 凭证相关的哨兵错误：插件宿主拿到它们会按 terminal 处理，同时日志里能看出原因。

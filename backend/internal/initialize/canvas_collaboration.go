@@ -6,11 +6,11 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/pkg/ws"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/pkg/ws"
+	"lemon/internal/repository"
+	"lemon/internal/service"
 )
 
 func canvasRoomAuthorizer(check func(context.Context, uint64, uint64) bool) ws.Authorizer {

@@ -6,9 +6,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/pkg/response"
+	"lemon/internal/model"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/pkg/response"
 )
 
 // CtxAnalysisTokenIDKey 是 gin.Context 里存放分析令牌 ID 的键：用管理员 JWT 访问时没有这个键。

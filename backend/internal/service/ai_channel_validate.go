@@ -9,9 +9,9 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider"
 )
 
 // checkChannelName 校验并规整渠道显示名。

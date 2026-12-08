@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// video-canvas-cli：连镜的命令行入口。
+// lemon-cli：Lemon 的命令行入口。
 // 运行时只依赖 Node 22.18+ 内置能力（技能脚本是 .ts，需要默认的类型擦除）；源码是 TypeScript，构建产物是 dist/cli.js，
-// 经 GitHub Release 分发：npm i -g <Release 上的 video-canvas-cli.tgz>，或站点的一键安装脚本。
+// 经 GitHub Release 分发：npm i -g <Release 上的 lemon-cli.tgz>，或站点的一键安装脚本。
 
 import fs from "node:fs";
 import path from "node:path";
@@ -91,10 +91,10 @@ import { credentialsPath, loadCredentials } from "./config.ts";
 import type { Args, Ctx, Flags } from "./types.ts";
 import { fetchLatestVersion, isNewer, upgradeHint } from "./update.ts";
 
-const USAGE = `video-canvas-cli（beta）— 连镜命令行
+const USAGE = `lemon-cli（beta）— Lemon 命令行
 
 用法：
-  video-canvas-cli <命令> [参数]
+  lemon-cli <命令> [参数]
 
 身份与会话
   login [--base URL] [--web URL] [--name 名称] [--no-open]
@@ -194,7 +194,7 @@ const USAGE = `video-canvas-cli（beta）— 连镜命令行
   task cancel <id|task_ref>
   task wait <id|task_ref> [--timeout 600] [--interval 3]
 
-画布 Agent（小镜）：把要改/要生成的事交给它，需要拍板的动作停下来等你决定
+画布 Agent（小柠）：把要改/要生成的事交给它，需要拍板的动作停下来等你决定
   agent run <画布编号> --message "把 S03 重新生成成 10 秒视频" [--selection 节点id,节点id]
             [--attach 素材ID] [--budget 积分] [--session 会话编号] [--watch] [--interval 2] [--timeout 600]
   agent sessions <画布编号>
@@ -385,7 +385,7 @@ async function runModel(ctx: Ctx, positional: string[], flags: Flags): Promise<v
   }
 }
 
-/** 小镜子命令：run / events / approve / cancel。 */
+/** 小柠子命令：run / events / approve / cancel。 */
 async function runAgent(ctx: Ctx, positional: string[], flags: Flags): Promise<void> {
   const [sub, ...rest] = positional;
   const args: Args = { positional: rest, flags };
@@ -478,7 +478,7 @@ async function main(argv: string[]): Promise<void> {
   if (command === "version" || command === "--version" || command === "-v") {
     // 版本只认 package.json：安装包、站点界面、这里三处不会各写一个数（以前就漂过）
     const data = {
-      name: "video-canvas-cli",
+      name: "lemon-cli",
       version: cliVersion(),
       channel: CLI_CHANNEL,
       node: process.version,

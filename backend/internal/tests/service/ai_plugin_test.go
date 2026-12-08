@@ -7,13 +7,13 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service"
-	"video-canvas/internal/service/aiconfigfake"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/repository"
+	. "lemon/internal/service"
+	"lemon/internal/service/aiconfigfake"
 )
 
 // aplEnv 是插件服务测试的环境。

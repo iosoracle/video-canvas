@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/drama"
+	"lemon/internal/drama"
 )
 
 // 创作段的正文只写创作方法：不出现变量名、字段名或反引号包住的标识符。

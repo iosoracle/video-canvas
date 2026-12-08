@@ -9,8 +9,8 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/repository"
 )
 
 // 本文件是拆分镜任务仓储的集成测试，连 TEST_DATABASE_DSN 里的独立 schema；未设置时跳过。

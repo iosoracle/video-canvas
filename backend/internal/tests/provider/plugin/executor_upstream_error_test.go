@@ -6,9 +6,9 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/provider/pluginmeta"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/provider/pluginmeta"
 )
 
 // 上游非 2xx 时，宿主要把上游返回的错误原文（遮掉渠道 Key）带进 provider.Error.Upstream，最终给用户看；

@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"video-canvas/internal/service"
+	"lemon/internal/service"
 )
 
 // dramaCovers 按画布 ID 给出封面素材 key，模拟资产画布里第一张生成成功的图。

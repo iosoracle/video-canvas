@@ -12,13 +12,13 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	. "video-canvas/internal/handler"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
+	. "lemon/internal/handler"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/repository"
+	"lemon/internal/service"
 )
 
 // hLib 是内存版资产库依赖：一个结构体同时充当文件夹、归属、素材、画布仓储与素材视图，只覆盖 handler 测试用到的行为。

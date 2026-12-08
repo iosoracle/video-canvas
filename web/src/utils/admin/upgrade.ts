@@ -18,7 +18,7 @@ export function manualUpgradeCommands(current: string, target: string): ManualSt
   return [
     {
       title: "备份数据库",
-      command: `docker compose exec -T postgres pg_dump -U postgres -Fc video_canvas > backup-${current}-$(date +%Y%m%d%H%M).dump`,
+      command: `docker compose exec -T postgres pg_dump -U postgres -Fc lemon > backup-${current}-$(date +%Y%m%d%H%M).dump`,
     },
     { title: `把部署目录 .env 里的版本改为 ${target}`, command: `IMAGE_TAG=${target}` },
     { title: "拉取镜像并重建", command: "docker compose pull && docker compose up -d" },

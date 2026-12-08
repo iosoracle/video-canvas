@@ -10,11 +10,11 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider"
+	"lemon/internal/llmgateway"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider"
 )
 
 // ModelPurposeSummary 是 Agent 为压缩上下文发起的摘要调用：照常预检预算、计费，

@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"video-canvas/internal/migration"
+	"lemon/internal/migration"
 )
 
 func TestVirtualHumanChannelsPreserveFilingQueue(t *testing.T) {

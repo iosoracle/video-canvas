@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"video-canvas/internal/agent/canvasgraph"
+	"lemon/internal/agent/canvasgraph"
 )
 
 // framesPayload：镜头 1（有视频产物）、镜头 2（空视频节点，远在右边）、一个文本节点、一个还没产物的视频。

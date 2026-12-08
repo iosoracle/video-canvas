@@ -127,7 +127,7 @@ async function parseEnvelope<T>(res: Response, exactIntegers = false): Promise<T
   if (res.status === 401) {
     throw new APIError(
       envelope.code ?? 20003,
-      "登录已过期或被撤销，请重新执行 video-canvas-cli login",
+      "登录已过期或被撤销，请重新执行 lemon-cli login",
       401,
     );
   }

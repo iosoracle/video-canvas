@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	. "video-canvas/internal/service/agent"
+	. "lemon/internal/service/agent"
 )
 
 func TestAgentBridge_Skills(t *testing.T) {

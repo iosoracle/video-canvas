@@ -14,7 +14,7 @@ import (
 	"go.uber.org/zap"
 	"gorm.io/gorm"
 
-	"video-canvas/internal/migration"
+	"lemon/internal/migration"
 )
 
 // baselineSQL 故意不写 IF NOT EXISTS：老库路径如果误执行了基线，会因为表已存在而失败。

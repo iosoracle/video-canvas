@@ -11,7 +11,7 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	. "video-canvas/internal/cache"
+	. "lemon/internal/cache"
 )
 
 var keySeq atomic.Int64

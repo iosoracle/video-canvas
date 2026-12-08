@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"video-canvas/internal/migration"
+	"lemon/internal/migration"
 )
 
 // 0041：「剧本改编」拆成「分集规划」「分集剧本」。我的提示词按页拆成两条（规划页留原 id，剧本页建新行），

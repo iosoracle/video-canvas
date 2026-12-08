@@ -20,7 +20,7 @@ test("isNewer：只比前三段数字，预发布后缀按同版本处理", () =
 test("安装包地址固定指向 GitHub 最新 Release 的附件", () => {
   assert.equal(
     PACKAGE_URL,
-    "https://github.com/zaylora/video-canvas/releases/latest/download/video-canvas-cli.tgz",
+    "https://github.com/iosoracle/video-canvas/releases/latest/download/lemon-cli.tgz",
   );
   assert.equal(INSTALL_COMMAND, `npm i -g ${PACKAGE_URL}`);
 });
@@ -35,12 +35,12 @@ test("fetchLatestVersion：读最新 Release 附带的清单里的版本，失�
   const urls: string[] = [];
   const good = (async (url: string) => {
     urls.push(String(url));
-    return new Response(JSON.stringify({ name: "video-canvas-cli", version: "0.7.0" }));
+    return new Response(JSON.stringify({ name: "lemon-cli", version: "0.7.0" }));
   }) as unknown as typeof fetch;
   assert.equal(await fetchLatestVersion(good), "0.7.0");
   assert.equal(
     urls[0],
-    "https://github.com/zaylora/video-canvas/releases/latest/download/video-canvas-cli.json",
+    "https://github.com/iosoracle/video-canvas/releases/latest/download/lemon-cli.json",
   );
 
   const bad = (async () => new Response("nope", { status: 404 })) as unknown as typeof fetch;

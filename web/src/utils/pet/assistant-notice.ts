@@ -60,7 +60,7 @@ export function runEndBubble(
   };
 }
 
-/** 浮窗打开时一轮结束不冒泡，改让输入框上沿的小镜播一次反应：规则和 runEndBubble 一致 */
+/** 浮窗打开时一轮结束不冒泡，改让输入框上沿的小柠播一次反应：规则和 runEndBubble 一致 */
 export function runEndReaction(status: AgentRunStatus | undefined): PetReactionKind | null {
   const bubble = runEndBubble("", status, "");
   if (!bubble) return null;

@@ -5,7 +5,7 @@ import (
 
 	"github.com/gin-gonic/gin/binding"
 
-	. "video-canvas/internal/model"
+	. "lemon/internal/model"
 )
 
 // 共享请求的校验要和前端约定一致：仅查看不带请求键；副本和转移带前端生成的 32 位十六进制键。

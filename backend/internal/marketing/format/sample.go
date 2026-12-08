@@ -1,6 +1,6 @@
 package format
 
-import "video-canvas/internal/marketing"
+import "lemon/internal/marketing"
 
 // sampleInput 是后台展示样例稿用的内置输入：晨雾香水、抖音、15 秒、三个镜头。
 func sampleInput() Input {

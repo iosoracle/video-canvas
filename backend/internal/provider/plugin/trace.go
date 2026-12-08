@@ -6,8 +6,8 @@ import (
 	"strings"
 	"time"
 
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
 )
 
 // redactor 按凭证明文脱敏：明文、URL 转义形式（modelcfg.Redact 负责）以及 JSON 转义形式都会被替换成 ***。

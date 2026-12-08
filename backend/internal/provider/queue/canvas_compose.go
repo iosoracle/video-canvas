@@ -9,8 +9,8 @@ import (
 
 	"github.com/riverqueue/river"
 
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/logger"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/logger"
 )
 
 const canvasComposeQueue = "canvas_compose"

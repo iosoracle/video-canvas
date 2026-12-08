@@ -8,8 +8,8 @@ import (
 
 	"golang.org/x/crypto/bcrypt"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
 )
 
 // 本文件测试后台用户的“高危操作”：调整角色（仅 super_admin）、重置密码（仅 super_admin），以及积分流水金额的带符号展示。

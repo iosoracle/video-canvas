@@ -10,8 +10,8 @@ import (
 	"fmt"
 	"strings"
 
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
 )
 
 // aiGenKeyTries 是生成模型 key 时遇到重名最多重试的次数；12 位随机十六进制几乎不会重名，这里只是兜底。

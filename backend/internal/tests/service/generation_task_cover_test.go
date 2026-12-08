@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	. "video-canvas/internal/service"
+	. "lemon/internal/service"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // fakeCoverSetter 记录「把哪张素材设成哪张画布的封面」，可以让它返回错误。

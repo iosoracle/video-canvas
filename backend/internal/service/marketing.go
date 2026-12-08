@@ -8,13 +8,13 @@ import (
 	"sync"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/videoframe"
-	"video-canvas/internal/pkg/ws"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/videoframe"
+	"lemon/internal/pkg/ws"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
+	"lemon/internal/stepkit"
 )
 
 // 营销工作室的运行参数。

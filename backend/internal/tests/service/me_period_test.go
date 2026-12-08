@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 func TestMePeriodWindows(t *testing.T) {

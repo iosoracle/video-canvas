@@ -347,10 +347,10 @@ describe("单题提问", () => {
     const one: AgentAskQuestion = { id: "k", question: "叫什么？", kind: "text", required: true };
     const m = await mount("card", multi([one]));
     expect(progress(m.container)).toBe("0 / 1");
-    await type(field(m.container, "叫什么？"), "小镜");
+    await type(field(m.container, "叫什么？"), "小柠");
     await click(submitButton(m.container));
     expect(m.calls.decisions).toEqual([
-      { decision: "approve", answer: "小镜", answers: [{ id: "k", value: "小镜" }] },
+      { decision: "approve", answer: "小柠", answers: [{ id: "k", value: "小柠" }] },
     ]);
     await m.unmount();
   });

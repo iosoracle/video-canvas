@@ -3,8 +3,8 @@ package repository
 import (
 	"encoding/json"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/model"
+	"lemon/internal/provider/modelcfg"
 )
 
 func matchesVocalSeparationSource(task *model.GenerationTask, fields *collaborationFields) bool {

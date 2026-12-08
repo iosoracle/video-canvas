@@ -7,7 +7,7 @@ import (
 	"sort"
 	"strings"
 
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/provider/modelcfg"
 )
 
 // ValidateSettingValues 按 schema 校验一份取值并返回补全默认值后的副本：

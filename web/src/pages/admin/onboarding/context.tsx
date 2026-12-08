@@ -29,7 +29,7 @@ import {
 const AdminTour = lazy(() => import("@/components/admin-ui/agent-onboarding-tour"));
 const OVERVIEW = "/admin/ai/overview";
 
-/** 引导和小镜共用的模型清单状态。 */
+/** 引导和小柠共用的模型清单状态。 */
 type AgentModels = {
   /** 最近一次请求的状态。 */
   availability: Availability;
@@ -39,17 +39,17 @@ type AgentModels = {
   models: AgentModelDto[] | null;
 };
 
-/** 小镜与新手导航共用的后台数据和动作。 */
+/** 小柠与新手导航共用的后台数据和动作。 */
 type OnboardingContext = AgentModels & {
   /** 当前是否正在引导。 */
   active: boolean;
-  /** 当前管理员是否已经打开过小镜。 */
+  /** 当前管理员是否已经打开过小柠。 */
   progress: GuideProgress;
   /** 从当前页面开始或继续引导。 */
   start: (origin: HTMLElement) => void;
-  /** 打开小镜并把焦点交给对话区。 */
+  /** 打开小柠并把焦点交给对话区。 */
   openAssistant: () => void;
-  /** 刷新小镜用的模型清单。 */
+  /** 刷新小柠用的模型清单。 */
   refreshModels: (showChecking?: boolean) => void;
   /** 渠道页加载完后提供下一步。 */
   setChannelGuide: (guide: ChannelGuide | null) => void;
@@ -66,7 +66,7 @@ export function useAdminOnboarding() {
   return context;
 }
 
-/** 在后台路由之间保留引导，和小镜共用同一份服务端模型清单。 */
+/** 在后台路由之间保留引导，和小柠共用同一份服务端模型清单。 */
 export function AdminOnboardingProvider({
   children,
   revealed,

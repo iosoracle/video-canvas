@@ -5,11 +5,11 @@ import (
 	"encoding/json"
 	"strconv"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
+	"lemon/internal/service"
 )
 
 // applyCreateItem 复用 Upload / Create / SaveModel，每条写入与助手审计独立原子提交。

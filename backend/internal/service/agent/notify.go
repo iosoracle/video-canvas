@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider"
 )
 
 // notifyTimeout 是一次通知的时限：门铃只是一个很快的请求，慢就当作失败，交给队列退避重试。

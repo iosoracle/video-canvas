@@ -5,9 +5,9 @@ import (
 	"encoding/json"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/repository"
 )
 
 func (c *shareClone) write(ctx context.Context, tx *repository.DramaShareRepository, s *repository.DramaSnapshot) error {

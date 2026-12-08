@@ -16,9 +16,9 @@ import (
 	"go.uber.org/zap"
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/repository"
 )
 
 // agent.runtime=durable 时，运行、事件、审批、评价归独立的 Agent 服务；工具调用的参数结果、模型调用（计费）、

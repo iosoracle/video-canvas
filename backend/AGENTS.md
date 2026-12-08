@@ -1,11 +1,11 @@
-# AGENTS.md — video-canvas 后端
+# AGENTS.md — lemon 后端
 
 本文件写给在本仓库写代码的 AI 编码助手，以及新加入的开发者。动手前先读完，**「硬性规则」一节必须遵守**。
 完整规范在 [docs/standards/](docs/standards/README.md)，规则编号（A1、E3……）指向那里的条目。
 
 ## 技术栈
 
-- Go 1.27，模块名 `video-canvas`
+- Go 1.27，模块名 `lemon`
 - Web：Gin；参数校验：go-playground/validator（错误提示已翻译成中文）
 - ORM：GORM + PostgreSQL（用到了 `jsonb`、`ILIKE`，**只支持 PostgreSQL**）
 - 缓存：go-redis（`redis.enabled=false` 时，缓存层自动降级为空操作）

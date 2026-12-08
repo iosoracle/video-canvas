@@ -11,10 +11,10 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/payment"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/payment"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
 )
 
 const (

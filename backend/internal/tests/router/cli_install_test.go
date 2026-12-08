@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/handler"
-	"video-canvas/internal/router"
+	"lemon/internal/handler"
+	"lemon/internal/router"
 )
 
 // 装 CLI 时还没有凭据：两个安装脚本必须免登录可取，并按纯文本下发。

@@ -19,8 +19,8 @@ import (
 	"net/url"
 	"strings"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/model"
+	"lemon/internal/provider/modelcfg"
 )
 
 // ErrorClass 是统一的错误分类，worker 据此决定重试还是失败。

@@ -4,7 +4,7 @@ import { Logo } from "@/components/brand/logo";
 import { cn } from "@/lib/utils";
 
 /**
- * 空状态：淡色的连镜 Logo + 标题 + 一句说明，居中。
+ * 空状态：淡色的 Lemon Logo + 标题 + 一句说明，居中。
  * 资产页没有内容、对话还没有记录时共用。
  */
 export function EmptyMark({
@@ -24,7 +24,7 @@ export function EmptyMark({
         className,
       )}
     >
-      <Logo size={72} className="text-foreground/20 mb-2.5" />
+      <Logo size={72} mono className="text-foreground/20 mb-2.5" />
       <b className="text-foreground text-sm font-medium">{title}</b>
       {hint && <span>{hint}</span>}
     </div>

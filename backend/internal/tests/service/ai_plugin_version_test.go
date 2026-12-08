@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	. "video-canvas/internal/service"
+	. "lemon/internal/service"
 )
 
 // metaWithoutVersion 是没有 version 字段的 meta。

@@ -20,8 +20,8 @@ afterAll(() => {
 });
 
 describe("桌宠设置默认值", () => {
-  test("活泼档、默认右下角、内置皮肤小镜", () => {
-    expect(DEFAULT_PET_SETTINGS).toEqual({ mode: "lively", anchor: null, skin: "xiaojing" });
+  test("活泼档、默认右下角、内置皮肤小柠", () => {
+    expect(DEFAULT_PET_SETTINGS).toEqual({ mode: "lively", anchor: null, skin: "xiaoning" });
     expect(useAgentSettings.getState().pet).toEqual(DEFAULT_PET_SETTINGS);
   });
 
@@ -54,9 +54,14 @@ describe("persist 迁移 migrateAgentSettings", () => {
   });
 
   test("已有合法 pet：保留用户的选择", () => {
-    const pet = { mode: "quiet", anchor: { corner: "bl", dx: 40, dy: 50 }, skin: "xiaojing" };
+    const pet = { mode: "quiet", anchor: { corner: "bl", dx: 40, dy: 50 }, skin: "xiaoning" };
     const out = migrateAgentSettings({ pet }, 1) as { pet: unknown };
     expect(out.pet).toEqual(pet);
+  });
+
+  test("旧皮肤 id xiaoning（小柠时期存的）：兼容映射到 xiaoning，桌宠不丢", () => {
+    const out = migrateAgentSettings({ pet: { skin: "xiaoning" } }, 1) as { pet: { skin: string } };
+    expect(out.pet.skin).toBe("xiaoning");
   });
 
   test("pet 缺字段或字段非法：逐项回退到默认值", () => {

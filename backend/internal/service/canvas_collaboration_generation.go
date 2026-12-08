@@ -5,10 +5,10 @@ import (
 	"crypto/rand"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/pkg/ws"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/pkg/ws"
 
 	"go.uber.org/zap"
 )

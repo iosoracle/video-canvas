@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	. "video-canvas/internal/agent/skillpkg"
+	. "lemon/internal/agent/skillpkg"
 )
 
 func TestFromZip_标准包(t *testing.T) {

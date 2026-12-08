@@ -18,7 +18,7 @@ import (
 	"errors"
 	"strings"
 
-	"video-canvas/internal/llmgateway"
+	"lemon/internal/llmgateway"
 )
 
 // DefaultMethodMax 是方法正文的默认上限（字符数），Step.MethodMax 为 0 时使用。

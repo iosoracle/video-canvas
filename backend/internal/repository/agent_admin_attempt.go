@@ -6,7 +6,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // ClaimAdminAttempt 按 run + kind + target 串行分配 1–3；同 token 幂等重放，满额返回 0。

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/marketing"
+	"lemon/internal/marketing"
 )
 
 // adaptIn 是一份跟拍的转写输入：1 张商品图 + 模特图 + 参考视频，3 个镜头、15 秒。

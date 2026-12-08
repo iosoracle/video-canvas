@@ -6,7 +6,7 @@ type EdgeSelection = {
 
 /**
  * 连线和选中的东西有没有关系：选中连线本身，或它连着的任一节点。
- * 有关系的线换成品牌琥珀色，让人一眼看出选中的东西从哪来、往哪去。
+ * 有关系的线换成品牌柠檬黄，让人一眼看出选中的东西从哪来、往哪去。
  */
 export const isEdgeHighlighted = ({
   edgeSelected,

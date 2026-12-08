@@ -7,7 +7,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"video-canvas/internal/storyboard"
+	"lemon/internal/storyboard"
 )
 
 // ShotSizes、CameraMoves 是景别、运镜的可选值，规则在 storyboard 包里（和前端同一份）。

@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"slices"
 
-	"video-canvas/internal/drama"
+	"lemon/internal/drama"
 )
 
 // validCollaborationTimeline 校验协作提交的剪辑轨道及片段结构。

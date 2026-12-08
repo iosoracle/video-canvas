@@ -12,7 +12,7 @@ import (
 	"github.com/riverqueue/river/rivertype"
 	"go.uber.org/zap"
 
-	"video-canvas/internal/pkg/logger"
+	"lemon/internal/pkg/logger"
 )
 
 // RunKindSystem 是不属于任何用户的后台任务（清理、通知等）的运行类型；运行编号取 River 任务 ID。

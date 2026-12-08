@@ -5,7 +5,7 @@ import (
 	"errors"
 	"strconv"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // ErrVirtualHumanCapacity 表示事务内复核时发现真人或图片已满。

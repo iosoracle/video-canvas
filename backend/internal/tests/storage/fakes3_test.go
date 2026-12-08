@@ -10,7 +10,7 @@ import (
 	"sync"
 	"testing"
 
-	. "video-canvas/internal/storage"
+	. "lemon/internal/storage"
 )
 
 // fakeS3 是只实现 PUT（含服务端复制）/ GET(Range) / HEAD / DELETE 的 path 寻址 S3 服务，用来在不联网的情况下

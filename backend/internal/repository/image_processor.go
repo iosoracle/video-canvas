@@ -7,7 +7,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // ImageProcessorRepository 图片处理服务（image_processors / image_processor_versions）的数据访问。

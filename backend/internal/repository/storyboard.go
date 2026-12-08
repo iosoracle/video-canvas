@@ -8,7 +8,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // StoryboardSplitEnqueuer 把拆分镜 job 放进当前业务事务（真实实现是 provider/queue 的 Runtime）。

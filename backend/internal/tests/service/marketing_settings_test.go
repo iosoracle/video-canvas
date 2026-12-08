@@ -4,9 +4,9 @@ import (
 	"context"
 	"testing"
 
-	"video-canvas/internal/marketing"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
+	"lemon/internal/marketing"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
 )
 
 // readyRound 建无参考项目并跑完第一轮，返回项目与轮次视图。

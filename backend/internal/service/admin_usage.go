@@ -8,12 +8,12 @@ import (
 	"strings"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
-	"video-canvas/pkg/pagination"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
+	"lemon/pkg/pagination"
 )
 
 // 后台「使用记录」：全站生成任务的流水、摘要与详情，只读。admin 与 super_admin 同权（路由层控制）。

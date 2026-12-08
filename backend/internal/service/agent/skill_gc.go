@@ -7,8 +7,8 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/storage"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/storage"
 )
 
 // gcBatch 是清理任务一次处理的行数上限。

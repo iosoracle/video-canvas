@@ -9,7 +9,7 @@ import (
 	"github.com/aliyun/alibabacloud-oss-go-sdk-v2/oss"
 	"github.com/aliyun/alibabacloud-oss-go-sdk-v2/oss/credentials"
 
-	"video-canvas/internal/storage"
+	"lemon/internal/storage"
 )
 
 // aliyun 适配阿里云 OSS 的图片处理（image/）与视频截帧（video/snapshot）。

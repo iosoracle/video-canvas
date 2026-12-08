@@ -12,8 +12,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
 )
 
 // 提问（ask_user）的限制。

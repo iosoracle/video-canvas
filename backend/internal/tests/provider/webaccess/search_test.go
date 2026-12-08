@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/webaccess"
+	"lemon/internal/provider"
+	"lemon/internal/provider/webaccess"
 )
 
 func serve(t *testing.T, h http.HandlerFunc) *httptest.Server {

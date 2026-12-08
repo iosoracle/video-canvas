@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	. "video-canvas/internal/service/agent"
+	. "lemon/internal/service/agent"
 )
 
 // baselineDecl 是迁移前 Node 里 TOOL_DEFS 导出的声明快照：说明和参数一个字都不能变，顺序也不能变，

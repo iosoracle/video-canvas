@@ -7,7 +7,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // QueueRepository 是任务队列的数据访问：实例心跳、对账救回，以及后台「任务队列」页的统计。

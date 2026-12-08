@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/payment"
-	"video-canvas/internal/payment/epay"
+	"lemon/internal/payment"
+	"lemon/internal/payment/epay"
 )
 
 // 用 Python hashlib 独立算出的标准答案：参数按键升序拼成 k=v&k=v（不含 sign / sign_type / 空值），末尾直接拼商户密钥 testkey。

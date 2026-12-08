@@ -10,15 +10,15 @@ import (
 	"go.uber.org/zap"
 	"gorm.io/gorm"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/queue"
-	"video-canvas/internal/provider/worker"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
-	agentsvc "video-canvas/internal/service/agent"
-	"video-canvas/pkg/version"
+	"lemon/internal/config"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider"
+	"lemon/internal/provider/queue"
+	"lemon/internal/provider/worker"
+	"lemon/internal/repository"
+	"lemon/internal/service"
+	agentsvc "lemon/internal/service/agent"
+	"lemon/pkg/version"
 )
 
 // riverUIPrefix 是嵌入的 River UI 的挂载路径：它要和路由里 /admin/river 的位置一致。

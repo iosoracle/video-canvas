@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"strings"
 
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
 )
 
 // 本文件：统一结果的简写（设计文档 docs/design/插件简化/插件简化.md §6.3）。

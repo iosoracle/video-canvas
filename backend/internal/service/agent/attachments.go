@@ -9,9 +9,9 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider"
 )
 
 // maxAttachments 是一条消息最多带几张图片附件，和前端的 MAX_ATTACH_IMAGES 一致。

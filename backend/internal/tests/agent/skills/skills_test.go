@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/agent/skills"
+	"lemon/internal/agent/skills"
 )
 
 // 内置技能库目前是空的：技能都由后台导入。这几个用例锁住「空库也能正常工作」，

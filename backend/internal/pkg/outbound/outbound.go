@@ -16,7 +16,7 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/pkg/logger"
+	"lemon/internal/pkg/logger"
 )
 
 type privateURLKey struct{}

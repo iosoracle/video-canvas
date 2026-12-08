@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/stepkit"
+	"lemon/internal/stepkit"
 )
 
 func TestCheckSchema(t *testing.T) {

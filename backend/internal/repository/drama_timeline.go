@@ -6,7 +6,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // Timeline 按用户和集ID读取粗剪时间线；还没保存过返回ErrNotFound。

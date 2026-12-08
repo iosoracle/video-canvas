@@ -7,7 +7,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 const filingImageColumns = `f.id AS filing_id, f.image_id AS id, f.user_id, img.human_id, img.asset_id, img.sort,

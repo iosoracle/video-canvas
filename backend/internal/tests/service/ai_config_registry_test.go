@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	. "video-canvas/internal/service"
+	. "lemon/internal/service"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/service/aiconfigfake"
+	"lemon/internal/model"
+	"lemon/internal/provider"
+	"lemon/internal/service/aiconfigfake"
 )
 
 // aicKindBody 生成指定种类与排序值的模型正文（绑定渠道 channel）。

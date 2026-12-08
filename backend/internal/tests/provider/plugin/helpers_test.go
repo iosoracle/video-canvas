@@ -7,9 +7,9 @@ import (
 	"net/http"
 	"sync"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/model"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
 )
 
 // promptCaps 是只有提示词的最小能力（文本、语音、视频/图片的查询测试用）。

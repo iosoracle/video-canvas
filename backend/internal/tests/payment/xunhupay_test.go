@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/payment"
-	"video-canvas/internal/payment/xunhupay"
+	"lemon/internal/payment"
+	"lemon/internal/payment/xunhupay"
 )
 
 // 用 Python hashlib 独立算出的标准答案：虎皮椒 hash = md5(参数按键升序拼成 k=v&k=v，不含 hash 和空值，末尾直接拼 AppSecret)。

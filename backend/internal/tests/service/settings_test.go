@@ -8,11 +8,11 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider/netguard"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider/netguard"
+	"lemon/internal/repository"
+	. "lemon/internal/service"
 )
 
 // ---------- 注册设置 ----------

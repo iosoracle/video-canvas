@@ -6,11 +6,11 @@ import (
 	"slices"
 	"time"
 
-	"video-canvas/internal/drama"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/ws"
-	"video-canvas/internal/repository"
+	"lemon/internal/drama"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/ws"
+	"lemon/internal/repository"
 )
 
 // Repo 是片段测试的完整依赖，未使用的短剧原语通过嵌入暴露误调用。

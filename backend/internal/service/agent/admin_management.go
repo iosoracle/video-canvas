@@ -6,10 +6,10 @@ import (
 	"strconv"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/configbody"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/pkg/pagination"
+	"lemon/internal/model"
+	"lemon/internal/pkg/configbody"
+	"lemon/internal/pkg/errcode"
+	"lemon/pkg/pagination"
 )
 
 // AdminOperationStore 持久化执行占位，避免积分调整、测试邮件等在进程重启后重复执行。

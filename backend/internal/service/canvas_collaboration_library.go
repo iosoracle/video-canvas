@@ -7,9 +7,9 @@ import (
 	"strings"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
 )
 
 // SetLibraryPermission 更新编辑成员保存共享素材的授权。

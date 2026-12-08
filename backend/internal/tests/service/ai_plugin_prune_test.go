@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // 发版时删掉的内置插件：库里的旧行没人用就清掉；还被渠道固定或有进行中任务的保留；

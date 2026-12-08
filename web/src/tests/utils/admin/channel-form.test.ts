@@ -41,7 +41,7 @@ const view = (extra: Partial<ChannelView> = {}): ChannelView => ({
   key: "openai-main",
   name: "OpenAI 主渠道",
   base_url: "https://api.openai.com",
-  headers: { "User-Agent": "video-canvas-test" },
+  headers: { "User-Agent": "lemon-test" },
   rate_limit: { rps: 5, max_concurrency: 0 },
   sort: 10,
   enabled: true,
@@ -82,7 +82,7 @@ describe("channelFormFromView", () => {
     expect(channelFormFromView(view())).toEqual({
       name: "OpenAI 主渠道",
       baseUrl: "https://api.openai.com",
-      headers: [{ name: "User-Agent", value: "video-canvas-test" }],
+      headers: [{ name: "User-Agent", value: "lemon-test" }],
       enabled: true,
       rps: "5",
       maxConcurrency: "",

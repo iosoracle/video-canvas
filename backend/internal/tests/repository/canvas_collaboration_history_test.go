@@ -8,11 +8,11 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/canvasdoc"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
+	"lemon/internal/canvasdoc"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
+	"lemon/internal/service"
 )
 
 func TestCanvasCollaborationSnapshotReviewCapabilities(t *testing.T) {

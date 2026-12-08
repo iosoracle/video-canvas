@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	. "video-canvas/internal/storage"
+	. "lemon/internal/storage"
 
-	"video-canvas/internal/config"
+	"lemon/internal/config"
 )
 
 // fakeSource 实现 Source，记录被查询的次数。

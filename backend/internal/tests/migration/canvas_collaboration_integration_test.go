@@ -8,12 +8,12 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/migration"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
-	"video-canvas/internal/service/agent"
+	"lemon/internal/migration"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
+	"lemon/internal/service"
+	"lemon/internal/service/agent"
 )
 
 func TestCanvasCollaborationMigrationUpgradeAndModeRollback(t *testing.T) {

@@ -21,8 +21,8 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/payment"
-	"video-canvas/internal/payment/wechat"
+	"lemon/internal/payment"
+	"lemon/internal/payment/wechat"
 )
 
 // 测试里扮演两方：merchant 是我们的商户私钥（SDK 用它给请求签名），wxGateway 是「微信支付」（测试用它给响应和通知签名）。

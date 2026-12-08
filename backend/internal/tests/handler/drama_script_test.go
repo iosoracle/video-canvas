@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"testing"
 
-	"video-canvas/internal/pkg/idcodec"
+	"lemon/internal/pkg/idcodec"
 )
 
 func dataOf(t *testing.T, resp map[string]any) map[string]any {

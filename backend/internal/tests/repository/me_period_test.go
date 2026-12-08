@@ -7,8 +7,8 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/repository"
 )
 
 func TestUserRepository_PeriodCountsAndUsage(t *testing.T) {

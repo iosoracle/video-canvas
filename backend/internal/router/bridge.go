@@ -3,8 +3,8 @@ package router
 import (
 	"github.com/gin-gonic/gin"
 
-	agenthandler "video-canvas/internal/handler/agent"
-	"video-canvas/internal/middleware"
+	agenthandler "lemon/internal/handler/agent"
+	"lemon/internal/middleware"
 )
 
 // NewBridge 创建平台 API 的路由：独立的 Agent 服务调用 Go 平台能力（画布读写、工具、模型代理和计费、审批的预估和执行、

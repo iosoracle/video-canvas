@@ -6,7 +6,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // 后台用户详情的三类记录查询：都是“按 id 倒序 + id < BeforeID 的游标分页”，由 service 多取一条判断是否还有下一页。

@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/netguard"
+	"lemon/internal/provider"
+	"lemon/internal/provider/netguard"
 )
 
 // pullModelsTimeout 是拉取上游模型清单的总超时。

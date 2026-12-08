@@ -6,10 +6,10 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	. "video-canvas/internal/service"
-	"video-canvas/internal/service/aiconfigfake"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	. "lemon/internal/service"
+	"lemon/internal/service/aiconfigfake"
 )
 
 // statsModels 是 AIStatsModels 的替身：返回固定的模型清单。

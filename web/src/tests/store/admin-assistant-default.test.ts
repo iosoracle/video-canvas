@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 
 import { adminPersistRules, useAdminStore, type AdminStore } from "@/store/admin";
 
-describe("后台小镜默认关闭", () => {
+describe("后台小柠默认关闭", () => {
   test("初始状态是收起", () => {
     expect(useAdminStore.getInitialState().assistantOpen).toBe(false);
   });

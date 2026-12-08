@@ -38,7 +38,7 @@ export function useAssistantHotkey(): void {
   }, [toggle]);
 }
 
-/** 后台顶栏的小镜入口，展开时高亮。 */
+/** 后台顶栏的小柠入口，展开时高亮。 */
 export function AssistantTrigger() {
   const open = useAdminStore((s) => s.assistantOpen);
   const toggle = useAdminStore((s) => s.toggleAssistant);
@@ -52,7 +52,7 @@ export function AssistantTrigger() {
       className="bg-chrome ring-chrome-border data-active:bg-chrome-hover h-10 gap-2 px-2.5 ring-1 backdrop-blur-xl backdrop-saturate-150"
       onClick={toggle}
     >
-      <Logo size={18} className="text-foreground [&]:size-[18px]" />
+      <Logo size={18} mono className="text-foreground [&]:size-[18px]" />
       <span className="text-xs font-semibold">{ASSISTANT_NAME}</span>
     </ChromeButton>
   );

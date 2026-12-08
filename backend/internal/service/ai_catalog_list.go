@@ -4,11 +4,11 @@ import (
 	"context"
 	"sort"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelmeta"
-	"video-canvas/pkg/pagination"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelmeta"
+	"lemon/pkg/pagination"
 )
 
 // AICatalogChannels 是目录服务对渠道服务的依赖，由 *AIChannelService 实现。

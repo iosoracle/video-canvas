@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/release"
+	"lemon/internal/release"
 )
 
 func newServer(t *testing.T, h http.HandlerFunc) *httptest.Server {
@@ -27,12 +27,12 @@ func TestGitHubClient_Latest(t *testing.T) {
 			gotPath, gotUA, gotAccept = r.URL.Path, r.Header.Get("User-Agent"), r.Header.Get("Accept")
 			_, _ = w.Write([]byte(`{"tag_name":"v0.4.0","body":"## [0.4.0]\n- 新功能","html_url":"https://github.com/o/r/releases/tag/v0.4.0","published_at":"2026-10-20T08:00:00Z","draft":false,"prerelease":false}`))
 		})
-		c := release.NewGitHubClient("o/r", release.Options{BaseURL: srv.URL, UserAgent: "video-canvas/0.3.2"})
+		c := release.NewGitHubClient("o/r", release.Options{BaseURL: srv.URL, UserAgent: "lemon/0.3.2"})
 		rel, err := c.Latest(ctx)
 		if err != nil {
 			t.Fatal(err)
 		}
-		if gotPath != "/repos/o/r/releases/latest" || gotUA != "video-canvas/0.3.2" || !strings.Contains(gotAccept, "github") {
+		if gotPath != "/repos/o/r/releases/latest" || gotUA != "lemon/0.3.2" || !strings.Contains(gotAccept, "github") {
 			t.Fatalf("请求不对：path=%s ua=%s accept=%s", gotPath, gotUA, gotAccept)
 		}
 		if rel.Version != "0.4.0" || !strings.Contains(rel.Notes, "新功能") || rel.URL == "" || !rel.PublishedAt.Equal(time.Date(2026, 10, 20, 8, 0, 0, 0, time.UTC)) {

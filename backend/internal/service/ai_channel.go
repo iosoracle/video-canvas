@@ -11,10 +11,10 @@ import (
 	"sync"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
 )
 
 // AIChannelRepo 是渠道服务的数据访问接口，由 repository.AIChannelRepository 实现，测试里用内存 fake 替换。

@@ -13,20 +13,20 @@ import (
 	"strings"
 	"testing"
 
-	. "video-canvas/internal/handler"
+	. "lemon/internal/handler"
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/utils"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/router"
-	"video-canvas/internal/service"
-	"video-canvas/internal/service/aiconfigfake"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/utils"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/repository"
+	"lemon/internal/router"
+	"lemon/internal/service"
+	"lemon/internal/service/aiconfigfake"
 )
 
 // 本文件测试插件 / 渠道 / 模型配置管理接口。路由用真实的 router.New（含 JWTAuth、RequireAdmin、RequireSuperAdmin），

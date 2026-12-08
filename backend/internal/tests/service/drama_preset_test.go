@@ -8,10 +8,10 @@ import (
 	"sync"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	. "video-canvas/internal/service"
-	"video-canvas/internal/service/dramapresetfake"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	. "lemon/internal/service"
+	"lemon/internal/service/dramapresetfake"
 )
 
 // 本文件测试开拍设置预设的后台服务（设计：docs/design/短剧预设后台/短剧预设后台.md）。

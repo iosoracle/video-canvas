@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	. "video-canvas/internal/service"
+	. "lemon/internal/service"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
+	"lemon/internal/config"
+	"lemon/internal/model"
+	"lemon/internal/provider"
 )
 
 // 官方音色是系统公共素材（user_id=0, source=official）：任意登录用户都要能

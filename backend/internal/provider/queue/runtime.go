@@ -20,9 +20,9 @@ import (
 	"go.uber.org/zap"
 	"riverqueue.com/riverui"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider"
+	"lemon/internal/model"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider"
 )
 
 // 运行时的时间参数默认值。

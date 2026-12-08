@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
-	. "video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/provider"
+	. "lemon/internal/service"
 )
 
 type filingTestStore struct{ repo *vhRepo }

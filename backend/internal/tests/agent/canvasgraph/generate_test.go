@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/agent/canvasgraph"
+	"lemon/internal/agent/canvasgraph"
 )
 
 // genPayload：剧本 → 角色图 → 镜头视频；另有一个还没出图的参考图和一个已经出图的节点。

@@ -7,9 +7,9 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/payment"
-	"video-canvas/internal/pkg/logger"
+	"lemon/internal/model"
+	"lemon/internal/payment"
+	"lemon/internal/pkg/logger"
 )
 
 // genericFailAck 是渠道标识未知、渠道没配置这类连适配器都拿不到时的应答：HTTP 400，渠道会稍后重试。

@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	. "video-canvas/internal/service"
+	. "lemon/internal/service"
 )
 
 // 待处理清单的规则与前端 web/src/tests/utils/admin/health.test.ts 的 adminTodos 用例逐条对应。

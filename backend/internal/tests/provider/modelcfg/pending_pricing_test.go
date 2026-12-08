@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/provider/modelcfg"
 )
 
 func TestParseModel_PendingPricing(t *testing.T) {

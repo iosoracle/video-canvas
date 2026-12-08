@@ -17,7 +17,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"video-canvas/internal/provider/netguard"
+	"lemon/internal/provider/netguard"
 )
 
 const (

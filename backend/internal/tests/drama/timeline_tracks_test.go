@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/drama"
+	"lemon/internal/drama"
 )
 
 // 附属轨与片段的构造辅助。

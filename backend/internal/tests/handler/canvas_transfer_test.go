@@ -11,14 +11,14 @@ import (
 	"github.com/gin-gonic/gin"
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/canvasdoc"
-	. "video-canvas/internal/handler"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
+	"lemon/internal/canvasdoc"
+	. "lemon/internal/handler"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/repository"
+	"lemon/internal/service"
 )
 
 // transferHandlerHash 是测试素材的内容哈希（64 位小写十六进制）。

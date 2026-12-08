@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // 本文件测试后台“从素材库添加”用的素材库列表（ShowcaseService.Library）。

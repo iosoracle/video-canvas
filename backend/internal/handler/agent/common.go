@@ -10,11 +10,11 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/response"
-	agentsvc "video-canvas/internal/service/agent"
+	"lemon/internal/llmgateway"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/response"
+	agentsvc "lemon/internal/service/agent"
 )
 
 // maxBridgeBody 是模型代理的请求体上限：对话历史可能带图片（data URL），所以比普通接口大。

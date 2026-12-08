@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/agent/prompts"
+	"lemon/internal/agent/prompts"
 )
 
 func TestSystem_DramaAppendsRulesOnlyForDrama(t *testing.T) {

@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/llmgateway"
+	"lemon/internal/llmgateway"
 )
 
 func TestStream_TextDeltasUsageAndRequestShape(t *testing.T) {

@@ -14,8 +14,8 @@ import (
 
 	"golang.org/x/text/encoding/simplifiedchinese"
 
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/webaccess"
+	"lemon/internal/provider"
+	"lemon/internal/provider/webaccess"
 )
 
 func allowAll(net.IP) bool { return true }

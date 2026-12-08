@@ -14,9 +14,9 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/pkg/outbound"
+	"lemon/internal/config"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/pkg/outbound"
 )
 
 func logFiles(t *testing.T) (readApp, readPayload func() []map[string]any) {

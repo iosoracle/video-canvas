@@ -12,8 +12,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/provider/pluginproto"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/provider/pluginproto"
 )
 
 // 预检用的其余限制。

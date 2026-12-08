@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/provider/modelcfg"
-	. "video-canvas/internal/provider/pluginmeta"
-	"video-canvas/internal/provider/pluginproto"
+	"lemon/internal/provider/modelcfg"
+	. "lemon/internal/provider/pluginmeta"
+	"lemon/internal/provider/pluginproto"
 )
 
 // baseMeta 是一份能通过预检的 meta，各用例在它上面改一处。

@@ -10,7 +10,7 @@ import { emit } from "./shared.ts";
 import type { Args, Ctx } from "../types.ts";
 
 /** 装进各助手技能目录时用的子目录名：重装只替换它，不碰同级的其它技能。 */
-const SKILL_DIR_NAME = "video-canvas-cli";
+const SKILL_DIR_NAME = "lemon-cli";
 
 const USAGE =
   "用法：skill path（打印随包技能目录）| skill install [--to <技能目录>]（装进终端助手）";
@@ -24,13 +24,13 @@ function bundledSkillDir(): string {
 function requireBundledSkill(): string {
   const dir = bundledSkillDir();
   if (!fs.existsSync(path.join(dir, "SKILL.md")))
-    throw new APIError(-1, `安装包里没有找到技能目录（${dir}），请重新安装 video-canvas-cli`, 0);
+    throw new APIError(-1, `安装包里没有找到技能目录（${dir}），请重新安装 lemon-cli`, 0);
   return dir;
 }
 
 interface SkillTarget {
   agent: string;
-  /** 助手的技能根目录（例如 ~/.claude/skills），技能装在它下面的 video-canvas-cli/ */
+  /** 助手的技能根目录（例如 ~/.claude/skills），技能装在它下面的 lemon-cli/ */
   skillsDir: string;
 }
 

@@ -8,13 +8,13 @@ import { PetSprite } from "./pet-sprite";
 import { usePageVisible, useReducedMotionPref } from "./use-pet-activity";
 import { usePetAssets } from "./use-pet-assets";
 
-/** 探头小镜的显示宽度：按 192×208 等比缩放后约 65px 高，框沿只露出上面的头和前爪 */
+/** 探头小柠的显示宽度：按 192×208 等比缩放后约 65px 高，框沿只露出上面的头和前爪 */
 const PEEK_WIDTH = 60;
 
 const noop = () => {};
 
 /**
- * 趴在浮窗输入框上沿探头的小镜：浮窗打开时画布上的小镜收起，换到这里继续表现状态。
+ * 趴在浮窗输入框上沿探头的小柠：浮窗打开时画布上的小柠收起，换到这里继续表现状态。
  * 只负责画；位置和裁切由浮窗决定（见 AgentPanel 的 mascot）。
  * 动作规则和画布上的一样（等审批、运行中、生成中、一轮结束的反应），但不睡觉、不打招呼、不能拖、没有气泡。
  * 素材和画布上的共用一份；没加载好或隐藏档时不渲染，由调用方显示原来的标识。

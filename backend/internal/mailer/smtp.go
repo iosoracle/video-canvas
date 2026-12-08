@@ -15,8 +15,8 @@ import (
 	"strings"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider/netguard"
+	"lemon/internal/model"
+	"lemon/internal/provider/netguard"
 )
 
 // sendTimeout 是一次发信（含连接、握手、认证、投递）的总时限，防止对端不响应把请求拖死。

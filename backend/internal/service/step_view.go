@@ -9,11 +9,11 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/repository"
+	"lemon/internal/stepkit"
 )
 
 // stepPreviewRunes 是没有自定义 Preview 时，试跑预览取输出 JSON 的前多少个字符。

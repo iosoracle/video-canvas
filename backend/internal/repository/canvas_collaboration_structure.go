@@ -8,8 +8,8 @@ import (
 	"gorm.io/datatypes"
 	"gorm.io/gorm"
 
-	"video-canvas/internal/agent/canvasgraph"
-	"video-canvas/internal/model"
+	"lemon/internal/agent/canvasgraph"
+	"lemon/internal/model"
 )
 
 type collaborationLink struct {

@@ -8,9 +8,9 @@ import (
 	"os/signal"
 	"syscall"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/initialize"
-	"video-canvas/internal/pkg/logger"
+	"lemon/internal/config"
+	"lemon/internal/initialize"
+	"lemon/internal/pkg/logger"
 )
 
 func main() {

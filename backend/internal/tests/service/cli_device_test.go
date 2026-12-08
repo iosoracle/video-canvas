@@ -6,11 +6,11 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/utils"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/utils"
+	"lemon/internal/repository"
+	. "lemon/internal/service"
 )
 
 // fakeCLIDeviceRepo 是内存版设备授权存储：只实现状态机需要的条件更新语义。

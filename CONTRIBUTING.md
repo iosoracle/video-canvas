@@ -1,6 +1,6 @@
 # 贡献指南
 
-感谢你愿意为连镜（`video-canvas`）出力。本文说明如何提 Issue、提交代码和发起 Pull Request。开发环境、架构和检查命令见 [开发指南](docs/development.md)。
+感谢你愿意为 Lemon（`lemon`）出力。本文说明如何提 Issue、提交代码和发起 Pull Request。开发环境、架构和检查命令见 [开发指南](docs/development.md)。
 
 [English](CONTRIBUTING.en.md)
 

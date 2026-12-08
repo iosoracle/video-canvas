@@ -1,5 +1,5 @@
 APP       := server
-PKG       := video-canvas/pkg/version
+PKG       := lemon/pkg/version
 VERSION   ?= $(shell git describe --tags --always 2>/dev/null || echo dev)
 COMMIT    ?= $(shell git rev-parse --short HEAD 2>/dev/null || echo none)
 BUILDTIME ?= $(shell date -u +%Y-%m-%dT%H:%M:%SZ)

@@ -5,9 +5,9 @@ import (
 	"errors"
 	"testing"
 
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	. "lemon/internal/service/agent"
 )
 
 // fakeAgentRegistry 记录 ListModels 收到的 kind，并返回预设清单。

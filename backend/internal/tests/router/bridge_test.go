@@ -9,11 +9,11 @@ import (
 	"strings"
 	"testing"
 
-	agenthandler "video-canvas/internal/handler/agent"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/router"
-	agentsvc "video-canvas/internal/service/agent"
+	agenthandler "lemon/internal/handler/agent"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/router"
+	agentsvc "lemon/internal/service/agent"
 )
 
 // ---- 平台 API 的路由 ----

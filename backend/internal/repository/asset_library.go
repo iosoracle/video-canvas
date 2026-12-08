@@ -7,7 +7,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // TimeCursor 是按 (created_at, id) 翻页的位置：上一页最后一条的创建时间与主键。

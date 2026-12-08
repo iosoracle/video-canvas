@@ -18,7 +18,7 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/provider/netguard"
+	"lemon/internal/provider/netguard"
 )
 
 func TestIsBlockedIP(t *testing.T) {

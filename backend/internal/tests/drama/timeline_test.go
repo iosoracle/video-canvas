@@ -5,7 +5,7 @@ import (
 	"reflect"
 	"testing"
 
-	"video-canvas/internal/drama"
+	"lemon/internal/drama"
 )
 
 // ids 生成可预测的新段 ID，便于断言插入位置。

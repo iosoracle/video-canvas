@@ -15,13 +15,13 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/agent/canvasgraph"
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/videoframe"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/agent/canvasgraph"
+	"lemon/internal/llmgateway"
+	"lemon/internal/model"
+	"lemon/internal/pkg/videoframe"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/repository"
+	. "lemon/internal/service/agent"
 )
 
 // fakeFrames 是假的抽帧器：不跑 ffmpeg，按调用返回可预期的字节，并记下收到的参数。

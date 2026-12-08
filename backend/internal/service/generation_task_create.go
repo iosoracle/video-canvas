@@ -15,12 +15,12 @@ import (
 	"go.uber.org/zap"
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/repository"
 )
 
 // Create 提交生成任务：冻结快照 → 校验输入与素材 → 按定价算出每个任务的积分 → 按节点顺序逐个创建任务。
@@ -376,7 +376,7 @@ func (s *GenerationTaskService) FindAgentTask(ctx context.Context, run *model.Ag
 		return nil, err
 	}
 	if task.AgentRunID != run.ID || task.CollaborationEpoch != run.CollaborationEpoch || task.CanvasProjectID == nil || *task.CanvasProjectID != run.CanvasID {
-		return nil, errcode.ErrInvalidParams.WithMsg("任务编号不属于本次小镜运行")
+		return nil, errcode.ErrInvalidParams.WithMsg("任务编号不属于本次小柠运行")
 	}
 	return taskView(task), nil
 }

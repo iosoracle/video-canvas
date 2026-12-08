@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/service"
+	"lemon/internal/service"
 )
 
 // 规则认不出类型的原文：没有分集、章节、场次标记，也没有对白。

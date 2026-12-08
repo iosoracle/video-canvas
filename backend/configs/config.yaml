@@ -1,5 +1,5 @@
 server:
-  name: video-canvas
+  name: lemon
   mode: debug # debug | release | test
   port: 8080
   read_timeout: 10s
@@ -29,7 +29,7 @@ log:
     compress: true
 
 database:
-  dsn: host=127.0.0.1 user=postgres password=root dbname=video_canvas port=5432 sslmode=disable TimeZone=Asia/Shanghai
+  dsn: host=127.0.0.1 user=postgres password=root dbname=lemon port=5432 sslmode=disable TimeZone=Asia/Shanghai
   max_idle_conns: 10
   max_open_conns: 100
   conn_max_lifetime: 1h
@@ -45,7 +45,7 @@ redis:
 
 jwt:
   secret: "change-me-in-prod" # 生产环境务必用环境变量 APP_JWT_SECRET 覆盖，不要用配置文件里的明文值
-  issuer: video-canvas
+  issuer: lemon
   expire_hours: 72
 
 ai:

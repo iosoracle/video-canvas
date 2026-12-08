@@ -9,11 +9,11 @@ import (
 	"strings"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/provider/pluginmeta"
-	"video-canvas/internal/provider/pluginproto"
+	"lemon/internal/model"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/provider/pluginmeta"
+	"lemon/internal/provider/pluginproto"
 )
 
 // redactedSecret 是 DryRun 里代替凭证明文的占位符：DryRun 不解析凭证。

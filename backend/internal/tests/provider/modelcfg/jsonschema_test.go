@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/provider/modelcfg"
 )
 
 func TestJSONSchema(t *testing.T) {

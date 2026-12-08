@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/model"
+	"lemon/internal/provider/modelcfg"
 )
 
 // SlotOutcome 是一次名额申请的结果。

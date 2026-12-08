@@ -9,16 +9,16 @@ import (
 	"strings"
 	"testing"
 
-	. "video-canvas/internal/handler"
+	. "lemon/internal/handler"
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/imageproc"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/service"
-	"video-canvas/pkg/pagination"
+	"lemon/internal/imageproc"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/service"
+	"lemon/pkg/pagination"
 )
 
 // fakeProcessorAdmin 实现 handler.ImageProcessorAdminService，记录收到的参数，可注入业务错误。

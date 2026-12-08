@@ -3,8 +3,8 @@ package agent
 import (
 	"context"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
 )
 
 // 方案二里会话、运行、事件、审批归 Agent 服务，它自己实现前端用的 REST 接口；但这几件事只有 Go 能做：

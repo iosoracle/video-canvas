@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"errors"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/repository"
 )
 
 // ListConfigs 列出所有模型配置的概览（不含正文），带展示名（label）、厂商、标签与绑定的渠道 key（channel）。

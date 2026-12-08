@@ -5,10 +5,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/response"
-	"video-canvas/internal/service"
-	"video-canvas/internal/storage"
+	"lemon/internal/model"
+	"lemon/internal/pkg/response"
+	"lemon/internal/service"
+	"lemon/internal/storage"
 )
 
 // StorageAdminService 是存储配置管理接口依赖的业务能力，由 service.StorageConfigService 实现。

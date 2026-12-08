@@ -9,8 +9,8 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/storyboard"
+	"lemon/internal/model"
+	"lemon/internal/storyboard"
 )
 
 func guardSplitCanvas(tx *gorm.DB, job *model.StoryboardSplitJob) (*model.CanvasProject, error) {

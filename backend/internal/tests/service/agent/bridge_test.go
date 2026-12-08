@@ -8,11 +8,11 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/llmgateway"
+	"lemon/internal/model"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	. "lemon/internal/service/agent"
 )
 
 // ---- 桥的 fake 依赖 ----

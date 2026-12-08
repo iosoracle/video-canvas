@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
 )
 
 // PaymentChannelAdminRepo 是后台管理渠道配置用的数据访问接口（真实实现是 repository.PaymentRepository）。

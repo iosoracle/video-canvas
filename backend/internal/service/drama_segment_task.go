@@ -7,10 +7,10 @@ import (
 	"fmt"
 	"strings"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/repository"
 )
 
 // segmentNode 与对外片段ID共用编码，避免将数据库主键直接暴露给节点。

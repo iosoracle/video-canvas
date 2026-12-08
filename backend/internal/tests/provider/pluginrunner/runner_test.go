@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/provider/plugin"
-	"video-canvas/internal/provider/pluginproto"
-	"video-canvas/internal/provider/pluginrunner"
+	"lemon/internal/provider/plugin"
+	"lemon/internal/provider/pluginproto"
+	"lemon/internal/provider/pluginrunner"
 )
 
 func sha(code string) string {

@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"sync"
 
-	"video-canvas/internal/pkg/ws"
+	"lemon/internal/pkg/ws"
 )
 
 // smokeEvents 记录真实业务发送到用户频道的事件，验证task.updated与drama.segment同时存在。

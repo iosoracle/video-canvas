@@ -8,8 +8,8 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
 )
 
 // isDramaApproval 识别四个必须整体审批的短剧写工具。

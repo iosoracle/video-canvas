@@ -22,7 +22,7 @@ import (
 	"strings"
 	"time"
 
-	"video-canvas/internal/payment"
+	"lemon/internal/payment"
 )
 
 // YuanFromFen 把分换算成「元」字符串，固定两位小数：10000 → "100.00"。

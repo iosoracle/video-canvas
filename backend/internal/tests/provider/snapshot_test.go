@@ -4,8 +4,8 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
 )
 
 // 快照要带上模型的「上游响应超时」，Agent 桥按快照调用网关。

@@ -3,7 +3,7 @@ package modelmeta_test
 import (
 	"testing"
 
-	"video-canvas/internal/provider/modelmeta"
+	"lemon/internal/provider/modelmeta"
 )
 
 func TestLookupModalities(t *testing.T) {

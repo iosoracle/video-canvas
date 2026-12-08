@@ -3,12 +3,12 @@ package handler
 import (
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/response"
-	"video-canvas/internal/service"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/response"
+	"lemon/internal/service"
 )
 
 // ReplaceFailedFilingImage 用新素材替换备案失败的图片。

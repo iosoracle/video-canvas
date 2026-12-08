@@ -8,10 +8,10 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/stepkit"
-	"video-canvas/internal/storyboard"
+	"lemon/internal/llmgateway"
+	"lemon/internal/provider"
+	"lemon/internal/stepkit"
+	"lemon/internal/storyboard"
 )
 
 // fakeCaller 按顺序回放预设的模型输出，记下收到的提示词。

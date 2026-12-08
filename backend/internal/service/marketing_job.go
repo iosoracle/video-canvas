@@ -13,13 +13,13 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/marketing"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/marketing"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
+	"lemon/internal/stepkit"
 )
 
 // marketingErrRunes 是写进环节运行 error 列的原因最大字符数。

@@ -9,8 +9,8 @@ import (
 	"slices"
 	"strings"
 
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/repository"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/repository"
 )
 
 type adminTrialRequest struct {

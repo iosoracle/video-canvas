@@ -7,7 +7,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // CLIDeviceRepository 是命令行设备授权的存储。

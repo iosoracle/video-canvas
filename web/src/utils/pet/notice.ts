@@ -40,7 +40,7 @@ const KIND_DEFAULTS: Record<
 
 let seq = 0;
 
-/** 桌宠此刻接不接管画布提醒：要活跃，且浮窗收起（浮窗打开时画布上的小镜收起了） */
+/** 桌宠此刻接不接管画布提醒：要活跃，且浮窗收起（浮窗打开时画布上的小柠收起了） */
 export function petTakesNotices(): boolean {
   const s = usePetStore.getState();
   return s.active && !s.queue.ctx.panelOpen;

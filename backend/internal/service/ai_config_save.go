@@ -9,11 +9,11 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/repository"
 )
 
 // aiIssuesShown 是把校验问题拼进错误文案时最多列出的条数，超出的只报总数，避免错误文案过长。

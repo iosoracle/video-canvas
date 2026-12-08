@@ -13,8 +13,8 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"video-canvas/internal/h3format"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/h3format"
+	"lemon/internal/stepkit"
 )
 
 //go:embed methods/adapt_h3.md

@@ -8,13 +8,13 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/agent/canvasgraph"
-	"video-canvas/internal/agent/prompts"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/service"
+	"lemon/internal/agent/canvasgraph"
+	"lemon/internal/agent/prompts"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/service"
 )
 
 // RunModel 是运行用的模型的规格：Agent 据此设置上下文窗口和输出上限、决定要不要带图片。

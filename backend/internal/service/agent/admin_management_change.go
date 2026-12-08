@@ -10,12 +10,12 @@ import (
 
 	"github.com/go-playground/validator/v10"
 
-	"video-canvas/internal/imageproc"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/configbody"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
+	"lemon/internal/imageproc"
+	"lemon/internal/model"
+	"lemon/internal/pkg/configbody"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
+	"lemon/internal/service"
 )
 
 // managementFields 为每个操作限定输入字段，禁止把未知字段、凭证或角色要求塞进签名快照。

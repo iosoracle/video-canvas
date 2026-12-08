@@ -5,7 +5,7 @@ import (
 	"reflect"
 	"testing"
 
-	"video-canvas/internal/agent/canvasgraph"
+	"lemon/internal/agent/canvasgraph"
 )
 
 func TestMergeDramaPersistsAliasesForLaterBatches(t *testing.T) {

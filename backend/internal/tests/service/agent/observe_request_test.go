@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/model"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/llmgateway"
+	"lemon/internal/model"
+	. "lemon/internal/service/agent"
 )
 
 // gunzip 把落库的压缩请求体还原成 JSON 文本。

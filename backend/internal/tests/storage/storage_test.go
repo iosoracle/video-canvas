@@ -12,11 +12,11 @@ import (
 	"testing"
 	"time"
 
-	. "video-canvas/internal/storage"
+	. "lemon/internal/storage"
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/config"
+	"lemon/internal/config"
 )
 
 func newTestLocal(t *testing.T, baseURL string) *LocalStorage {

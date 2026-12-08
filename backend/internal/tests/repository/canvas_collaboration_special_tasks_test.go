@@ -10,9 +10,9 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
-	agentsvc "video-canvas/internal/service/agent"
+	"lemon/internal/model"
+	"lemon/internal/repository"
+	agentsvc "lemon/internal/service/agent"
 )
 
 func TestCanvasCollaborationSplitSettlement(t *testing.T) {
@@ -211,7 +211,7 @@ func TestCanvasCollaborationAgentMemberRead(t *testing.T) {
 		t.Fatal(err)
 	}
 	if _, err := repo.GetCanvas(ctx, editor, project.ID); !errors.Is(err, repository.ErrNotFound) {
-		t.Fatalf("缺少生成授权时不能读取小镜画布: %v", err)
+		t.Fatalf("缺少生成授权时不能读取小柠画布: %v", err)
 	}
 	if err := shares.SetGenerationPermission(ctx, owner, project.ID, editor, true); err != nil {
 		t.Fatal(err)
@@ -226,7 +226,7 @@ func TestCanvasCollaborationAgentMemberRead(t *testing.T) {
 	svc := agentsvc.NewAgentCanvasService(repo, nil)
 	result, err := svc.ApplyOps(ctx, run, "agent-collab-create", []byte(`[{"op":"create_node","tempId":"script","kind":"script","label":"剧本","prompt":"夜晚"},{"op":"create_node","tempId":"image","kind":"image","label":"主图","prompt":"夜晚的街景"},{"op":"connect","source":"script","target":"image"}]`))
 	if err != nil || result.Revision != project.Revision+1 {
-		t.Fatalf("小镜应提交记录级变更: %+v, %v", result, err)
+		t.Fatalf("小柠应提交记录级变更: %+v, %v", result, err)
 	}
 	page, err := canvas.Replay(ctx, owner, project.ID, project.CollaborationEpoch, project.Revision, 10)
 	if err != nil || len(page.Events) != 1 || len(page.Events[0].Changes) != 3 {
@@ -234,7 +234,7 @@ func TestCanvasCollaborationAgentMemberRead(t *testing.T) {
 	}
 	undo, err := svc.UndoRun(ctx, run)
 	if err != nil || undo.Reverted != 2 || len(undo.Skipped) != 0 || undo.Revision != result.Revision+1 {
-		t.Fatalf("应能撤销小镜创建的节点和连线: %+v, %v", undo, err)
+		t.Fatalf("应能撤销小柠创建的节点和连线: %+v, %v", undo, err)
 	}
 	undoPage, err := canvas.Replay(ctx, owner, project.ID, project.CollaborationEpoch, result.Revision, 10)
 	if err != nil || len(undoPage.Events) != 1 || len(undoPage.Events[0].Changes) != 3 {
@@ -244,7 +244,7 @@ func TestCanvasCollaborationAgentMemberRead(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := repo.CheckAgentCanvasEpoch(ctx, editor, project.ID, run.CollaborationEpoch); !errors.Is(err, repository.ErrNotFound) {
-		t.Fatalf("撤权应立即限制小镜: %v", err)
+		t.Fatalf("撤权应立即限制小柠: %v", err)
 	}
 }
 
@@ -292,13 +292,13 @@ func TestCanvasCollaborationAgentUsesReadFieldVersion(t *testing.T) {
 	read()
 	commit(editor, "cli-move", "position", `{"x":42,"y":9}`)
 	webRevision := commit(owner, "web-prompt", "data.prompt", `"网页新稿"`)
-	if err := update("agent-rename", `"label":"小镜新标题"`); err != nil {
+	if err := update("agent-rename", `"label":"小柠新标题"`); err != nil {
 		t.Fatalf("允许编辑未变动的字段: %v", err)
 	}
-	if err := update("agent-stale", `"prompt":"小镜旧计划"`); err == nil || !strings.Contains(err.Error(), "data.prompt") || !strings.Contains(err.Error(), "已保存为协作建议") {
+	if err := update("agent-stale", `"prompt":"小柠旧计划"`); err == nil || !strings.Contains(err.Error(), "data.prompt") || !strings.Contains(err.Error(), "已保存为协作建议") {
 		t.Fatalf("应拒绝过期提示词并指出冲突字段: %v", err)
 	}
-	if err := update("agent-stale", `"prompt":"小镜旧计划"`); err == nil {
+	if err := update("agent-stale", `"prompt":"小柠旧计划"`); err == nil {
 		t.Fatal("重复请求应保留同一建议")
 	}
 	items, err := canvas.ListAgentSuggestions(ctx, agentUser, project.ID, project.CollaborationEpoch)
@@ -306,7 +306,7 @@ func TestCanvasCollaborationAgentUsesReadFieldVersion(t *testing.T) {
 		t.Fatalf("应保存一次可比较的建议: %+v, %v", items, err)
 	}
 	fields := items[0].Fields
-	if len(fields) != 1 || fields[0].Field != "data.prompt" || string(fields[0].Current) != `"网页新稿"` || string(fields[0].Proposed) != `"小镜旧计划"` {
+	if len(fields) != 1 || fields[0].Field != "data.prompt" || string(fields[0].Current) != `"网页新稿"` || string(fields[0].Proposed) != `"小柠旧计划"` {
 		t.Fatalf("提示词建议只应包含真正改变的字段: %+v", fields)
 	}
 	after, err := canvas.Replay(ctx, owner, project.ID, project.CollaborationEpoch, webRevision, 10)
@@ -353,7 +353,7 @@ func verifyAgentSuggestionDecision(t *testing.T, canvas *repository.CanvasCollab
 		t.Fatal(err)
 	}
 	if _, err := canvas.DecideAgentSuggestion(ctx, actor, project.ID, item.ID, req); !errors.Is(err, repository.ErrNotFound) {
-		t.Fatalf("撤销小镜权限后不能应用或读取处理结果: %v", err)
+		t.Fatalf("撤销小柠权限后不能应用或读取处理结果: %v", err)
 	}
 }
 

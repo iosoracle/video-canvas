@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/pkg/errcode"
-	. "video-canvas/internal/service"
+	"lemon/internal/pkg/errcode"
+	. "lemon/internal/service"
 )
 
 // 本文件测试统一密码规则 validateNewPassword：注册、个人中心改密码、后台手填重置三处共用。

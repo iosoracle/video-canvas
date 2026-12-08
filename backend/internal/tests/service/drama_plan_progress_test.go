@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // 分集规划是两次模型调用：创作段写完后要上报进度，不能等整批结束才从 0% 跳到完成。

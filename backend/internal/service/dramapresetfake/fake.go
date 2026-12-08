@@ -11,9 +11,9 @@ import (
 	"sync"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/storage"
+	"lemon/internal/model"
+	"lemon/internal/repository"
+	"lemon/internal/storage"
 )
 
 // Repo 是 drama_presets 的内存实现，同时实现 service.DramaPresetRepo 与 repository.DramaPresetTx。

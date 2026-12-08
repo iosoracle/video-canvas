@@ -4,10 +4,10 @@ import (
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
 
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/pkg/response"
-	"video-canvas/internal/pkg/utils"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/pkg/response"
+	"lemon/internal/pkg/utils"
 )
 
 // Recovery 捕获 panic，记录堆栈并返回统一的 500 响应，避免进程崩溃。

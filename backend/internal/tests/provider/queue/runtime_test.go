@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider/queue"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/provider/queue"
+	"lemon/internal/repository"
 )
 
 // 一个任务从入队开始，在同一个 job 里自己走完 提交 → 查询 → 转存 → 成功，每一步都被调用，最后队列里不再有活着的 job，也没有出现第二个 job。

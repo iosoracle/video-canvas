@@ -5,7 +5,7 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"video-canvas/internal/drama"
+	"lemon/internal/drama"
 )
 
 func TestKindSampleBounded(t *testing.T) {

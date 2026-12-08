@@ -6,12 +6,12 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/llmgateway"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
+	. "lemon/internal/service/agent"
 )
 
 // fakeRunUsage 从假计费仓储里算本轮的模型用量：和真实仓储一样，只数该用户、该运行的、已结算的调用。

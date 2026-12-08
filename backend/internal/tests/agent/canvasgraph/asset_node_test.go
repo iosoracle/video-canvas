@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/agent/canvasgraph"
+	"lemon/internal/agent/canvasgraph"
 )
 
 // applyWithAssets 在 opts() 的基础上带上已解析好的素材再应用操作。

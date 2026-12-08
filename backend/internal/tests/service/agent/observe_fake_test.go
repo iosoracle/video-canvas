@@ -9,8 +9,8 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/repository"
 )
 
 // fakeObserveRepo 是 ObserveRepo 的内存实现，语义与真实仓储一致（反馈每人每运行一条、摘要整行覆盖、令牌按哈希唯一）。

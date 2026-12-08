@@ -9,8 +9,8 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/agent/canvasgraph"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/agent/canvasgraph"
+	. "lemon/internal/service/agent"
 )
 
 func TestAgentGroupGrowth_PushIsPersistedPatchedAndUndoable(t *testing.T) {

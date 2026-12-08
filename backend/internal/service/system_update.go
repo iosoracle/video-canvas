@@ -7,8 +7,8 @@ import (
 	"sync"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/pkg/version"
+	"lemon/internal/model"
+	"lemon/pkg/version"
 )
 
 const (

@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"testing"
 
-	"video-canvas/internal/pkg/errcode"
+	"lemon/internal/pkg/errcode"
 )
 
 // GET /admin/ai/models/limits：按上游模型名查内置的上下文规格，给新建 Agent / 文本模型时自动填写用。

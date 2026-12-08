@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
 )
 
 func TestSegmentVideoCanvasReconcilesVersions(t *testing.T) {

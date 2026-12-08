@@ -8,7 +8,7 @@ import (
 	"reflect"
 	"testing"
 
-	"video-canvas/internal/provider"
+	"lemon/internal/provider"
 )
 
 // 上游的 /v1/models 有的会随模型带上下文规格：Anthropic 是 max_input_tokens / max_tokens，

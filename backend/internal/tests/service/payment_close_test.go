@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/payment"
-	"video-canvas/internal/pkg/errcode"
+	"lemon/internal/model"
+	"lemon/internal/payment"
+	"lemon/internal/pkg/errcode"
 )
 
 func TestPaymentService_CheckOrder(t *testing.T) {

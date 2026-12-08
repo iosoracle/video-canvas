@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/marketing"
+	"lemon/internal/marketing"
 )
 
 func TestPlatforms_顺序与取值(t *testing.T) {

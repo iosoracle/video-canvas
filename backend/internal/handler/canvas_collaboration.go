@@ -9,14 +9,14 @@ import (
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
 
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/pkg/response"
-	"video-canvas/internal/pkg/utils"
-	"video-canvas/internal/service"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/pkg/response"
+	"lemon/internal/pkg/utils"
+	"lemon/internal/service"
 )
 
 // CanvasCollaborationHandler exposes the authenticated collaboration protocol.

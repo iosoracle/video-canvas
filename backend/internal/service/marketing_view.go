@@ -7,13 +7,13 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/marketing"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/pkg/ws"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/marketing"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/pkg/ws"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/stepkit"
 )
 
 // viewData 是组装视图一次性取齐的数据，逐轮次、逐脚本只在内存里拼。

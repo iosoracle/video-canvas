@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
+	"lemon/internal/model"
+	"lemon/internal/provider"
 )
 
 // Handle 只处理“这一步”：不会越级、不会自己循环；到点之前队列不会调用它，所以这里验证每个状态走对分支。

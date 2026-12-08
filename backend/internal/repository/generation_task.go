@@ -13,8 +13,8 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
 )
 
 // ErrStateConflict 状态迁移的 CAS 没有命中：任务不存在，或当前状态已不在期望的 from 集合里

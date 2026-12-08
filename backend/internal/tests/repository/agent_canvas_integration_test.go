@@ -5,10 +5,10 @@ import (
 	"sync"
 	"testing"
 
-	"video-canvas/internal/agent/canvasgraph"
-	"video-canvas/internal/model"
-	. "video-canvas/internal/repository"
-	agentsvc "video-canvas/internal/service/agent"
+	"lemon/internal/agent/canvasgraph"
+	"lemon/internal/model"
+	. "lemon/internal/repository"
+	agentsvc "lemon/internal/service/agent"
 )
 
 // 编译期检查：真实仓储满足 service 声明的依赖接口。

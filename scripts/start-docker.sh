@@ -64,7 +64,7 @@ fi
 cd "$ROOT"
 
 if [ "$BUILD" = true ]; then
-  echo "==> 构建 video-canvas Docker 镜像"
+  echo "==> 构建 lemon Docker 镜像"
   docker compose -f "$COMPOSE_FILE" build
 fi
 
@@ -75,7 +75,7 @@ docker image prune --force
 CMD=(docker compose -f "$COMPOSE_FILE" up --remove-orphans)
 [ "$DETACH" = true ] && CMD+=(-d)
 
-echo "==> 启动 video-canvas Docker 开发环境"
+echo "==> 启动 lemon Docker 开发环境"
 "${CMD[@]}"
 
 if [ "$DETACH" = true ]; then

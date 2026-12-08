@@ -8,7 +8,7 @@ import (
 	"strings"
 	"sync"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // 工具的执行方。

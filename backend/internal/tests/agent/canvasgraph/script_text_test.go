@@ -3,7 +3,7 @@ package canvasgraph_test
 import (
 	"testing"
 
-	"video-canvas/internal/agent/canvasgraph"
+	"lemon/internal/agent/canvasgraph"
 )
 
 // 文本节点没有提示词，Agent 用 prompt 字段写的内容就是节点正文（data.text）：

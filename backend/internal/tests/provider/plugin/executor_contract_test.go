@@ -15,13 +15,13 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/provider/plugin"
-	"video-canvas/internal/provider/pluginmeta"
-	"video-canvas/internal/provider/pluginproto"
-	"video-canvas/internal/provider/pluginrunner"
+	"lemon/internal/model"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/provider/plugin"
+	"lemon/internal/provider/pluginmeta"
+	"lemon/internal/provider/pluginproto"
+	"lemon/internal/provider/pluginrunner"
 )
 
 // faultyRunner 包装真实 runner 客户端，让 Call 按需失败，用来模拟 runner 崩溃 / 不可用。

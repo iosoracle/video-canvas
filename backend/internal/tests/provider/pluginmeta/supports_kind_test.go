@@ -3,7 +3,7 @@ package pluginmeta_test
 import (
 	"testing"
 
-	"video-canvas/internal/provider/pluginmeta"
+	"lemon/internal/provider/pluginmeta"
 )
 
 // 插件是否能承接某种模型：普通种类看它有没有声明对应端点；

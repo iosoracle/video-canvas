@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	. "video-canvas/internal/service/agent"
+	. "lemon/internal/service/agent"
 )
 
 func TestAdminQuotePreviewOptionalPrompt(t *testing.T) {

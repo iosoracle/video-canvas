@@ -16,7 +16,7 @@ import (
 	"golang.org/x/net/html"
 	"golang.org/x/net/html/atom"
 
-	"video-canvas/internal/provider"
+	"lemon/internal/provider"
 )
 
 // ErrSearchBlocked 表示搜索引擎把请求当成机器人拦下了（人机验证页、异常页）。

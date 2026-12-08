@@ -6,11 +6,11 @@ import (
 	"encoding/json"
 	"strings"
 
-	"video-canvas/internal/marketing"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/marketing"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
+	"lemon/internal/stepkit"
 )
 
 // ListProjects 按标题搜索并分页返回项目列表（更新时间倒序），带脚本状态统计、状态条和封面。

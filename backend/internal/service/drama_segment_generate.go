@@ -4,10 +4,10 @@ import (
 	"context"
 	"errors"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/repository"
 )
 
 // Generate 固定视频种类并在短剧画布的seg节点创建任务，幂等键沿用HTTP请求头。

@@ -8,7 +8,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 const collaborationReplayBytes = 512 * 1024

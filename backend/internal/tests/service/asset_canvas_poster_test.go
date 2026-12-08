@@ -9,10 +9,10 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/service"
+	"lemon/internal/config"
+	"lemon/internal/model"
+	"lemon/internal/provider"
+	"lemon/internal/service"
 )
 
 func TestAssetServiceOpenCanvasPoster(t *testing.T) {

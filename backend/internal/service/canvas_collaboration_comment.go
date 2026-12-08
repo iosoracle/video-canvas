@@ -5,9 +5,9 @@ import (
 	"encoding/json"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/ws"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/ws"
 )
 
 // CanvasCommentView 返回节点讨论使用的评论和画布内账号标识。

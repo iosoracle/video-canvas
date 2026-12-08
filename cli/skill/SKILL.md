@@ -1,10 +1,10 @@
 ---
-name: video-canvas-cli
-description: 用命令行 vc（video-canvas-cli）操作连镜画布上的一个项目：接入、找/建项目、生成图片视频音频文本、改节点与整图写回、交给画布 Agent，另含短剧只读与任务取消。适用于批量生成素材、脚本化出片、把画布接进自动化流程，以及在不开浏览器时核对任务与素材。触发词：vc 命令、命令行生成、批量出图、批量视频、查生成任务、短剧任务、canvas cli。
+name: lemon-cli
+description: 用命令行 vc（lemon-cli）操作 Lemon 画布上的一个项目：接入、找/建项目、生成图片视频音频文本、改节点与整图写回、交给画布 Agent，另含短剧只读与任务取消。适用于批量生成素材、脚本化出片、把画布接进自动化流程，以及在不开浏览器时核对任务与素材。触发词：vc 命令、命令行生成、批量出图、批量视频、查生成任务、短剧任务、canvas cli。
 agent_created: true
 ---
 
-# 连镜命令行（vc）操作手册
+# Lemon 命令行（vc）操作手册
 
 用 `vc` 把一个项目从「没有」推到「有素材」。按业务主线走，每步只依赖上一步的产物：
 
@@ -14,7 +14,7 @@ agent_created: true
 
 短剧是另一条线，放在最后一节。所有能力都在已有命令里：**不自己拼 HTTP 请求，不绕过命令的确认环节**。
 
-需要判断的事（挑模型、接参考图、按语义改多个节点、看画面能不能用）交给画布里的 Agent，见「五、复杂操作：交给小镜」。
+需要判断的事（挑模型、接参考图、按语义改多个节点、看画面能不能用）交给画布里的 Agent，见「五、复杂操作：交给小柠」。
 
 ## 什么时候用、什么时候不用
 
@@ -39,7 +39,7 @@ vc credits            # 余额 / 冻结 / 可用：花钱之前先看
 没装时从 GitHub Release 装（需要 Node 22.18+），再把这份技能装进助手：
 
 ```bash
-npm i -g https://github.com/zaylora/video-canvas/releases/latest/download/video-canvas-cli.tgz
+npm i -g https://github.com/iosoracle/video-canvas/releases/latest/download/lemon-cli.tgz
 vc skill install
 vc login --base <站点>        # 浏览器里确认一次；确认前核对页面上的用户码与终端一致
 ```
@@ -182,10 +182,10 @@ node scripts/node-pick.ts /tmp/graph.json --kind video --has-asset   # 只要已
 node scripts/node-pick.ts /tmp/graph.json --label "旁白"          # 按标题
 ```
 
-## 五、复杂操作：交给小镜
+## 五、复杂操作：交给小柠
 
 命令行只擅长「参数已知、要确定性」的动作。一旦需要**判断**——挑哪个模型、把哪张关键帧接成参考图、
-一句话描述改三四个节点、看看这版画面能不能用——交给画布里的 Agent（小镜）。它在服务端跑，
+一句话描述改三四个节点、看看这版画面能不能用——交给画布里的 Agent（小柠）。它在服务端跑，
 用的是与网页同一套画布语义，产物一样落在节点上。
 
 ```bash
@@ -213,7 +213,7 @@ vc agent undo <运行编号>                       # 输入 yes 确认撤销检�
 - 同一画布复用同一条会话，网页里能看到同样的上下文；`--session` 可以指定用哪一条，
   先校验它属于这张画布，不存在就报错，不会新建。
 
-代价要说清：小镜一轮按模型 token 计费，再叠加它提交的生成积分，比直接 `generate` 贵。
+代价要说清：小柠一轮按模型 token 计费，再叠加它提交的生成积分，比直接 `generate` 贵。
 **明确的批量（6 张图、6 段视频）用 `generate`；要它想、要它改、要它判断，用 `agent`。**
 
 ## 六、短剧（另一条业务线：只读 + 任务控制）
@@ -266,6 +266,6 @@ vc drama job-cancel <短剧编号> --job <任务id>   # 取消不退已花积分
 - 改完 `cd cli && npm ci && npm run build`，再 `npm run typecheck && npm run lint && npm run format:check && npm test`。
 - 本体就是这份技能：`cli/skill/` 随 npm 包发布（`vc skill path` 查位置）；站点文档正文
   `web/src/content/cli-docs.md`（线上 `/cli/docs`）。
-- CLI 通过 npm 发布（包名 `video-canvas-cli`），发版时由流水线按版本号发布，不在本地手动 `npm publish`。
+- CLI 通过 npm 发布（包名 `lemon-cli`），发版时由流水线按版本号发布，不在本地手动 `npm publish`。
 
 不在本文档里写具体站点、具体模型、具体画布编号：这些每次都不一样，一律现场查。

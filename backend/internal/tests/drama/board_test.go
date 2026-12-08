@@ -3,7 +3,7 @@ package drama_test
 import (
 	"testing"
 
-	"video-canvas/internal/drama"
+	"lemon/internal/drama"
 )
 
 func TestBoardHashes(t *testing.T) {

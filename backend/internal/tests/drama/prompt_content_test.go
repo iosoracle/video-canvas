@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	. "video-canvas/internal/drama"
+	. "lemon/internal/drama"
 )
 
 // TestPromptContentRequirements 锁定内置提示词的关键质量要求，防止被改回小说腔或笼统写法。

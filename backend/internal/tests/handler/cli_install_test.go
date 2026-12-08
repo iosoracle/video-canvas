@@ -8,8 +8,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/cliinstall"
-	. "video-canvas/internal/handler"
+	"lemon/internal/cliinstall"
+	. "lemon/internal/handler"
 )
 
 func newCLIInstallRouter() *gin.Engine {

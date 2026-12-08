@@ -16,8 +16,8 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/logger"
+	"lemon/internal/model"
+	"lemon/internal/pkg/logger"
 )
 
 // 协作提交可能返回的错误及操作编号格式。

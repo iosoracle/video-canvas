@@ -45,7 +45,7 @@ describe("手动升级命令", () => {
       "把部署目录 .env 里的版本改为 0.4.0",
       "拉取镜像并重建",
     ]);
-    expect(cmds[0].command).toContain("pg_dump -U postgres -Fc video_canvas > backup-0.3.2-");
+    expect(cmds[0].command).toContain("pg_dump -U postgres -Fc lemon > backup-0.3.2-");
     expect(cmds[1].command).toBe("IMAGE_TAG=0.4.0");
     expect(cmds[2].command).toBe("docker compose pull && docker compose up -d");
   });

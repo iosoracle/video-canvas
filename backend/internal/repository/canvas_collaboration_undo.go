@@ -11,7 +11,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // CanvasCollaborationUndo 标识一次可重试的个人撤销。

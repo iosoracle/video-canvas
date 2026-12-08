@@ -11,8 +11,8 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
 )
 
 // CanvasCommentThread 包含同一权限视图的评论和当前可提及成员。

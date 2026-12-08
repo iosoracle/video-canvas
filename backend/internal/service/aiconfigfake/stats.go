@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // StatsRepo 是 service.AIStatsRepo 的内存实现：返回测试预设的数据，并记录收到的查询参数。

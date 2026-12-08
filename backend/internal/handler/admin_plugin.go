@@ -7,10 +7,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/response"
-	"video-canvas/internal/provider/pluginmeta"
-	"video-canvas/internal/service"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/response"
+	"lemon/internal/provider/pluginmeta"
+	"lemon/internal/service"
 )
 
 // AdminPluginHandler 是协议插件的管理接口：列表（admin 可读），上传 / 启停 / 删除版本 / 删除插件及其预检（仅 super_admin，由路由挂中间件）。

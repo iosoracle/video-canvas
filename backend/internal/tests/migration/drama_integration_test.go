@@ -7,8 +7,8 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"video-canvas/internal/migration"
-	"video-canvas/migrations"
+	"lemon/internal/migration"
+	"lemon/migrations"
 )
 
 // migrationsExcept 返回内嵌迁移里去掉指定编号前缀之后的文件集合。

@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/repository"
+	"lemon/internal/service"
+	. "lemon/internal/service/agent"
 )
 
 type adminOrderAudit struct {

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/provider/modelcfg"
 )
 
 func TestParseModelDisplayInfo(t *testing.T) {

@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"strings"
 
-	"video-canvas/internal/agent/canvasgraph"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
+	"lemon/internal/agent/canvasgraph"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
 )
 
 // ReadDetail 返回节点详情并持久化已读记录，仅供 canvas_get_state 的显式详情读取使用。

@@ -7,9 +7,9 @@ import (
 	"sync"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
 )
 
 // MemRepo 是 AIConfigRepo、AIChannelReader 和 AIPluginReader 的内存实现。

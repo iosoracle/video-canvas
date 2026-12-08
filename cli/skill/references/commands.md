@@ -172,7 +172,7 @@ generate <image|video|audio|text> --model <模型key>
 
 所有者可用 `vc canvas rename <画布> --title <标题>` 改名。`vc canvas archive <画布>` 会预览将失去访问的编辑者和查看者人数，必须由用户在终端确认。成员范围或画布版本变化时，重新读取影响范围再确认。
 
-## 五、画布 Agent（小镜）
+## 五、画布 Agent（小柠）
 
 ```
 agent sessions <画布编号>

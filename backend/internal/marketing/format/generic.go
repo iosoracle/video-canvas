@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"video-canvas/internal/marketing"
+	"lemon/internal/marketing"
 )
 
 // genericLayout 是通用段落写法（h3 暂用同一写法）：内容与 seedance 相同，写成连续段落，没有区块标题。

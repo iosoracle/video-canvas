@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/service"
 )
 
 const scriptBiosMD = "## 主要人物\n" +

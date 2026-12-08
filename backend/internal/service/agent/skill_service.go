@@ -15,13 +15,13 @@ import (
 	"github.com/google/uuid"
 	"go.uber.org/zap"
 
-	"video-canvas/internal/agent/skillpkg"
-	"video-canvas/internal/agent/skills"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/storage"
+	"lemon/internal/agent/skillpkg"
+	"lemon/internal/agent/skills"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/repository"
+	"lemon/internal/storage"
 )
 
 // SkillAuditWriter 是技能管理写审计的依赖，由 repository.AdminAuditRepository 实现（同后台运营审计）。

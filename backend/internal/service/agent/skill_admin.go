@@ -7,11 +7,11 @@ import (
 	"fmt"
 	"sort"
 
-	"video-canvas/internal/agent/skills"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
-	"video-canvas/pkg/pagination"
+	"lemon/internal/agent/skills"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
+	"lemon/pkg/pagination"
 )
 
 // SkillPage 是技能列表的一页。HasImported 表示整张列表里有没有导入的技能（不受搜索和筛选影响），

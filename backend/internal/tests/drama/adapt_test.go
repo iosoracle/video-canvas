@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/drama"
+	"lemon/internal/drama"
 )
 
 const adaptSource = "【场景】@[垂钓台](n_scene)\n【角色】@[林阳](n_lin)、@[刘峰](n_liu)\n【时间轴】0-5秒：中景，@[林阳](n_lin)按住石碑。5-9秒：近景，@[刘峰](n_liu)嗤笑。"

@@ -6,11 +6,11 @@ import (
 	"slices"
 	"strings"
 
-	"video-canvas/internal/drama/script"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/repository"
+	"lemon/internal/drama/script"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/repository"
 )
 
 // 剧本实体的两种类型，同时也是 ScriptRefs / ScriptUsage 的 kind 参数。

@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"regexp"
 
-	"video-canvas/internal/agent/canvasgraph"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
+	"lemon/internal/agent/canvasgraph"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
 )
 
 // maxMessageChips 是一条消息里最多引用多少个不同的对象，防止用一条消息触发大量校验。

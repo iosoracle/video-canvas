@@ -6,7 +6,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // ShowcaseTx 是调整展示顺序时要用到的 SQL 原语；ShowcaseRepository 自身实现它，WithTx 把它绑定到事务上传给回调。

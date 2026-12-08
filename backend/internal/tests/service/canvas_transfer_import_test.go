@@ -12,10 +12,10 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"video-canvas/internal/canvasdoc"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/service"
+	"lemon/internal/canvasdoc"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/service"
 )
 
 const importUser = uint64(9)

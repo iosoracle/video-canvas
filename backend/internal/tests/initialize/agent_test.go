@@ -4,10 +4,10 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/config"
-	. "video-canvas/internal/initialize"
-	"video-canvas/internal/provider/webaccess"
-	agentsvc "video-canvas/internal/service/agent"
+	"lemon/internal/config"
+	. "lemon/internal/initialize"
+	"lemon/internal/provider/webaccess"
+	agentsvc "lemon/internal/service/agent"
 )
 
 func TestAgentWebAccess(t *testing.T) {

@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/drama"
-	"video-canvas/internal/model"
-	"video-canvas/internal/service"
+	"lemon/internal/drama"
+	"lemon/internal/model"
+	"lemon/internal/service"
 )
 
 // 积分流水必须满足 freeze = settle + refund，且失败任务整笔退回、不扣费。

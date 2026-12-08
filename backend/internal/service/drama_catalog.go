@@ -3,8 +3,8 @@ package service
 import (
 	"context"
 
-	"video-canvas/internal/drama"
-	"video-canvas/internal/model"
+	"lemon/internal/drama"
+	"lemon/internal/model"
 )
 
 // DramaPresetSource 是目录加载需要的只读能力，由 repository.DramaPresetRepository 实现。

@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/migration"
-	"video-canvas/internal/model"
+	"lemon/internal/migration"
+	"lemon/internal/model"
 )
 
 func TestDramaSettingsMigration_BackfillsAndRetainsSource(t *testing.T) {

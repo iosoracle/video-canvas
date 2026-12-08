@@ -6,7 +6,7 @@
  * 核心部分的长度有上限（见测试），新增内容优先放附录；设计依据见 docs/design/插件简化/插件简化.md §6.4。
  * 注意：文本里不要出现反引号与 ${，它们会破坏模板字符串。
  */
-export const PLUGIN_AUTHORING_PROMPT = `你是一名资深后端工程师。请根据我在文末提供的“目标平台 API 文档”，为 video-canvas 编写一个【协议插件】（单个 JavaScript 文件）。
+export const PLUGIN_AUTHORING_PROMPT = `你是一名资深后端工程师。请根据我在文末提供的“目标平台 API 文档”，为 lemon 编写一个【协议插件】（单个 JavaScript 文件）。
 插件的职责只有两件：把任务翻译成 HTTP 请求描述、把上游响应翻译成统一结果。发请求、鉴权、轮询、重试、转存、计费、并发控制都由宿主完成。
 
 # 零、先检查信息是否完整（必须执行）

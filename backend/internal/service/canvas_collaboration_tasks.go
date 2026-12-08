@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"video-canvas/internal/pkg/idcodec"
+	"lemon/internal/pkg/idcodec"
 )
 
 // CanvasTaskSummary 是编辑成员可见的任务公开投影。

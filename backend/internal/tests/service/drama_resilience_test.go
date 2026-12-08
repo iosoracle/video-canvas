@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
+	"lemon/internal/llmgateway"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
 )
 
 // 渠道限流（429）或上游故障（5xx）可能稍后就好：退避后重试同一次调用，不让整个任务失败。

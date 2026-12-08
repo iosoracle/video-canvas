@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider/modelcfg"
-	. "video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider/modelcfg"
+	. "lemon/internal/service"
 )
 
 func TestAIConfigService_ListAndGet(t *testing.T) {

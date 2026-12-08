@@ -4,9 +4,9 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
-	. "video-canvas/internal/provider/worker"
+	"lemon/internal/model"
+	"lemon/internal/provider"
+	. "lemon/internal/provider/worker"
 )
 
 // runner 崩溃：第一次按 retryable 重试（不消耗普通重试次数、任务保持 pending），连续第二次崩溃就失败并计入插件级失败。

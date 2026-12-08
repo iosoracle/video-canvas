@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/agent/prompts"
+	"lemon/internal/agent/prompts"
 )
 
 // TestSystem_KnowsStoryboard 系统提示词介绍分镜表节点和按镜号改镜头的写法，不再说「还没有分镜表节点」。

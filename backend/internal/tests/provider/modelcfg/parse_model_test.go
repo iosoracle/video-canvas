@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/provider/modelcfg"
 )
 
 // mcLoadFixture 读取 testdata 下的夹具并解码成通用 map，供用例按需修改。

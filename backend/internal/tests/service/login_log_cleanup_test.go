@@ -8,9 +8,9 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/repository"
+	. "lemon/internal/service"
 )
 
 // 本文件测试登录记录清理：分批、保留天数、错误处理（fake），以及真实 PostgreSQL 上只删旧的、>1000 行分批正确、可重复执行。

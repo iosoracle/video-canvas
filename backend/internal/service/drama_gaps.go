@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // ScriptGaps 列出所选集里未被本次生成覆盖、且尚无剧本的上一集，供估价弹窗提示。

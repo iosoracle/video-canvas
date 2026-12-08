@@ -8,7 +8,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"video-canvas/internal/stepkit"
+	"lemon/internal/stepkit"
 )
 
 // StepSplit 是「从剧本拆分镜」环节的 key。不登记到后台「环节技能」页的注册表，只用内置方法运行。

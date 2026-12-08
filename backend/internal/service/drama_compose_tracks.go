@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"path/filepath"
 
-	"video-canvas/internal/drama"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/videoframe"
+	"lemon/internal/drama"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/videoframe"
 )
 
 // composeTracks 冻结的附属轨：叠加画面、音频、字幕各按轨道顺序展开成平铺列表，提交后不再受时间线修改影响。

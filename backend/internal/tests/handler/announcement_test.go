@@ -12,13 +12,13 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	. "video-canvas/internal/handler"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/utils"
-	"video-canvas/internal/router"
-	"video-canvas/internal/service"
-	"video-canvas/internal/service/announcementfake"
+	. "lemon/internal/handler"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/pkg/utils"
+	"lemon/internal/router"
+	"lemon/internal/service"
+	"lemon/internal/service/announcementfake"
 )
 
 // 本文件测试 GET /announcements（需登录）与 /admin/settings/announcements/*（admin 或 super_admin）。

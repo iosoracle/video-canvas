@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/outbound"
+	"lemon/internal/config"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/outbound"
 )
 
 // AgentCanvasDeliveryGuard 通过内部服务令牌申请画布级 Agent 交付租约。

@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/ws"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/ws"
+	. "lemon/internal/service/agent"
 )
 
 type relayBroadcaster struct {

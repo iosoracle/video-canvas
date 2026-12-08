@@ -7,8 +7,8 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
-	. "video-canvas/internal/repository"
+	"lemon/internal/model"
+	. "lemon/internal/repository"
 )
 
 // mkLoginLogs 批量插入 n 条登录记录，created_at 统一设为 at，返回它们的 id。

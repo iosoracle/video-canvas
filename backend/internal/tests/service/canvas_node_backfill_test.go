@@ -6,10 +6,10 @@ import (
 	"errors"
 	"testing"
 
-	. "video-canvas/internal/service"
+	. "lemon/internal/service"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/repository"
 )
 
 // fakeCanvasNodeRepo 是回写用的最小画布存储：内存里保存 payload 与 revision，可以让前 N 次写入返回冲突。

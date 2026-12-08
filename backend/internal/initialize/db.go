@@ -11,11 +11,11 @@ import (
 	"gorm.io/gorm"
 	gormlogger "gorm.io/gorm/logger"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/migration"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider/queue"
-	"video-canvas/pkg/version"
+	"lemon/internal/config"
+	"lemon/internal/migration"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider/queue"
+	"lemon/pkg/version"
 )
 
 // migrateTimeout 是启动时执行数据库迁移的总时限，包含等待其他实例释放迁移锁的时间。

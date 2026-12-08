@@ -9,10 +9,10 @@ import (
 	"github.com/gorilla/websocket"
 	"go.uber.org/zap"
 
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/pkg/response"
-	"video-canvas/internal/pkg/ws"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/pkg/response"
+	"lemon/internal/pkg/ws"
 )
 
 // wsHub 是 WSHandler 依赖的连接管理器（由 *ws.Hub 实现），声明成接口便于测试替换。

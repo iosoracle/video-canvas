@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/agent/canvasgraph"
+	"lemon/internal/agent/canvasgraph"
 )
 
 // 测试用的模型能力：veo 是视频模型（三种方式都支持），kling 只支持文生视频，flux 是图片模型（文生图 + 图生图，自动判断）。

@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	. "video-canvas/internal/repository"
+	"lemon/internal/model"
+	. "lemon/internal/repository"
 )
 
 // statsTask 插入一个指定状态 / 模型 / 类型 / 创建时间的任务。

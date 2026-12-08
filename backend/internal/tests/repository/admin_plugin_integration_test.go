@@ -11,12 +11,12 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider/plugin"
-	"video-canvas/internal/provider/pluginrunner"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
-	agentsvc "video-canvas/internal/service/agent"
+	"lemon/internal/model"
+	"lemon/internal/provider/plugin"
+	"lemon/internal/provider/pluginrunner"
+	"lemon/internal/repository"
+	"lemon/internal/service"
+	agentsvc "lemon/internal/service/agent"
 )
 
 const integrationDraft = `module.exports={meta:{apiVersion:1,key:"p2-platform",name:"二期平台",auth:{type:"bearer"},endpoints:{video:{mode:"sync"}}},buildSubmitRequest:function(ctx){return {method:"POST",path:"/generate",json:{prompt:ctx.input.prompt}}},parseSubmitResponse:function(ctx,res){return {immediate:[{url:res.body.url,mediaType:"video"}]}}};`

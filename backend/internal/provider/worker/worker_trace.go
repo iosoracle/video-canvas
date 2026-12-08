@@ -7,8 +7,8 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
+	"lemon/internal/model"
+	"lemon/internal/provider"
 )
 
 const (

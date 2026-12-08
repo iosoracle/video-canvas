@@ -3,8 +3,8 @@ package handler
 import (
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/pkg/response"
-	"video-canvas/internal/provider"
+	"lemon/internal/pkg/response"
+	"lemon/internal/provider"
 )
 
 // AIModelHandler 面向画布的模型清单接口。

@@ -7,10 +7,10 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider"
+	"lemon/internal/llmgateway"
+	"lemon/internal/model"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider"
 )
 
 // Streamer 向渠道发一次流式对话请求（*llmgateway.Gateway 实现它）。

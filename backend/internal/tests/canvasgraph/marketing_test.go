@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"video-canvas/internal/agent/canvasgraph"
+	"lemon/internal/agent/canvasgraph"
 )
 
 func TestBuildMarketing_NodesEdgesAndNoShotsError(t *testing.T) {

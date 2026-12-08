@@ -4,8 +4,8 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/provider"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/provider"
+	. "lemon/internal/service/agent"
 )
 
 func TestParseAgentChips(t *testing.T) {

@@ -11,7 +11,7 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	. "video-canvas/internal/pkg/ws"
+	. "lemon/internal/pkg/ws"
 )
 
 func TestCanvasCollaborationNoticeRechecksAuthorization(t *testing.T) {

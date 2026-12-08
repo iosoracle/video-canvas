@@ -11,8 +11,8 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/canvasdoc"
-	"video-canvas/internal/model"
+	"lemon/internal/canvasdoc"
+	"lemon/internal/model"
 )
 
 func readCanvasLoadSample(t *testing.T, directory, layout string) *canvasdoc.Document {

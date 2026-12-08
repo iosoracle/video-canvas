@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/agent/canvasgraph"
+	"lemon/internal/agent/canvasgraph"
 )
 
 // assertTopLevelSpacing 用分离轴判定间距：横向至少 120 或纵向至少 80；无需两轴同时满足。

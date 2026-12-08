@@ -14,11 +14,11 @@ import (
 	"gorm.io/gorm"
 	gormlogger "gorm.io/gorm/logger"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/payment"
-	"video-canvas/internal/pkg/ws"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/payment"
+	"lemon/internal/pkg/ws"
+	"lemon/internal/repository"
+	. "lemon/internal/service"
 )
 
 // 本文件是支付服务 + 真实仓储的集成测试：验证入账事务、幂等和并发在真实 PostgreSQL 上的行为。

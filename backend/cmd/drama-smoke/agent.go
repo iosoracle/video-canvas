@@ -6,10 +6,10 @@ import (
 	"fmt"
 	"strings"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/repository"
-	agentsvc "video-canvas/internal/service/agent"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/repository"
+	agentsvc "lemon/internal/service/agent"
 )
 
 // verifyDramaAgent 将短剧工具接到与 HTTP/worker 相同的真实服务，验证审批后读写、锁定和归属。

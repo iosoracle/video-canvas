@@ -9,10 +9,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider/pluginproto"
-	"video-canvas/internal/provider/pluginrunner"
+	"lemon/internal/config"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider/pluginproto"
+	"lemon/internal/provider/pluginrunner"
 )
 
 func runnerLog(t *testing.T) func() []map[string]any {

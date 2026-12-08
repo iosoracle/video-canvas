@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	. "video-canvas/internal/storage"
+	. "lemon/internal/storage"
 )
 
 // S3 兼容存储的复制走服务端 CopyObject：内容不经过后端，源对象保留，类型跟着源走。

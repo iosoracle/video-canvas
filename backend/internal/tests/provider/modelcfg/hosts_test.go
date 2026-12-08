@@ -5,7 +5,7 @@ package modelcfg_test
 import (
 	"testing"
 
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/provider/modelcfg"
 )
 
 func TestMatchHost(t *testing.T) {

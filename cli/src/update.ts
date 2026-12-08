@@ -3,13 +3,13 @@
  * 以固定文件名挂到 Release 上，`releases/latest/download/<文件名>` 永远指向最新一版。
  * 附件有三个：安装包 .tgz、它的 .sha256（安装脚本先校验再装）、清单 .json（这里读版本）。
  */
-const RELEASE_BASE = "https://github.com/zaylora/video-canvas/releases/latest/download";
+const RELEASE_BASE = "https://github.com/iosoracle/video-canvas/releases/latest/download";
 
 /** 最新安装包：npm 能直接从这个地址全局安装。 */
-export const PACKAGE_URL = `${RELEASE_BASE}/video-canvas-cli.tgz`;
+export const PACKAGE_URL = `${RELEASE_BASE}/lemon-cli.tgz`;
 
 /** 清单：{ name, version, sha256 }，版本检查只需要它，不必下载整个包。 */
-const MANIFEST_URL = `${RELEASE_BASE}/video-canvas-cli.json`;
+const MANIFEST_URL = `${RELEASE_BASE}/lemon-cli.json`;
 
 /** 手动安装 / 升级命令（一键脚本会额外校验 sha256 并装好技能）。 */
 export const INSTALL_COMMAND = `npm i -g ${PACKAGE_URL}`;

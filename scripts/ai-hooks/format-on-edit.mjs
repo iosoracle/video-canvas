@@ -91,7 +91,7 @@ function handleTsProject(name, relInProject) {
 
 function handleGo(relToBackend) {
   const backendDir = path.join(ROOT, "backend");
-  // golangci-lint fmt 读 backend/.golangci.yml：gofmt + goimports(local-prefixes=video-canvas)，与 CI 完全一致
+  // golangci-lint fmt 读 backend/.golangci.yml：gofmt + goimports(local-prefixes=lemon)，与 CI 完全一致
   if (hasCommand("golangci-lint")) {
     const res = run("golangci-lint", ["fmt", relToBackend], backendDir);
     if (res.code === 0) return;

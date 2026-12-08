@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	. "video-canvas/internal/storage"
+	. "lemon/internal/storage"
 )
 
 const r2Account = "0123456789abcdef0123456789abcdef"

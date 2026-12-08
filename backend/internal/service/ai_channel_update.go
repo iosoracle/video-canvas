@@ -5,9 +5,9 @@ import (
 	"encoding/json"
 	"errors"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
 )
 
 // Update 更新渠道（不传的字段不改）。headers 传了就整体替换。

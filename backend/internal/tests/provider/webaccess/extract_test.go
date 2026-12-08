@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/provider/webaccess"
+	"lemon/internal/provider/webaccess"
 )
 
 const articleHTML = `<!doctype html><html><head><meta charset="utf-8"><title> 港口的清晨 - 示例站 </title>

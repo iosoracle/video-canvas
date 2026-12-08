@@ -19,8 +19,8 @@ import (
 	"strconv"
 	"time"
 
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/logger"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/logger"
 
 	"github.com/riverqueue/river"
 	"github.com/riverqueue/river/rivertype"

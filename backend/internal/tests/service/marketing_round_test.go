@@ -8,12 +8,12 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/marketing"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/logger"
-	. "video-canvas/internal/service"
+	"lemon/internal/llmgateway"
+	"lemon/internal/marketing"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/logger"
+	. "lemon/internal/service"
 )
 
 // ledgerSum 汇总用户营销环节某类流水的金额。

@@ -7,7 +7,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 func finishPrimaryGenerationBinding(task *model.GenerationTask, fields *collaborationFields, patch map[string]any) {

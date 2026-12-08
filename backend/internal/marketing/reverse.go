@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"strings"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/llmgateway"
+	"lemon/internal/stepkit"
 )
 
 // reverseMethod 是拆解参考片的内置方法正文。

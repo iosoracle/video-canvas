@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"video-canvas/internal/model"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/model"
+	. "lemon/internal/service/agent"
 )
 
 // 使用场景：画布 Agent（enabled）与短剧四环节（drama_steps）各自独立，短剧不再要求先启用。

@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/canvasdoc"
+	"lemon/internal/canvasdoc"
 )
 
 // storyboardShots 是分镜表节点里的镜头，导出、导入后要逐字不变。

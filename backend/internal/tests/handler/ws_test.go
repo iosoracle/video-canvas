@@ -9,14 +9,14 @@ import (
 	"testing"
 	"time"
 
-	. "video-canvas/internal/handler"
+	. "lemon/internal/handler"
 
 	"github.com/gin-gonic/gin"
 	"github.com/gorilla/websocket"
 
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/ws"
+	"lemon/internal/middleware"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/ws"
 )
 
 // wsTestEngine 组装和真实路由一致的结构：ticket 在“登录”分组下（用测试中间件模拟 JWT），ws 不鉴权。

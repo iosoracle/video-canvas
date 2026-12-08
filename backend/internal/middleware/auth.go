@@ -7,10 +7,10 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/golang-jwt/jwt/v5"
 
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/pkg/response"
-	"video-canvas/internal/pkg/utils"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/pkg/response"
+	"lemon/internal/pkg/utils"
 )
 
 // gin.Context 里存放登录身份的键，由 JWTAuth 写入。

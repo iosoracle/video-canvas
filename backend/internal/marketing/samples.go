@@ -7,8 +7,8 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/llmgateway"
+	"lemon/internal/stepkit"
 )
 
 // sampleFS 是后台试跑样例的素材：商品图、10 秒参考片、兜底截帧，以及样例自带的事实卡与拆解 JSON。

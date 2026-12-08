@@ -6,13 +6,13 @@ import (
 	"strconv"
 	"testing"
 
-	"video-canvas/internal/agent/canvasgraph"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/ws"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
-	"video-canvas/internal/service/dramasegmentfake"
+	"lemon/internal/agent/canvasgraph"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/ws"
+	"lemon/internal/repository"
+	"lemon/internal/service"
+	"lemon/internal/service/dramasegmentfake"
 )
 
 // boardCanvasRepo 是画布 9（属于用户 1 的短剧）的内存仓储：CAS 写入，记下每次写入。

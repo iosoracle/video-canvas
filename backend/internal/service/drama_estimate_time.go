@@ -4,8 +4,8 @@ import (
 	"context"
 	"slices"
 
-	"video-canvas/internal/drama"
-	"video-canvas/internal/model"
+	"lemon/internal/drama"
+	"lemon/internal/model"
 )
 
 // dramaEtaMinSamples 是界面显示预计耗时所需的最少历史次数，不足时宁可不显示。

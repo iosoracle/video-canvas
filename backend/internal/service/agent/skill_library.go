@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"video-canvas/internal/agent/skills"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
+	"lemon/internal/agent/skills"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
 )
 
 // maxSkillSearchResults 是 skill_search 一次最多返回的技能数，与内置库的上限一致。

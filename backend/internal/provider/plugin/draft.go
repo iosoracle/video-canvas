@@ -8,10 +8,10 @@ import (
 	"slices"
 	"strings"
 
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/provider/pluginmeta"
-	"video-canvas/internal/provider/pluginproto"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/provider/pluginmeta"
+	"lemon/internal/provider/pluginproto"
 )
 
 // NewDraftChecker 复用 runner 的上传预检与钩子执行，整个流程不创建 HTTP 上游请求。

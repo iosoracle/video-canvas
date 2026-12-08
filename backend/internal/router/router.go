@@ -3,11 +3,11 @@ package router
 import (
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/handler"
-	agenthandler "video-canvas/internal/handler/agent"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/response"
+	"lemon/internal/handler"
+	agenthandler "lemon/internal/handler/agent"
+	"lemon/internal/middleware"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/response"
 )
 
 // Handlers 汇总所有 handler，新增模块时在这里加字段并注册路由。

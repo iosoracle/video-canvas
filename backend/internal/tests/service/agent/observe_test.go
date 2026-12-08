@@ -8,10 +8,10 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	. "lemon/internal/service/agent"
 )
 
 var obsT0 = time.Date(2026, 10, 20, 12, 0, 0, 0, time.UTC)

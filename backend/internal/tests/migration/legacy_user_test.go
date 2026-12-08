@@ -6,8 +6,8 @@ import (
 
 	"gorm.io/gorm"
 
-	. "video-canvas/internal/migration"
-	"video-canvas/internal/migration/legacymodel"
+	. "lemon/internal/migration"
+	"lemon/internal/migration/legacymodel"
 )
 
 // legacyLedgerDB 建出升级前的 credit_ledger（task_id NOT NULL + 全量唯一索引）与 users 表，并塞入一条旧流水。

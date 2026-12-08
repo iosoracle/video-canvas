@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/storage"
+	"lemon/internal/model"
+	"lemon/internal/repository"
+	"lemon/internal/storage"
 )
 
 // ---- storage.Source ----

@@ -5,9 +5,9 @@ import (
 	"encoding/json"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	. "lemon/internal/service/agent"
 )
 
 type managementQueue struct {

@@ -15,10 +15,10 @@ import (
 	"gorm.io/gorm"
 	gormlogger "gorm.io/gorm/logger"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/queue"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/provider"
+	"lemon/internal/provider/queue"
+	"lemon/internal/repository"
 )
 
 var (

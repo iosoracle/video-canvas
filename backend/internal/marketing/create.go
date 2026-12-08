@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"video-canvas/internal/stepkit"
+	"lemon/internal/stepkit"
 )
 
 // createMethod 是创意脚本的内置方法正文。

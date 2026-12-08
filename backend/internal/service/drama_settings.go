@@ -9,11 +9,11 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"video-canvas/internal/drama"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/repository"
+	"lemon/internal/drama"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/repository"
 )
 
 // DramaSettingsRepo 提供预检、原文和个人提示词查询；消费草稿通过项目事务执行。

@@ -18,17 +18,17 @@ import (
 	"gorm.io/gorm"
 	gormlogger "gorm.io/gorm/logger"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/marketing"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service"
-	"video-canvas/internal/service/stepfake"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/llmgateway"
+	"lemon/internal/marketing"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/repository"
+	. "lemon/internal/service"
+	"lemon/internal/service/stepfake"
+	"lemon/internal/stepkit"
 )
 
 // 本文件是营销工作室服务的集成测试环境：真实仓储（TEST_DATABASE_DSN 里的独立 schema）、真实生成任务服务，

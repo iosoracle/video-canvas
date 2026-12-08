@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	. "lemon/internal/service/agent"
 )
 
 // agentEnv 是服务层测试的基础环境：假仓储（画布、改动、几条运行）、广播器、生成执行器，和只剩平台侧能力的 AgentService。

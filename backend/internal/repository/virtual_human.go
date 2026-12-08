@@ -7,7 +7,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // VirtualHumanRepository 真人库（virtual_humans、virtual_human_images）的数据访问。所有查询都带 user_id 条件。

@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/repository"
+	"lemon/internal/service"
 )
 
 func TestFilingBatchKeepsChannelsIndependent(t *testing.T) {

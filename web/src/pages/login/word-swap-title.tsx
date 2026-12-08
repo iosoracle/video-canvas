@@ -31,7 +31,7 @@ export function WordSwapTitle({ className }: { className?: string }) {
     <h1 aria-label={`${LEAD}${WORDS[0]}`} className={className}>
       <span aria-hidden>
         {LEAD}
-        <span className="text-beam-bright inline-grid text-left">
+        <span className="text-lemon inline-grid text-left">
           {WORDS.map((word, i) => (
             <span
               key={word}

@@ -10,9 +10,9 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/provider/pluginmeta"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/provider/pluginmeta"
 )
 
 // shorthandSubmit 用一个同步插件跑一次提交，插件的 parseSubmitResponse 直接返回 ret 这段 JS 表达式。

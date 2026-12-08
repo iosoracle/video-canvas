@@ -5,7 +5,7 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/pkg/idcodec" //nolint:depguard // 沿用短剧对外 ID。
+	"lemon/internal/pkg/idcodec" //nolint:depguard // 沿用短剧对外 ID。
 )
 
 // DramaSourceDraft 是仅本人可用、有效期二十四小时的预检草稿。

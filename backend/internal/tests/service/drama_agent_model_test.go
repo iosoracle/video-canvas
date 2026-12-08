@@ -4,10 +4,10 @@ import (
 	"context"
 	"testing"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/llmgateway"
+	"lemon/internal/model"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
 )
 
 // 短剧文本步骤只用后台的 Agent 模型；只配了文本模型时等同于没有可用模型。

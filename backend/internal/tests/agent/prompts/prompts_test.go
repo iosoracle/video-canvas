@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/agent/prompts"
+	"lemon/internal/agent/prompts"
 )
 
 func TestSystem_VersionHeaderMatchesConst(t *testing.T) {
@@ -19,8 +19,8 @@ func TestSystem_VersionHeaderMatchesConst(t *testing.T) {
 func TestSystem_SelfAwareness(t *testing.T) {
 	all := prompts.System("all")
 	for _, must := range []string{
-		"小镜",         // 自己的名字
-		"连镜",         // 产品名
+		"小柠",         // 自己的名字
+		"Lemon",      // 产品名
 		"意义，在镜头之间",   // 产品理念，解释为什么连线和节点一样重要
 		"创作者",        // 用户是谁
 		"副导演",        // 自己的角色
@@ -35,7 +35,7 @@ func TestSystem_SelfAwareness(t *testing.T) {
 	// 模式附加说明不能丢掉这份自我认知
 	for _, mode := range []string{"script", "storyboard", "prompt"} {
 		got := prompts.System(mode)
-		if !strings.Contains(got, "连镜") || !strings.Contains(got, "小镜") {
+		if !strings.Contains(got, "Lemon") || !strings.Contains(got, "小柠") {
 			t.Errorf("模式 %s 的提示词也应包含产品名和自己的名字", mode)
 		}
 	}

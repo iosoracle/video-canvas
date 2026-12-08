@@ -8,11 +8,11 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/repository"
+	"lemon/internal/llmgateway"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/repository"
 )
 
 // RunUsageSource 按调用记录汇总一个运行的用量，由 *repository.AgentRepository 实现。

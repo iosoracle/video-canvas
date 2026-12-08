@@ -38,7 +38,7 @@ export const PROVIDER_META: Record<StorageProvider, ProviderMeta> = {
   aliyun_oss: {
     icon: Cloud,
     hint: "S3 兼容协议",
-    bucketPlaceholder: "video-canvas-prod",
+    bucketPlaceholder: "lemon-prod",
     keyLabel: "AccessKey ID",
     secretLabel: "AccessKey Secret",
   },
@@ -52,14 +52,14 @@ export const PROVIDER_META: Record<StorageProvider, ProviderMeta> = {
   s3: {
     icon: Database,
     hint: "含 MinIO 等兼容服务",
-    bucketPlaceholder: "video-canvas-prod",
+    bucketPlaceholder: "lemon-prod",
     keyLabel: "AccessKey ID",
     secretLabel: "AccessKey Secret",
   },
   r2: {
     icon: CloudLightning,
     hint: "S3 兼容 · 无出口流量费",
-    bucketPlaceholder: "video-canvas-prod",
+    bucketPlaceholder: "lemon-prod",
     keyLabel: "Access Key ID（R2 API 令牌）",
     secretLabel: "Secret Access Key",
   },

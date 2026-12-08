@@ -9,7 +9,7 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 const userTTL = 30 * time.Minute

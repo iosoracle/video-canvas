@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 const storyboardValid = `{"segments":[{"seconds":15,"prompt":"@[村口](n_scene) @[陌生人](unknown)"}]}`

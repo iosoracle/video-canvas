@@ -5,10 +5,10 @@ import (
 	"errors"
 	"strings"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
-	"video-canvas/pkg/pagination"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
+	"lemon/pkg/pagination"
 )
 
 // AdminUserRepo 是后台用户查询的数据访问接口（真实实现是 repository.UserRepository）。

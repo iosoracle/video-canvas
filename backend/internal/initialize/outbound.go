@@ -3,8 +3,8 @@ package initialize
 import (
 	"net"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/provider/netguard"
+	"lemon/internal/config"
+	"lemon/internal/provider/netguard"
 )
 
 // outboundIPPolicy 返回出站请求（插件宿主、Agent 大模型网关）的 IP 策略：默认 nil，沿用 netguard 的默认策略（拒绝全部内网）；

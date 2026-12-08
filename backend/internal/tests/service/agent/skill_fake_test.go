@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service/agent"
-	"video-canvas/internal/storage"
+	"lemon/internal/model"
+	"lemon/internal/repository"
+	. "lemon/internal/service/agent"
+	"lemon/internal/storage"
 )
 
 // memStore 是内存里的对象存储。

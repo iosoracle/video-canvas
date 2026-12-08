@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/provider/modelcfg"
 )
 
 // 本文件是 SSRF 防护：白名单校验、内网 IP 拦截、DNS 解析后校验并直接拨号（防 DNS rebinding）。

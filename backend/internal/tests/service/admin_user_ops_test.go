@@ -8,10 +8,10 @@ import (
 	"sync"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
+	. "lemon/internal/service"
 )
 
 // 本文件测试后台用户管控：积分调整、并发上限、封禁 / 启用（含取消任务、断 WS）、批量、三个记录列表。

@@ -8,7 +8,7 @@ import (
 	"gorm.io/datatypes"
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // AgentRepository 是画布 Agent 的数据访问：画布、改动日志（撤销的依据）、模型调用的计费记录。会话、运行、审批、事件在 Agent 服务里。

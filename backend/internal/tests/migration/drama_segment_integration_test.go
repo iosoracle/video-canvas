@@ -7,8 +7,8 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"video-canvas/internal/migration"
-	"video-canvas/migrations"
+	"lemon/internal/migration"
+	"lemon/migrations"
 )
 
 func TestDramaSegmentMigration_Upgrade(t *testing.T) {

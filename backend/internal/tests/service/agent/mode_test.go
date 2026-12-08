@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/agent/canvasgraph"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/agent/canvasgraph"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
 )
 
 // newModeEnv 给桥配好视频、图片模型：veo 三种方式都支持，kling 只有文生视频，flux 是自动判断的图片模型。

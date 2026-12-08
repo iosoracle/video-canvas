@@ -14,7 +14,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/provider/pluginrunner"
+	"lemon/internal/provider/pluginrunner"
 )
 
 // hmacSHA256Hex 的密钥是十六进制文本（解码成字节再做 HMAC），这样上一步 hmacSHA256 的十六进制输出

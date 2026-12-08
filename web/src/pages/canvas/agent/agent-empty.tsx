@@ -25,7 +25,7 @@ export type AgentEmptyCopy = {
 };
 
 const DEFAULT_COPY: AgentEmptyCopy = {
-  title: "小镜助手",
+  title: "小柠助手",
   subtitle: "从当前画布开始创作。生成和删除操作会先请你确认。",
   starters: [
     {
@@ -58,7 +58,7 @@ export function AgentEmpty({
 }: {
   onStarter: (text: string) => void;
   copy?: AgentEmptyCopy;
-  /** 使用连镜标识及统一的欢迎区布局。 */
+  /** 使用 Lemon 标识及统一的欢迎区布局。 */
   branded?: boolean;
 }) {
   return (

@@ -3,7 +3,7 @@ package provider_test
 import (
 	"testing"
 
-	"video-canvas/internal/provider"
+	"lemon/internal/provider"
 )
 
 // 上游原文给用户看之前要去掉上游自己的请求 / 追踪编号：对用户没用，排查用的是我们自己的任务编号。

@@ -5,10 +5,10 @@ import (
 	"errors"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
 )
 
 // defaultRunMaxSteps 是一轮运行最多的工具调用步数（运行准备时给 Agent 服务的默认值）。

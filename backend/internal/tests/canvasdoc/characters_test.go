@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"video-canvas/internal/canvasdoc"
+	"lemon/internal/canvasdoc"
 )
 
 // 本文件测试 CharacterImageUses：只认角色卡节点，主图 + 补充图去重，音色和其他节点的素材不算。

@@ -3,8 +3,8 @@ package agent_test
 import (
 	"testing"
 
-	"video-canvas/internal/agent/prompts"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/agent/prompts"
+	. "lemon/internal/service/agent"
 )
 
 func TestHarness_Key(t *testing.T) {

@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/mailer"
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider/netguard"
+	"lemon/internal/mailer"
+	"lemon/internal/model"
+	"lemon/internal/provider/netguard"
 )
 
 // fakeSMTP 是一个最小的明文 SMTP 服务端，记录收到的信封与正文。

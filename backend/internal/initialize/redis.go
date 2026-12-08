@@ -7,7 +7,7 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"video-canvas/internal/config"
+	"lemon/internal/config"
 )
 
 // NewRedis 未启用时返回 (nil, nil)，调用方据此降级。

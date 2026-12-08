@@ -5,9 +5,9 @@ import (
 	"errors"
 	"fmt"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
 )
 
 // CheckDelete 删除预检：返回阻断删除渠道的原因（blockers 为空数组表示可以删）。渠道不存在返回 ErrChannelNotFound。

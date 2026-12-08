@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // TestAgentTablesMigrateWithActiveRunIndex 验证 Agent 的 5 张表能迁移成功，

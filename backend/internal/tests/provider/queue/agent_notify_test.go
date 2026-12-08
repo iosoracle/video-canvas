@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
 )
 
 // fakeNotifier 记录每次通知；failFirst 让前 N 次失败，用来验证退避重试。

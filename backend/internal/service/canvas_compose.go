@@ -12,13 +12,13 @@ import (
 	"strconv"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/videoframe"
-	"video-canvas/internal/pkg/ws"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/videoframe"
+	"lemon/internal/pkg/ws"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
 )
 
 const composeMaxBytes = 512 * 1024 * 1024

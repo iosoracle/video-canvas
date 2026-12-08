@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/h3format"
+	"lemon/internal/h3format"
 )
 
 // 镜头头：[Shot 1] 不写时间；从 [Shot 2] 起每镜写切点 At MM:SS.mmm，切点严格递增且小于片段时长；镜头从 1 起连续编号。

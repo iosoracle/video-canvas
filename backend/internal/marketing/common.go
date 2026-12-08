@@ -6,7 +6,7 @@ import (
 	"strings"
 	"unicode"
 
-	"video-canvas/internal/stepkit"
+	"lemon/internal/stepkit"
 )
 
 // 时间线校验的容差（秒）。

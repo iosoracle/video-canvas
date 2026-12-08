@@ -7,7 +7,7 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"video-canvas/internal/stepkit"
+	"lemon/internal/stepkit"
 )
 
 // 本文件测试 SkillService 作为 stepkit.SkillLibrary：环节协议层经它读技能方法，

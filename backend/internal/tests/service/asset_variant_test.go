@@ -3,15 +3,16 @@ package service_test
 import (
 	"context"
 	"errors"
+	"io"
 	"testing"
 	"time"
 
-	. "video-canvas/internal/service"
+	. "lemon/internal/service"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/storage"
+	"lemon/internal/config"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/storage"
 )
 
 // fakeVariantResolver 实现 AssetVariantResolver：按 变体 返回预置结果，并记录收到的参数。
@@ -169,6 +170,40 @@ func TestAssetService_ResolveVariant(t *testing.T) {
 		svc.SetVariantResolver(&fakeVariantResolver{})
 		_, err := svc.ResolveVariant(ctx, key, "thumb")
 		if got := assetErrCode(t, err); got != errcode.ErrStorageUnavailable.Code {
+			t.Fatalf("实际 %d", got)
+		}
+	})
+}
+
+func TestAssetService_LocalPoster(t *testing.T) {
+	ctx := context.Background()
+	const key = "u1/202610/v.mp4"
+	newSvc := func() (*AssetService, *fakeAssetStore) {
+		repo := newFakeAssetRepo()
+		repo.rows[5] = &model.Asset{ID: 5, UserID: 1, Kind: "video", StorageID: 2, StorageKey: key, MimeType: "video/mp4"}
+		store := newFakeAssetStore()
+		svc := NewAssetService(repo, newFakeRegistry(2, objectHandle(2, store, 2*time.Hour)), config.Storage{})
+		return svc, store
+	}
+
+	t.Run("缓存命中：内联返回封面字节，不依赖 ffmpeg", func(t *testing.T) {
+		svc, store := newSvc()
+		store.objects[key+".poster.jpg"] = []byte("fake-jpeg")
+		tgt, err := svc.ResolveVariant(ctx, key, "poster")
+		if err != nil || tgt.Inline == nil {
+			t.Fatalf("应内联返回缓存封面：%+v err=%v", tgt, err)
+		}
+		defer tgt.Inline.Close()
+		b, _ := io.ReadAll(tgt.Inline)
+		if string(b) != "fake-jpeg" || tgt.ContentType != "image/jpeg" {
+			t.Fatalf("封面字节/类型不对：%q %q", b, tgt.ContentType)
+		}
+	})
+
+	t.Run("无缓存且无抽帧器：404", func(t *testing.T) {
+		svc, _ := newSvc()
+		_, err := svc.ResolveVariant(ctx, key, "poster")
+		if got := assetErrCode(t, err); got != errcode.ErrAssetNotFound.Code {
 			t.Fatalf("实际 %d", got)
 		}
 	})

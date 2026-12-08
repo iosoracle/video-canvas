@@ -13,10 +13,10 @@ import (
 
 	"golang.org/x/net/http/httpguts"
 
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/provider/netguard"
-	"video-canvas/internal/provider/pluginmeta"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/provider/netguard"
+	"lemon/internal/provider/pluginmeta"
 )
 
 // 响应类型。

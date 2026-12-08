@@ -353,8 +353,8 @@ describe("角色卡与连线规则里的素材判断", () => {
         video: { on: false, max: 0, max_mb: 0 },
       },
     };
-    // 音频关闭：omni 只收图片，和 i2v 一样；仍取全能参考
-    expect(opToAcceptSource(caps, "t2v", "character")).toBe("omni");
+    // 音频/视频都关闭：二元自动切换模型，t2v 经 refPanelOp 已按图生视频收图片，无需再手动切方式
+    expect(opToAcceptSource(caps, "t2v", "character")).toBeUndefined();
     expect(opToAcceptSource(i2vNoAudio(), "t2v" as never, "character")).toBe("i2v");
   });
 

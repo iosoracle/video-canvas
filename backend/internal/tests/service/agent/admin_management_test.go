@@ -9,12 +9,12 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
+	"lemon/internal/service"
 
-	. "video-canvas/internal/service/agent"
+	. "lemon/internal/service/agent"
 )
 
 type managementSettings struct {
@@ -237,7 +237,7 @@ func TestAdminManagementSMTPUpdateAndTest(t *testing.T) {
 				e.smtp.row.PasswordEnc = nil
 				e.smtp.row.PasswordNonce = nil
 			}
-			patch := map[string]any{"from_name": "连镜"}
+			patch := map[string]any{"from_name": "Lemon"}
 			if action == "test" {
 				patch = map[string]any{"action": "test", "to": "receiver@example.com"}
 			}
@@ -249,7 +249,7 @@ func TestAdminManagementSMTPUpdateAndTest(t *testing.T) {
 			if res.Status != "executed" {
 				t.Fatalf("%s", res.Result)
 			}
-			if action == "update" && (e.smtp.writes != 1 || e.smtp.row.FromName != "连镜") {
+			if action == "update" && (e.smtp.writes != 1 || e.smtp.row.FromName != "Lemon") {
 				t.Fatal("未保存配置")
 			}
 			if action == "test" && e.mail.calls != 1 {

@@ -7,7 +7,7 @@ import (
 	"regexp"
 	"strconv"
 
-	"video-canvas/internal/h3format"
+	"lemon/internal/h3format"
 )
 
 // AdaptAsset 是原稿里引用到的资产：节点 id、名字，以及这次提交时它带不带参考图、参考音频（前端按当前素材算好）。

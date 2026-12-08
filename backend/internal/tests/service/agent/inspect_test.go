@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/model"
+	"lemon/internal/provider"
+	. "lemon/internal/service/agent"
 )
 
 // fakeAssets 是内存里的素材库：只有 owner 能打开。

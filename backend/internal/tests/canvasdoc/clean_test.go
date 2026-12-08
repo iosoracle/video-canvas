@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/canvasdoc"
+	"lemon/internal/canvasdoc"
 )
 
 // Build 产出的文档就是合法导入文件，扫描必须放行，否则所有正常导出的画布都导不回来。

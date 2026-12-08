@@ -4,9 +4,9 @@ import (
 	"context"
 	"errors"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
 )
 
 // AgentDramaService 复用短剧项目、分集和流水线的业务入口。

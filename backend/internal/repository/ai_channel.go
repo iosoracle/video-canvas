@@ -7,7 +7,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // AIChannelRepository 是渠道（ai_channels）与审计日志（ai_audit_logs）的数据访问。

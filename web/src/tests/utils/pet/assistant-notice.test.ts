@@ -54,7 +54,7 @@ describe("runEndBubble：一轮结束的气泡", () => {
   });
 });
 
-describe("runEndReaction：浮窗打开时一轮结束，输入框上沿的小镜播一次反应", () => {
+describe("runEndReaction：浮窗打开时一轮结束，输入框上沿的小柠播一次反应", () => {
   test("成功庆祝，失败沮丧", () => {
     expect(runEndReaction("succeeded")).toBe("celebrate");
     expect(runEndReaction("failed")).toBe("failed");

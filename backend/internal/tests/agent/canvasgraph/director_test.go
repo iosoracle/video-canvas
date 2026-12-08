@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/agent/canvasgraph"
+	"lemon/internal/agent/canvasgraph"
 )
 
 // directorPayload 是一张带导演台节点的画布：导演台带着 3D 场景，连着一个导出的视频节点。

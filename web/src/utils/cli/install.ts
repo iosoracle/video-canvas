@@ -4,11 +4,11 @@ import { copyToClipboard } from "@/utils/admin/clipboard";
 import { cliApiBase } from "@/utils/cli/api-base";
 
 /** CLI 的包名（npm 全局安装后用它卸载）；不发布到 npm 仓库，只经 GitHub Release 分发 */
-export const CLI_NPM_PACKAGE = "video-canvas-cli";
+export const CLI_NPM_PACKAGE = "lemon-cli";
 
 /** 最新安装包：每次发版挂在 GitHub Release 上，文件名固定，latest 永远指向最新一版 */
 export const CLI_PACKAGE_URL =
-  "https://github.com/zaylora/video-canvas/releases/latest/download/video-canvas-cli.tgz";
+  "https://github.com/iosoracle/video-canvas/releases/latest/download/lemon-cli.tgz";
 
 /** 手动安装 / 升级命令：一键脚本之外的备选（脚本会额外校验 sha256 并装好技能） */
 export const CLI_INSTALL_COMMAND = `npm i -g ${CLI_PACKAGE_URL}`;
@@ -43,7 +43,7 @@ export function cliInstallCommands(apiBase: string): CLIInstallCommands {
  */
 export function buildCLIAgentPrompt(apiBase: string): string {
   const cmds = cliInstallCommands(apiBase);
-  return `请帮我安装连镜（video-canvas）CLI 与配套 Skill，根据当前系统执行对应命令（需要 Node.js 22.18 及以上）：
+  return `请帮我安装 Lemon（lemon）CLI 与配套 Skill，根据当前系统执行对应命令（需要 Node.js 22.18 及以上）：
 
 macOS / Linux: ${cmds.unix}
 Windows PowerShell: ${cmds.powershell}

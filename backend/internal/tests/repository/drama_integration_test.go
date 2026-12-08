@@ -6,8 +6,8 @@ import (
 	"errors"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/repository"
 )
 
 // dramaQueueFailure 在真实业务事务入队时模拟队列故障，验证项目和画布不会被部分提交。

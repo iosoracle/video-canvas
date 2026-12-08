@@ -12,13 +12,13 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/response"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/service"
-	"video-canvas/pkg/pagination"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/response"
+	"lemon/internal/provider"
+	"lemon/internal/service"
+	"lemon/pkg/pagination"
 )
 
 // CanvasShareHandler exposes canvas sharing endpoints.

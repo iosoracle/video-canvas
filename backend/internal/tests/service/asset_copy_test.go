@@ -7,10 +7,10 @@ import (
 	"testing"
 	"time"
 
-	. "video-canvas/internal/service"
+	. "lemon/internal/service"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/storage"
+	"lemon/internal/config"
+	"lemon/internal/storage"
 )
 
 // copierAssetStore 在 fakeAssetStore 上加服务端复制，记录调用并可注入失败。

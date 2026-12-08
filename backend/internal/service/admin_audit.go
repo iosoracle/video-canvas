@@ -6,8 +6,8 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/logger"
+	"lemon/internal/model"
+	"lemon/internal/pkg/logger"
 )
 
 // AdminAuditWriter 是后台运营审计日志的读写依赖，由 repository.AdminAuditRepository 实现。

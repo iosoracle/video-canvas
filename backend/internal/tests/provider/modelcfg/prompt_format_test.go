@@ -3,7 +3,7 @@ package modelcfg_test
 import (
 	"testing"
 
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/provider/modelcfg"
 )
 
 func TestParseModel_PromptFormat(t *testing.T) {

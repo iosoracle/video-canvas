@@ -4,8 +4,8 @@ import (
 	"errors"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/repository"
 )
 
 func TestCanvasCollaborationModePreviewBindsImpact(t *testing.T) {

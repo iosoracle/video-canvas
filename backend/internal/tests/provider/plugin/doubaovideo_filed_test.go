@@ -5,10 +5,10 @@ import (
 	"net/http"
 	"testing"
 
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/plugin"
-	"video-canvas/internal/provider/pluginrunner"
-	"video-canvas/plugins"
+	"lemon/internal/provider"
+	"lemon/internal/provider/plugin"
+	"lemon/internal/provider/pluginrunner"
+	"lemon/plugins"
 )
 
 // 本文件测试真人库备案素材的替换：插件在文件引用上写 filed: true，宿主把备案可用的图片换成 asset://<方舟素材 ID>。

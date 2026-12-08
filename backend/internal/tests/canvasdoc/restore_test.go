@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/canvasdoc"
+	"lemon/internal/canvasdoc"
 )
 
 // restoredPayload 是 Restore 返回的画布内容，数字用 json.Number 解码以便逐字比较。

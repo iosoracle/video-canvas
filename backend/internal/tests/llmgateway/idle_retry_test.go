@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/llmgateway"
+	"lemon/internal/llmgateway"
 )
 
 // hang 让上游一声不吭，直到调用方断开（或兜底超时）。

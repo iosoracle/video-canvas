@@ -3,8 +3,8 @@ package provider
 import (
 	"fmt"
 
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/provider/pluginmeta"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/provider/pluginmeta"
 )
 
 // ValidateSettings 按这个运行时的插件版本声明（meta.channelSettings）校验协议设置项并补全默认值。

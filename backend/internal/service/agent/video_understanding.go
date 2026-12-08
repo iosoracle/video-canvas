@@ -13,11 +13,11 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/agent/canvasgraph"
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider"
+	"lemon/internal/agent/canvasgraph"
+	"lemon/internal/llmgateway"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider"
 )
 
 const maxInlineVideo = 20 << 20 // 本地视频转 Base64 前的内存保护上限。

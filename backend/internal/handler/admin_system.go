@@ -5,8 +5,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/response"
+	"lemon/internal/model"
+	"lemon/internal/pkg/response"
 )
 
 // SystemService 是版本面板接口依赖的业务能力，由 service.SystemUpdateService 实现。

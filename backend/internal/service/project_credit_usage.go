@@ -4,9 +4,9 @@ import (
 	"context"
 	"errors"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
 )
 
 // ProjectCreditUsageRepo reads authorized project settlement totals.

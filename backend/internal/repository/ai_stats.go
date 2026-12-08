@@ -6,7 +6,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // AIStatsRepository 是后台总览统计的数据访问：只读 generation_tasks 做聚合，不写任何数据。

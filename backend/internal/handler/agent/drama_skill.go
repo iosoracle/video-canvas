@@ -3,8 +3,8 @@ package agent
 import (
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/handler"
-	"video-canvas/internal/pkg/response"
+	"lemon/internal/handler"
+	"lemon/internal/pkg/response"
 )
 
 // SetDramaSteps 更新技能的短剧适用环节，管理员权限由路由中间件保证。

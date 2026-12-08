@@ -3,7 +3,7 @@ package migration_test
 import (
 	"testing"
 
-	"video-canvas/internal/migration/legacymodel"
+	"lemon/internal/migration/legacymodel"
 )
 
 // 0002_channel_protocol_on_model：渠道不再绑协议，升级时渠道、模型、渠道 Key 一起清空，

@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"testing"
 
-	"video-canvas/internal/llmgateway"
+	"lemon/internal/llmgateway"
 )
 
 func TestGemini_EndpointAndAuthHeaders(t *testing.T) {

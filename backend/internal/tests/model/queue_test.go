@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	. "video-canvas/internal/model"
+	. "lemon/internal/model"
 )
 
 // 并发设置的键、默认值，和实例心跳里的统计格式：前端和心跳都按这个读。

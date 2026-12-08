@@ -11,10 +11,10 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
+	. "lemon/internal/service/agent"
 )
 
 // fakeRemote 是 Agent 服务里的运行：事实和变过的运行列表由测试直接给。

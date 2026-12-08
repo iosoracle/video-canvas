@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"video-canvas/internal/pkg/errcode"
+	"lemon/internal/pkg/errcode"
 )
 
 func TestAIConfigService_PendingPricingDraftTrialAndPublish(t *testing.T) {

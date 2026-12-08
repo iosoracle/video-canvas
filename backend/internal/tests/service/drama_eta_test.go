@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // 研读 / 规划中，详情带上预计耗时的原料：该模型两个步骤的历史中位耗时和剩余批次数。

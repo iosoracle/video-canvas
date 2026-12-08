@@ -3,7 +3,7 @@ package service_test
 import (
 	"testing"
 
-	. "video-canvas/internal/service"
+	. "lemon/internal/service"
 )
 
 // 这组用例与前端 web/src/tests/utils/admin/health.test.ts 逐条对应：状态规则从 TS 搬到 Go，行为必须一致。

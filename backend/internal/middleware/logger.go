@@ -6,7 +6,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
 
-	"video-canvas/internal/pkg/logger"
+	"lemon/internal/pkg/logger"
 )
 
 // Logger 在每个请求结束时打一行访问汇总（event=http.request）：谁、哪个接口、状态、耗时，以及请求里创建或开始的运行。

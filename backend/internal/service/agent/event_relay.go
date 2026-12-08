@@ -6,9 +6,9 @@ import (
 	"strconv"
 	"time"
 
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/ws"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/ws"
 )
 
 // MaxRelayBatch 是一次推送最多带多少条事件：文字增量会成批发来，但不该无上限。

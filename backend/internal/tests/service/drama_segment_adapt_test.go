@@ -6,12 +6,12 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/drama"
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/service"
-	"video-canvas/internal/service/dramasegmentfake"
+	"lemon/internal/drama"
+	"lemon/internal/llmgateway"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/service"
+	"lemon/internal/service/dramasegmentfake"
 )
 
 const adaptOrigin = "@[林阳](n_lin) 0-5秒：中景，按住石碑。"

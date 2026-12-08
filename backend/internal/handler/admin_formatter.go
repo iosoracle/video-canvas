@@ -3,9 +3,9 @@ package handler
 import (
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/marketing/format"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/response"
+	"lemon/internal/marketing/format"
+	"lemon/internal/model"
+	"lemon/internal/pkg/response"
 )
 
 // AdminFormatterHandler 是后台「视频提示词格式化器」只读列表（GET /admin/formatters）：代码维护，这里只展示。

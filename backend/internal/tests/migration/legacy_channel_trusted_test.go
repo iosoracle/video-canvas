@@ -7,8 +7,8 @@ import (
 	"go.uber.org/zap"
 	"go.uber.org/zap/zaptest/observer"
 
-	. "video-canvas/internal/migration"
-	"video-canvas/internal/migration/legacymodel"
+	. "lemon/internal/migration"
+	"lemon/internal/migration/legacymodel"
 )
 
 // 旧库里 ai_channels 带 trusted_internal 列：迁移后列没有了，开着“允许访问内网”的渠道各打一条 WARN，

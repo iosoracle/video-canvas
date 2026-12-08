@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"video-canvas/internal/stepkit"
+	"lemon/internal/stepkit"
 )
 
 func TestRegistryRegisterGetList(t *testing.T) {

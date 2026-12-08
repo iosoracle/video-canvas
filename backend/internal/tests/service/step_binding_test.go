@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/service/stepfake"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/model"
+	"lemon/internal/service/stepfake"
+	"lemon/internal/stepkit"
 )
 
 // 本文件测试「设为生效」：必须有同环节、同候选、通过、24 小时内的试跑；绑定钉死版本；兜底退回内置。

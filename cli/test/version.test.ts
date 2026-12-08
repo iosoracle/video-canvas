@@ -19,7 +19,7 @@ const run = (...args: string[]): string =>
   }).trim();
 
 test("--version 打印 package.json 里的版本并带 beta 标记", () => {
-  assert.equal(run("--version"), `video-canvas-cli ${pkg.version} (beta)`);
+  assert.equal(run("--version"), `lemon-cli ${pkg.version} (beta)`);
 });
 
 test("version --json 给脚本一行可解析的信息", () => {
@@ -28,7 +28,7 @@ test("version --json 给脚本一行可解析的信息", () => {
     data: { name: string; version: string; channel: string; node: string; os: string };
   };
   assert.equal(body.ok, true);
-  assert.equal(body.data.name, "video-canvas-cli");
+  assert.equal(body.data.name, "lemon-cli");
   assert.equal(body.data.version, pkg.version);
   assert.equal(body.data.channel, "beta");
   assert.match(body.data.node, /^v\d+/);

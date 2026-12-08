@@ -9,7 +9,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"video-canvas/internal/provider"
+	"lemon/internal/provider"
 )
 
 func importCode(hints string) string {

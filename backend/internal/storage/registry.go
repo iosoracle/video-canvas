@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"video-canvas/internal/config"
+	"lemon/internal/config"
 )
 
 // ErrStorageNotFound 存储配置不存在（已被删除，或 id 不对）。

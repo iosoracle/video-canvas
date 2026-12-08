@@ -11,13 +11,13 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/agent/skillpkg"
-	"video-canvas/internal/handler"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/response"
-	agentsvc "video-canvas/internal/service/agent"
+	"lemon/internal/agent/skillpkg"
+	"lemon/internal/handler"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/response"
+	agentsvc "lemon/internal/service/agent"
 )
 
 // SkillAPI 是技能管理接口依赖的业务，由 *agentsvc.SkillService 实现；声明成接口是为了 handler 测试不必搭存储。

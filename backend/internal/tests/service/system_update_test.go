@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	. "video-canvas/internal/service"
+	"lemon/internal/model"
+	. "lemon/internal/service"
 )
 
 // fakeReleases 是 ReleaseFetcher 的 fake：返回预设的版本或错误，并记录调用次数。

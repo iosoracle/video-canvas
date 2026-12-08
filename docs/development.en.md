@@ -1,6 +1,6 @@
 # Development guide
 
-This guide is for contributors to 连镜 (`video-canvas`). It covers the development environment, the overall architecture, and the checks your changes must pass. For deployment and usage, see the root [README](../README.en.md). Most linked documents are in Chinese.
+This guide is for contributors to Lemon (`lemon`). It covers the development environment, the overall architecture, and the checks your changes must pass. For deployment and usage, see the root [README](../README.en.md). Most linked documents are in Chinese.
 
 ## Requirements
 
@@ -13,7 +13,7 @@ This guide is for contributors to 连镜 (`video-canvas`). It covers the develop
 
 ```bash
 git clone https://github.com/zaylora/video-canvas.git
-cd video-canvas
+cd lemon
 ./scripts/start-docker.sh  # On Windows run scripts/start-docker.bat; add -d to run in the background
 ```
 
@@ -23,7 +23,7 @@ The first build takes a few minutes. Once it is up:
 | -------------------- | ------------------------------------------------------------ |
 | Frontend             | <http://localhost:5173>                                      |
 | Backend health check | <http://localhost:8080/health>                               |
-| PostgreSQL           | `localhost:15432` (postgres / root, database `video_canvas`) |
+| PostgreSQL           | `localhost:15432` (postgres / root, database `lemon`) |
 | Redis                | `localhost:16379`                                            |
 
 Common commands (logs, running tests inside containers, resetting data) are in [Docker development](docker-development.md).
@@ -80,7 +80,7 @@ flowchart LR
 ## Project layout
 
 ```text
-video-canvas/
+lemon/
 ├── backend/        # Go backend: API, generation worker, plugin-runner, built-in plugins, updater
 ├── web/            # React frontend: home and conversations, canvas, director's desk, asset library, admin console
 ├── agent/          # Node runtime for the Canvas Agent
@@ -158,8 +158,8 @@ Branch naming, commit granularity, PR descriptions, how to file issues, and the 
 
 - Pushes to `master` run lint, build and tests for both backend and frontend.
 - Migrations only move forward: migration files included in the latest `v*` tag must not be modified, deleted or renamed. Add a new migration instead, or CI will fail.
-- Pushing a `v*` tag makes CI check that the tag, `VERSION` and [CHANGELOG.md](../CHANGELOG.md) agree, build the `video-canvas-backend` and `video-canvas-web` images, publish them to GHCR, and then create a GitHub Release.
-- So when releasing, compile a `## [x.y.z] - date` section from the PRs merged since the last version (keeping an empty `[Unreleased]` on top), update `VERSION`, commit both, then create and push the tag. The `video-canvas-release` skill does this.
+- Pushing a `v*` tag makes CI check that the tag, `VERSION` and [CHANGELOG.md](../CHANGELOG.md) agree, build the `lemon-backend` and `lemon-web` images, publish them to GHCR, and then create a GitHub Release.
+- So when releasing, compile a `## [x.y.z] - date` section from the PRs merged since the last version (keeping an empty `[Unreleased]` on top), update `VERSION`, commit both, then create and push the tag. The `lemon-release` skill does this.
 
 ## Related documents
 

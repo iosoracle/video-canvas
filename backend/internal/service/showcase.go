@@ -4,8 +4,8 @@ import (
 	"context"
 	"strconv"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/repository"
 )
 
 // 登录页展示的设置范围与内置缺省。

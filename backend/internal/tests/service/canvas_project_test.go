@@ -8,10 +8,10 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
+	. "lemon/internal/service"
 )
 
 // fakeCanvasUpdateRepo 只实现更新路径，嵌入接口让意外的重查直接使测试失败。

@@ -3,9 +3,9 @@ package service
 import (
 	"context"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
 )
 
 // Create 在用户分集末尾或指定位置插入片段，保持seq连续。

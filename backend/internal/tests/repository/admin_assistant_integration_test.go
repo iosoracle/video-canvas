@@ -9,13 +9,13 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/configbody"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
-	agentsvc "video-canvas/internal/service/agent"
+	"lemon/internal/llmgateway"
+	"lemon/internal/model"
+	"lemon/internal/pkg/configbody"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/repository"
+	"lemon/internal/service"
+	agentsvc "lemon/internal/service/agent"
 )
 
 func TestAdminAssistantRealDBTransactionsAuditConflictAndReplay(t *testing.T) {

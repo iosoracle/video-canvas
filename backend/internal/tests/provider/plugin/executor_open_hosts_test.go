@@ -17,11 +17,11 @@ import (
 	"sync"
 	"testing"
 
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/provider/netguard"
-	"video-canvas/internal/provider/plugin"
-	"video-canvas/internal/provider/pluginmeta"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/provider/netguard"
+	"lemon/internal/provider/plugin"
+	"lemon/internal/provider/pluginmeta"
 )
 
 // 把任意域名都解析到本机回环，让“第三方 CDN”域名能连到 httptest 服务；其余地址仍按默认规则拦截内网。

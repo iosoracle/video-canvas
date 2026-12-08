@@ -9,13 +9,13 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/agent/canvasgraph"
+	"lemon/internal/agent/canvasgraph"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/ws"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/ws"
+	"lemon/internal/repository"
+	. "lemon/internal/service"
 )
 
 // fakeOpsCanvasRepo 是节点级编辑用的内存画布仓储：Update 按 revision 做乐观锁。

@@ -9,8 +9,8 @@ import (
 	"gorm.io/datatypes"
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
-	. "video-canvas/internal/repository"
+	"lemon/internal/model"
+	. "lemon/internal/repository"
 )
 
 // 本文件测试个人中心用到的查询：热力图按时区分桶、积分流水页码分页、画布计数、头像反查。需要 TEST_DATABASE_DSN。

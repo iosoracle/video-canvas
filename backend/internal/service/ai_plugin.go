@@ -9,12 +9,12 @@ import (
 	"fmt"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/provider/pluginmeta"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/provider/pluginmeta"
+	"lemon/internal/repository"
 )
 
 // AIPluginRepo 是插件服务的数据访问接口，由 repository.AIPluginRepository 实现，测试里用内存 fake 替换。

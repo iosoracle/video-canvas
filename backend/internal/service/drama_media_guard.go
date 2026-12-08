@@ -5,10 +5,10 @@ import (
 	"slices"
 	"strings"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/repository"
 )
 
 // checkDramaMediaTasks 分镜、合成提交前检查所选集里有没有进行中的片段视频，不影响其他集与文本任务。

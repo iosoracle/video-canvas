@@ -188,7 +188,7 @@ function updateMatching(
 
 function push(state: BubbleQueueState, input: BubbleInput, now: number): BubbleQueueState {
   const { ctx } = state;
-  // 浮窗打开时画布上的小镜收起，气泡没处显示：什么都不收
+  // 浮窗打开时画布上的小柠收起，气泡没处显示：什么都不收
   if (ctx.panelOpen) return state;
   if (isEaster(input)) {
     if (easterBlocked(ctx)) return state;

@@ -8,10 +8,10 @@ import (
 	"strconv"
 	"strings"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
 )
 
 // Get 查询当前用户的一个任务。别人的任务、不存在的任务、运营试跑任务统一返回“任务不存在”。

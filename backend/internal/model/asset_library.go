@@ -3,7 +3,7 @@ package model
 import (
 	"time"
 
-	"video-canvas/internal/pkg/idcodec" //nolint:depguard // 对外 id 用十六进制串，与画布、对话（存量代码）一致
+	"lemon/internal/pkg/idcodec" //nolint:depguard // 对外 id 用十六进制串，与画布、对话（存量代码）一致
 )
 
 // AssetFolder 个人资产库的文件夹：每个用户一层平铺，没有嵌套。

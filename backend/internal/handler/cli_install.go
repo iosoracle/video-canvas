@@ -5,7 +5,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/cliinstall"
+	"lemon/internal/cliinstall"
 )
 
 // CLIInstallHandler 下发命令行的一键安装脚本（免登录：装 CLI 时还没有任何凭据）。

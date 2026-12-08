@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"video-canvas/internal/marketing"
+	"lemon/internal/marketing"
 )
 
 // seedanceLayout 是 Seedance 的分区块写法（设计 §6.6，结构借鉴 YouMind 的分区块思路）：

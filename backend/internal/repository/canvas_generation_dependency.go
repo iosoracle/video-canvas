@@ -5,7 +5,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 const generationDependencyGuard = "$generationInputGuard"

@@ -10,11 +10,11 @@ import (
 	"strings"
 	"time"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/videoframe"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/storage"
+	"lemon/internal/config"
+	"lemon/internal/model"
+	"lemon/internal/pkg/videoframe"
+	"lemon/internal/repository"
+	"lemon/internal/storage"
 )
 
 // smokeStorageSource 为独立验收提供临时本地对象存储，不读取或改动开发环境配置。

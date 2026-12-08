@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { Link } from "react-router";
 
 import { Logo } from "@/components/brand/logo";
+import { Wordmark } from "@/components/brand/wordmark";
 import { SPRING } from "@/lib/motion";
 
 /**
@@ -29,20 +30,18 @@ export function NavActiveHighlight({ layoutId }: { layoutId: string }) {
 }
 
 /**
- * 侧栏顶部的「Logo + 连镜」链接，首页侧栏和后台侧栏共用；侧栏收起后只剩 Logo
+ * 侧栏顶部的品牌链接：展开是 Lemon 字标，收起只剩柠檬 Logo，首页侧栏和后台侧栏共用；侧栏收起后只剩 Logo
  * @param to 点击跳转的地址
  */
 export function SidebarBrand({ to }: { to: string }) {
   return (
     <Link
       to={to}
-      aria-label="连镜"
-      className="focus-visible:ring-ring/50 flex min-w-0 items-center gap-2.5 rounded-md text-lg font-semibold tracking-wide outline-none focus-visible:ring-3"
+      aria-label="Lemon"
+      className="focus-visible:ring-ring/50 flex min-w-0 items-center rounded-md outline-none focus-visible:ring-3"
     >
-      <Logo size={30} />
-      <span className="font-display truncate font-black tracking-wide group-data-[collapsible=icon]:hidden">
-        连镜
-      </span>
+      <Logo size={30} className="hidden group-data-[collapsible=icon]:block" />
+      <Wordmark className="h-8 w-auto group-data-[collapsible=icon]:hidden" />
     </Link>
   );
 }

@@ -7,7 +7,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/migration"
+	"lemon/internal/migration"
 )
 
 func TestCreditUsageMigrationUpgradeAllowsSettlements(t *testing.T) {

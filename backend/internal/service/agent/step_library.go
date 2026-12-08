@@ -7,9 +7,9 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/model"
+	"lemon/internal/repository"
+	"lemon/internal/stepkit"
 )
 
 // 下面三个方法让 SkillService 实现 stepkit.SkillLibrary：环节协议层经它读取后台导入的技能，

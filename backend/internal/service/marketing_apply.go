@@ -4,9 +4,9 @@ import (
 	"context"
 	"encoding/json"
 
-	"video-canvas/internal/marketing"
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
+	"lemon/internal/marketing"
+	"lemon/internal/model"
+	"lemon/internal/repository"
 )
 
 // scriptFlags 把软问题转成落库和视图用的形状（shot 是从 0 起的镜头下标，不省略 0）。

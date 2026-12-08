@@ -5,8 +5,8 @@ import (
 	"strconv"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
 )
 
 // SystemSettingRepo 是系统设置键值表的数据访问接口（真实实现是 repository.SystemSettingRepository）。

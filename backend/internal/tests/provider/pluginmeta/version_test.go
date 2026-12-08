@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/provider/pluginmeta"
+	"lemon/internal/provider/pluginmeta"
 )
 
 func TestIsValidVersion(t *testing.T) {

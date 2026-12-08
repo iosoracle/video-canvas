@@ -10,8 +10,8 @@ import (
 	"net/http"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
 )
 
 // requestTimeout 是一次调用 updater 的时限：两个接口都只读文件或启动后台任务，很快返回。

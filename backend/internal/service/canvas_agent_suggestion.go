@@ -3,11 +3,11 @@ package service
 import (
 	"context"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/repository"
 )
 
-// ListAgentSuggestions 返回当前成员可以比较的小镜建议。
+// ListAgentSuggestions 返回当前成员可以比较的小柠建议。
 func (s *CanvasCollaborationService) ListAgentSuggestions(ctx context.Context, user, canvas, epoch uint64) ([]repository.CanvasAgentSuggestionReview, error) {
 	// 1. 从同一个已提交版本读取授权、待处理建议和字段比较值。
 	items, err := s.repo.ListAgentSuggestions(ctx, user, canvas, epoch)

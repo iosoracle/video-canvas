@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/llmgateway"
+	"lemon/internal/llmgateway"
 )
 
 func geminiRequest(t *testing.T, body string) map[string]any {

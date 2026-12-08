@@ -9,10 +9,10 @@ import (
 	"strings"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/provider/modelcfg"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/provider/modelcfg"
 )
 
 // AdminActionPayload 同时承载两类卡片字段，Input 和 Signature 绑定实际批准的试跑参数。

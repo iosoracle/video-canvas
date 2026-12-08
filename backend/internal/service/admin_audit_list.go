@@ -6,10 +6,10 @@ import (
 	"strings"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
-	"video-canvas/pkg/pagination"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
+	"lemon/pkg/pagination"
 )
 
 // 后台「日志管理 › 操作审计」：把 admin_audit_logs 与 ai_audit_logs 合并成一个只读列表。admin 与 super_admin 同权。

@@ -7,12 +7,12 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/configbody"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service"
-	"video-canvas/internal/service/pricingfake"
+	"lemon/internal/model"
+	"lemon/internal/pkg/configbody"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
+	. "lemon/internal/service"
+	"lemon/internal/service/pricingfake"
 )
 
 func TestPricingSettings_ValidationDefaultsAndAudit(t *testing.T) {

@@ -19,11 +19,11 @@ import (
 	"sync/atomic"
 	"time"
 
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/provider/netguard"
-	"video-canvas/internal/provider/pluginmeta"
-	"video-canvas/internal/provider/pluginproto"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/provider/netguard"
+	"lemon/internal/provider/pluginmeta"
+	"lemon/internal/provider/pluginproto"
 )
 
 const (

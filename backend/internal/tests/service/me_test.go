@@ -9,13 +9,13 @@ import (
 
 	"golang.org/x/crypto/bcrypt"
 
-	"video-canvas/internal/cache"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/utils"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service"
-	"video-canvas/internal/storage"
+	"lemon/internal/cache"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/utils"
+	"lemon/internal/repository"
+	. "lemon/internal/service"
+	"lemon/internal/storage"
 )
 
 // 本文件测试个人中心 MeService：资料、改密码、统计、热力图、积分流水。头像见 me_avatar_test.go。

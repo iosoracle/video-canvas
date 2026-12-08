@@ -11,9 +11,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	agenthandler "video-canvas/internal/handler/agent"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/pkg/logger"
+	agenthandler "lemon/internal/handler/agent"
+	"lemon/internal/middleware"
+	"lemon/internal/pkg/logger"
 )
 
 func TestAgentProxy_AdminRoutesAndRealtimeRole(t *testing.T) {

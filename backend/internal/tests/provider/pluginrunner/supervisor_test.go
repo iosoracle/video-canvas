@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/provider/pluginrunner"
+	"lemon/internal/provider/pluginrunner"
 )
 
 // fakeProc 是可以由测试控制退出时机的假进程。

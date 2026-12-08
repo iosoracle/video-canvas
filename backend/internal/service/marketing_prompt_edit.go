@@ -8,12 +8,12 @@ import (
 	"errors"
 	"strings"
 
-	"video-canvas/internal/marketing"
-	"video-canvas/internal/marketing/format"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/repository"
+	"lemon/internal/marketing"
+	"lemon/internal/marketing/format"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/repository"
 )
 
 // sourcePrompt 是出片依据的原稿：没手改时是按脚本拼的；手改过时是手改稿，Stale 表示脚本在手改后又变了。

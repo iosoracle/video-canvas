@@ -1,5 +1,5 @@
 {
-  "name": "video-canvas-agent-runtime",
+  "name": "lemon-agent-runtime",
   "private": true,
   "description": "画布 Agent 的独立 Pi 运行时：平台能力通过 Go 桥调用，联网通过独立 MCP 子进程执行",
   "type": "module",

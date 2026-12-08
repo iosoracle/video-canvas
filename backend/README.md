@@ -1,4 +1,4 @@
-# video-canvas backend
+# lemon backend
 
 Gin + GORM + go-redis + Viper + Zap 的 Go 后端骨架。
 
@@ -340,7 +340,7 @@ docker compose logs agent plugin-runner | grep '<编号>'
 | DELETE | /api/v1/admin/drama-presets/:id | **super_admin** | 删除（67037）；有短剧在用返回 67039 并带条数，只能停用 |
 | GET | /api/v1/drama-presets/previews/*filepath | 公开 | 预览图直出（本地存储）或 302 到现签名地址（对象存储）；不存在的 key 404 |
 
-### 后台小镜的运营与系统管理工具
+### 后台小柠的运营与系统管理工具
 
 后台模式新增 `admin_query`：查询任务队列与吞吐、画布/后台运行摘要、用户、使用记录及汇总、操作审计，以及存储和图片服务。支持分页和时间、用户、模型、状态等相应筛选，单页最多 100 条。`admin_get_resource` 读取用户、注册设置、邮件服务、存储或图片服务的安全快照及 `body_sha256`。
 

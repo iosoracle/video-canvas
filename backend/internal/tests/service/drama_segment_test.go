@@ -7,12 +7,12 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/drama"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/service"
-	"video-canvas/internal/service/dramasegmentfake"
+	"lemon/internal/drama"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/service"
+	"lemon/internal/service/dramasegmentfake"
 )
 
 func segmentService(r *dramasegmentfake.Repo) *service.DramaSegmentService {

@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/marketing"
-	"video-canvas/internal/stepkit"
+	"lemon/internal/marketing"
+	"lemon/internal/stepkit"
 )
 
 func factsInput(desc string) stepkit.Input {

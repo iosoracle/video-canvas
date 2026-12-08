@@ -5,7 +5,7 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"video-canvas/internal/stepkit"
+	"lemon/internal/stepkit"
 )
 
 // 五个协议块必须按「职责 → 输入 → 方法 → 输出格式 → 校验规则」排列，结构要求最后出现。

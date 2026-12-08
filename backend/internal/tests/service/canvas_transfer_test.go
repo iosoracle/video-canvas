@@ -11,11 +11,11 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/canvasdoc"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
+	"lemon/internal/canvasdoc"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
+	"lemon/internal/service"
 )
 
 // fakeTransferCanvasRepo 是导出测试用的画布仓库：按 id + user_id 取，其余方法不会被导出用到。

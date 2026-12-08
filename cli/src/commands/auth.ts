@@ -13,7 +13,7 @@ import type { Args, Ctx, DevicePoll, DeviceStart, Me } from "../types.ts";
 /** 设备授权登录：申请短码 → 用户在网页确认 → 轮询换 JWT。 */
 export async function login(ctx: Ctx, args: Args): Promise<void> {
   const base = resolveBase(ctx, args.flags);
-  const clientName = String(args.flags.name || `video-canvas-cli@${os.hostname()}`);
+  const clientName = String(args.flags.name || `lemon-cli@${os.hostname()}`);
   const start = await request<DeviceStart>({
     base,
     method: "POST",

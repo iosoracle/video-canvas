@@ -5,8 +5,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
+	"lemon/internal/model"
+	"lemon/internal/repository"
 )
 
 // scriptNameMax 是人物、地点名字的长度上限（与列宽一致）。

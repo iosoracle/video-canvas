@@ -7,12 +7,12 @@ import (
 	"strings"
 	"testing"
 
-	. "video-canvas/internal/service"
+	. "lemon/internal/service"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/service/aiconfigfake"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/provider"
+	"lemon/internal/service/aiconfigfake"
 )
 
 // aicRunSetup 准备：渠道 c1（Key 已设置）就绪，模型 m1 只有草稿。

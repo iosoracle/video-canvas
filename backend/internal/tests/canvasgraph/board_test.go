@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"video-canvas/internal/agent/canvasgraph"
+	"lemon/internal/agent/canvasgraph"
 )
 
 // boardGraph 一张有两个资产节点（一个带 measured 宽度）的短剧画布；extra 是额外的节点 JSON。

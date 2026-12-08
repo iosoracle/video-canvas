@@ -5,11 +5,11 @@ import (
 	"strings"
 	"testing"
 
-	"video-canvas/internal/marketing"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/videoframe"
-	"video-canvas/internal/service/stepfake"
+	"lemon/internal/marketing"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/videoframe"
+	"lemon/internal/service/stepfake"
 )
 
 // refRound 建带参考片的项目并跑完第一轮（跟拍 + 1 份创意），返回项目 id、轮次视图。

@@ -8,9 +8,9 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/model"
+	"lemon/internal/provider"
+	. "lemon/internal/service/agent"
 )
 
 func notice() provider.TaskSettledNotice {

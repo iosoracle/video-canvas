@@ -6,7 +6,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	. "video-canvas/internal/pkg/response"
+	. "lemon/internal/pkg/response"
 
 	"github.com/gin-gonic/gin"
 )

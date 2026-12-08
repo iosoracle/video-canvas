@@ -11,14 +11,14 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/llmgateway"
-	"video-canvas/internal/marketing"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/pkg/videoframe"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/repository"
+	"lemon/internal/llmgateway"
+	"lemon/internal/marketing"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/pkg/videoframe"
+	"lemon/internal/provider"
+	"lemon/internal/repository"
 )
 
 // imageDataURLs 读取商品图，编码成 data URL 交给模型看。素材不存在或读取失败返回给用户看的原因。

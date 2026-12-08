@@ -20,19 +20,19 @@ import (
 
 	"gorm.io/gorm"
 
-	"video-canvas/internal/config"
-	"video-canvas/internal/handler"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/utils"
-	"video-canvas/internal/pkg/videoframe"
-	"video-canvas/internal/provider/queue"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/router"
-	"video-canvas/internal/service"
-	"video-canvas/internal/storage"
+	"lemon/internal/config"
+	"lemon/internal/handler"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/utils"
+	"lemon/internal/pkg/videoframe"
+	"lemon/internal/provider/queue"
+	"lemon/internal/repository"
+	"lemon/internal/router"
+	"lemon/internal/service"
+	"lemon/internal/storage"
 )
 
 type canvasComposeEnqueueStub struct{ calls int }

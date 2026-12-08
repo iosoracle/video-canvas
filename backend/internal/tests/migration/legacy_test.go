@@ -5,8 +5,8 @@ import (
 
 	"gorm.io/gorm"
 
-	. "video-canvas/internal/migration"
-	"video-canvas/internal/migration/legacymodel"
+	. "lemon/internal/migration"
+	"lemon/internal/migration/legacymodel"
 )
 
 // legacySchemaDB 在独立 schema 里手工建出旧版（平台协议配置）的表结构并塞入遗留数据：

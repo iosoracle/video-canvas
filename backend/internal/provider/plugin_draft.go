@@ -4,7 +4,7 @@ import (
 	"context"
 	"encoding/json"
 
-	"video-canvas/internal/provider/pluginmeta"
+	"lemon/internal/provider/pluginmeta"
 )
 
 // PluginMeta 是插件纯数据契约，服务层无需依赖 runner 或宿主实现。

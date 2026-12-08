@@ -71,16 +71,21 @@ const REF_KINDS_OF_OP: Record<GenerationOp, RefKind[]> = {
 };
 
 /**
- * 模型是否自动切换生成方式：同时支持文生图和图生图时，不让用户选，由有没有引用图片决定。
- * 视频的图生、全能参考靠用户判断，不在此列。
+ * 模型是否自动切换生成方式：文生/图生二元能力时不让用户选，由有没有引用图片决定。
+ * 图片模型（文生图+图生图）恒自动；视频模型（文生视频+图生视频）只在没开放视频/音频引用时才算二元——
+ * 开了视频/音频引用说明全能参考（omni）有实际意义，那种靠加素材时自动切方式（switchOpToAccept）。
  */
 export function isAutoOp(caps: Capabilities | undefined): boolean {
   const ops = caps?.ops ?? [];
-  return ops.includes("t2i") && ops.includes("i2i");
+  if (ops.includes("t2i") && ops.includes("i2i")) return true;
+  if (ops.includes("t2v") && ops.includes("i2v")) {
+    return !caps?.refs?.video?.on && !caps?.refs?.audio?.on;
+  }
+  return false;
 }
 
 /**
- * 当前生成方式。自动切换的模型：有图片引用（hasImageRef）就是图生图，没有就是文生图，不看节点里存的 op；
+ * 当前生成方式。自动切换的模型：有图片引用（hasImageRef）就是图生（图生图/图生视频），没有就是文生，不看节点里存的 op；
  * 其它模型：节点里选过且仍在模型支持的列表里就用它，否则取第一种；文本、音频模型没有生成方式。
  */
 export function currentOp(
@@ -88,21 +93,25 @@ export function currentOp(
   params: Record<string, unknown>,
   hasImageRef = false,
 ): GenerationOp | undefined {
-  if (isAutoOp(caps)) return hasImageRef ? "i2i" : "t2i";
   const ops = caps?.ops ?? [];
+  if (isAutoOp(caps)) {
+    if (ops.includes("t2i")) return hasImageRef ? "i2i" : "t2i";
+    return hasImageRef ? "i2v" : "t2v";
+  }
   const picked = params.op;
   return ops.find((op) => op === picked) ?? ops[0];
 }
 
 /**
- * 摆素材口、判断能不能连图片时用的生成方式：自动切换的模型始终按图生图算，
- * 否则文生图状态下既看不到参考图入口，也没法拉第一根图片线进来。
+ * 摆素材口、判断能不能连图片时用的生成方式：自动切换的模型始终按图生（图生图/图生视频）算，
+ * 否则文生状态下既看不到参考图入口，也没法拉第一根图片线进来。
  */
 export function refPanelOp(
   caps: Capabilities | undefined,
   op: GenerationOp | undefined,
 ): GenerationOp | undefined {
-  return isAutoOp(caps) ? "i2i" : op;
+  if (!isAutoOp(caps)) return op;
+  return (caps?.ops ?? []).includes("t2i") ? "i2i" : "i2v";
 }
 
 /**
@@ -503,6 +512,7 @@ export function hasImageRefs(
     manualRefs(params, "images").length > 0
   );
 }
+
 
 /** 手动添加的参考素材 id（节点 params.images / videos / audios 里存的数组），转成去重的数字 */
 export function manualRefs(params: Record<string, unknown>, key: RefKey): number[] {

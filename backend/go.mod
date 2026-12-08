@@ -1,4 +1,4 @@
-module video-canvas
+module lemon
 
 go 1.27
 

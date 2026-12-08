@@ -19,7 +19,7 @@ import (
 	"go.uber.org/zap"
 	"gorm.io/gorm"
 
-	"video-canvas/migrations"
+	"lemon/migrations"
 )
 
 const (

@@ -11,11 +11,11 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/handler"
-	agenthandler "video-canvas/internal/handler/agent"
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/pkg/utils"
-	"video-canvas/internal/router"
+	"lemon/internal/handler"
+	agenthandler "lemon/internal/handler/agent"
+	"lemon/internal/middleware"
+	"lemon/internal/pkg/utils"
+	"lemon/internal/router"
 )
 
 const (

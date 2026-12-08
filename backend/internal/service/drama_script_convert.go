@@ -3,10 +3,10 @@ package service
 import (
 	"fmt"
 
-	"video-canvas/internal/drama/script"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
+	"lemon/internal/drama/script"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
 )
 
 // scenesFromRows 把库里的行转成纯逻辑包的场次。

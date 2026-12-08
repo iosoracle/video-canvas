@@ -9,8 +9,8 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"video-canvas/internal/model"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/model"
+	. "lemon/internal/service/agent"
 )
 
 // fakeToolRecorder 在内存里记工具调用，语义与真实仓储一致：(run, tool_call_id) 唯一，重复开始不覆盖。

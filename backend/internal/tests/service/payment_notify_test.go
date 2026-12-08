@@ -6,9 +6,9 @@ import (
 	"sync"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/payment"
-	"video-canvas/internal/pkg/ws"
+	"lemon/internal/model"
+	"lemon/internal/payment"
+	"lemon/internal/pkg/ws"
 )
 
 func TestPaymentService_HandleNotify_Credit(t *testing.T) {

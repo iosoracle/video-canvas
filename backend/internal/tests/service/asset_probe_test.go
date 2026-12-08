@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	. "video-canvas/internal/service"
+	. "lemon/internal/service"
 )
 
 // ---- 测试素材构造 ----

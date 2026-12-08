@@ -10,7 +10,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 // AIPluginRepository 是协议插件（ai_plugins）与插件版本（ai_plugin_versions）的数据访问。

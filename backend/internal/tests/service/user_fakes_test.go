@@ -7,9 +7,9 @@ import (
 	"sync"
 	"time"
 
-	"video-canvas/internal/cache"
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
+	"lemon/internal/cache"
+	"lemon/internal/model"
+	"lemon/internal/repository"
 )
 
 // 本文件是用户 / 注册 / 后台用户 / 设置服务测试共用的 fake。

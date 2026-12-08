@@ -20,10 +20,10 @@ describe("/cli 页", () => {
 
   test("手动安装（从 GitHub Release）与卸载仍然给出，不再指向 npm 仓库", () => {
     expect(html).toContain(
-      "npm i -g https://github.com/zaylora/video-canvas/releases/latest/download/video-canvas-cli.tgz",
+      "npm i -g https://github.com/iosoracle/video-canvas/releases/latest/download/lemon-cli.tgz",
     );
-    expect(html).toContain("npm uninstall -g video-canvas-cli");
-    expect(html).not.toContain("video-canvas-cli@latest");
+    expect(html).toContain("npm uninstall -g lemon-cli");
+    expect(html).not.toContain("lemon-cli@latest");
     expect(html).not.toContain("发布在 npm");
   });
 

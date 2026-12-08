@@ -23,7 +23,7 @@ import (
 	"strings"
 	"sync"
 
-	"video-canvas/internal/model"
+	"lemon/internal/model"
 )
 
 const (

@@ -8,10 +8,10 @@ import (
 
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/payment"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/payment"
+	"lemon/internal/repository"
+	. "lemon/internal/service"
 )
 
 // 本文件给 fakePay 补上后台管理用的仓储方法（渠道配置写入、商品增删改、订单列表），语义和真实仓储一致：

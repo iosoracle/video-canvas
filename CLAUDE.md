@@ -1,4 +1,4 @@
-# video-canvas 编码助手说明
+# lemon 编码助手说明
 
 这是仓库给 Claude、Codex 和其他编码助手使用的入口。全项目的开发逻辑、目录职责、TDD 约定和命令见 [`AGENTS.md`](AGENTS.md)；请先读它，再按目标目录读取更具体的规则。
 

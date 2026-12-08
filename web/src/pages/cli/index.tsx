@@ -160,7 +160,7 @@ vc skill install --to <技能目录>`;
           <CopyBlockCode>{uninstall}</CopyBlockCode>
         </CopyBlock>
         <p className="text-muted-foreground text-xs">
-          装好后有两个等价的命令名：<code>vc</code> 和 <code>video-canvas-cli</code>。
+          装好后有两个等价的命令名：<code>vc</code> 和 <code>lemon-cli</code>。
         </p>
       </Panel>
 

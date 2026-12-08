@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
-	. "video-canvas/internal/service/agent"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
+	. "lemon/internal/service/agent"
 )
 
 func sp(s string) *string { return &s }

@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"video-canvas/internal/pkg/videoframe"
+	"lemon/internal/pkg/videoframe"
 )
 
 func composeColor(t *testing.T, dir, color, size string, audio bool) string {

@@ -9,14 +9,14 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/middleware"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/response"
-	"video-canvas/internal/pkg/utils"
-	"video-canvas/internal/service"
-	"video-canvas/pkg/pagination"
+	"lemon/internal/middleware"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/response"
+	"lemon/internal/pkg/utils"
+	"lemon/internal/service"
+	"lemon/pkg/pagination"
 )
 
 // DramaShareHandler exposes short-drama sharing endpoints.

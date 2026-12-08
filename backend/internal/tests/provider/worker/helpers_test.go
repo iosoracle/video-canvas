@@ -17,11 +17,11 @@ import (
 	"go.uber.org/zap/zapcore"
 	"gorm.io/datatypes"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/modelcfg"
-	"video-canvas/internal/provider/pluginmeta"
-	. "video-canvas/internal/provider/worker"
+	"lemon/internal/model"
+	"lemon/internal/provider"
+	"lemon/internal/provider/modelcfg"
+	"lemon/internal/provider/pluginmeta"
+	. "lemon/internal/provider/worker"
 )
 
 // 编译期确认 fake 满足 worker 需要的存储契约。

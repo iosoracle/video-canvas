@@ -12,13 +12,13 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"video-canvas/internal/handler"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/pkg/response"
-	agentsvc "video-canvas/internal/service/agent"
+	"lemon/internal/handler"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/pkg/response"
+	agentsvc "lemon/internal/service/agent"
 )
 
 // 平台 API 的请求头。上下文模式下没有桥令牌：调用方（Agent 服务）用服务令牌认证，运行信息放在 RunContextHeader 里。

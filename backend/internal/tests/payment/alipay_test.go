@@ -18,8 +18,8 @@ import (
 	"sync"
 	"testing"
 
-	"video-canvas/internal/payment"
-	"video-canvas/internal/payment/alipay"
+	"lemon/internal/payment"
+	"lemon/internal/payment/alipay"
 )
 
 // 测试里扮演两方：merchant 是我们的应用私钥（SDK 用它给请求签名），gateway 是「支付宝」（测试用它给响应和通知签名）。

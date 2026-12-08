@@ -24,9 +24,9 @@ import (
 
 	"go.uber.org/zap"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/logger"
-	"video-canvas/internal/provider"
+	"lemon/internal/model"
+	"lemon/internal/pkg/logger"
+	"lemon/internal/provider"
 )
 
 // Store 是 worker 需要的任务存储与状态迁移能力，契约定义在 provider 包，让 service 与 worker 互不依赖。

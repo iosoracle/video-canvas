@@ -5,8 +5,8 @@ import (
 	"errors"
 	"fmt"
 
-	"video-canvas/internal/provider"
-	"video-canvas/internal/provider/netguard"
+	"lemon/internal/provider"
+	"lemon/internal/provider/netguard"
 )
 
 // 宿主自己产生、provider 包之外的错误码（provider.Error.Code）。

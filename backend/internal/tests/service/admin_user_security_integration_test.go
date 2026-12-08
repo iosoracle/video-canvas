@@ -11,11 +11,11 @@ import (
 	"github.com/redis/go-redis/v9"
 	"gorm.io/gorm"
 
-	"video-canvas/internal/cache"
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/errcode"
-	"video-canvas/internal/repository"
-	. "video-canvas/internal/service"
+	"lemon/internal/cache"
+	"lemon/internal/model"
+	"lemon/internal/pkg/errcode"
+	"lemon/internal/repository"
+	. "lemon/internal/service"
 )
 
 // 本文件用真实 PostgreSQL（与 Redis）验证角色调整、重置密码的并发安全与缓存失效。需要 TEST_DATABASE_DSN，未设置时跳过。

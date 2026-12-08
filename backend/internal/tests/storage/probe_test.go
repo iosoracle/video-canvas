@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	. "video-canvas/internal/storage"
+	. "lemon/internal/storage"
 
-	"video-canvas/internal/config"
+	"lemon/internal/config"
 )
 
 // failAfterOpen 让第 1 步（读取不存在的探针对象）正常通过，之后的写入一律失败，用来验证探针停在第 2 步。

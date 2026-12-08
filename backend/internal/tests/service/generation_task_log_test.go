@@ -4,9 +4,9 @@ import (
 	"context"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
-	"video-canvas/internal/pkg/logger"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
+	"lemon/internal/pkg/logger"
 )
 
 // 生成任务：创建打 run.create，终态（失败 / 成功 / 取消）打 run.finish，run_id 都是界面上的任务编号。

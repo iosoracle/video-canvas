@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"time"
 
-	"video-canvas/internal/imageproc"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/storage"
+	"lemon/internal/imageproc"
+	"lemon/internal/repository"
+	"lemon/internal/storage"
 )
 
 // VariantTarget 是一个素材变体的处理地址。

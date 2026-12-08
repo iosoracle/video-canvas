@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"time"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/pkg/idcodec"
+	"lemon/internal/model"
+	"lemon/internal/pkg/idcodec"
 )
 
 // 对外的视图放在 service 包而不是 model：id 用编码串（idcodec），而 model 不允许依赖内部包（depguard A1）。

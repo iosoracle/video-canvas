@@ -5,9 +5,9 @@ import (
 	"errors"
 	"testing"
 
-	"video-canvas/internal/model"
-	"video-canvas/internal/repository"
-	"video-canvas/internal/service"
+	"lemon/internal/model"
+	"lemon/internal/repository"
+	"lemon/internal/service"
 )
 
 // boardCanvas 是只给故事板计数用的画布读取：返回固定 payload 或错误，记下读了几次。

@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"video-canvas/internal/migration"
+	"lemon/internal/migration"
 )
 
 // 0040：短剧环节不再要求先启用。停用但标了环节的技能原本对用户不可见，迁移清空它们的环节保持不可见；
