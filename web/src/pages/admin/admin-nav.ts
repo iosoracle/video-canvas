@@ -1,6 +1,5 @@
 import {
   Activity,
-  ArrowUpCircle,
   Clapperboard,
   Coins,
   Film,
@@ -75,7 +74,6 @@ export const ADMIN_NAV: AdminNavSection[] = [
       { to: "settings/email", label: "邮件服务", icon: Mail },
       { to: "settings/announcements", label: "公告", icon: Megaphone },
       { to: "settings/showcase", label: "登录页展示", icon: Film },
-      { to: "settings/version", label: "版本与升级", icon: ArrowUpCircle },
     ],
   },
 ];

@@ -16,7 +16,7 @@ describe("浏览器标签页标题", () => {
 
   test("后台：当前页名称 + 后台管理；不认识的路径只显示后台管理", () => {
     expect(adminPageTitle("/admin/ai/channels")).toBe("模型渠道 - 后台管理 - Lemon");
-    expect(adminPageTitle("/admin/settings/version")).toBe("版本与升级 - 后台管理 - Lemon");
+    expect(adminPageTitle("/admin/settings/version")).toBe("后台管理 - Lemon");
     expect(adminPageTitle("/admin/whatever")).toBe("后台管理 - Lemon");
   });
 
