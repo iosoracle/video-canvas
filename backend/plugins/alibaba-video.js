@@ -12,6 +12,8 @@
  *
  * 视频模型系列（按 upstreamModel 分派）：
  *   wan3.0-video / wan3.0-video-prime   文 / 图 / 参考生成，input.media，时长 2-30 或 -1（智能时长），分辨率 480P/720P/1080P，比例含 adaptive
+ *   happywan / happywan-prime(-us)    全能参考：文 / 图（首帧 / 尾帧 / 首尾帧）/ 参考生视频，时长 2-45 或 -1，分辨率 480P/720P/1080P，比例含 21:9 / adaptive；
+ *            首尾帧与 reference_* 素材互斥；参考上限 50 图 / 10 视频 / 10 音频；文档无 prompt_extend / negative_prompt / seed，不发
  *   wan2.7-t2v、wan2.7-i2v（含日期快照）  t2v 用 parameters.resolution + ratio；i2v 用 input.media（首帧 / 尾帧 / 驱动音频 / 首段视频），时长 2-15
  *   wan2.6-t2v(-us)、wan2.5-t2v-preview、wan2.2-t2v-plus、wanx2.1-t2v-*   文生视频，用 parameters.size（宽*高）
  *   wan2.6-i2v(-flash/-us)、wan2.5-i2v-preview、wan2.2-i2v-*、wanx2.1-i2v-*   图生视频，input.img_url，分辨率走 parameters.resolution
@@ -35,7 +37,7 @@ module.exports = {
     apiVersion: 1,
     key: "alibaba-video",
     name: "阿里云百炼 · 视频",
-    version: "1.1.1",
+    version: "1.1.5",
     vendor: "alibaba",
     description: "对接阿里云百炼 DashScope 万相视频：文生 / 图生 / 首尾帧 / 数字人",
     auth: { type: "bearer" },
@@ -147,6 +149,9 @@ module.exports = {
 var WAN_MODELS = {
   "wan3.0-video": { kind: "all", resolutions: ["480P", "720P", "1080P"], def: "1080P", maxDuration: 30 },
   "wan3.0-video-prime": { kind: "all", resolutions: ["480P", "720P", "1080P"], def: "1080P", maxDuration: 30 },
+  "happywan-prime": { kind: "all", resolutions: ["480P", "720P", "1080P"], def: "1080P", maxDuration: 45, refMax: { image: 50, video: 10, audio: 10 }, framesExclusive: true },
+  "happywan": { kind: "all", resolutions: ["480P", "720P", "1080P"], def: "1080P", maxDuration: 45, refMax: { image: 50, video: 10, audio: 10 }, framesExclusive: true },
+  "happywan-prime-us": { kind: "all", resolutions: ["480P", "720P", "1080P"], def: "1080P", maxDuration: 45, refMax: { image: 50, video: 10, audio: 10 }, framesExclusive: true },
   "wan2.7-t2v": { kind: "t2v", resolutions: ["720P", "1080P"], def: "1080P", maxDuration: 15 },
   "wan2.7-i2v": { kind: "media", resolutions: ["720P", "1080P"], def: "1080P", maxDuration: 15 },
   "wan2.6-t2v": { kind: "size", resolutions: ["720P", "1080P"], def: "1080P", maxDuration: 15 },
@@ -203,6 +208,7 @@ function buildVideoRequest(ctx) {
   var model = ctx.model.upstreamModel;
   var profile = videoProfile(model);
   var kind = profile.kind;
+  var isHappywan = /^happywan/.test(model);
   var body = { model: model, input: {}, parameters: {} };
   var inp = body.input;
   var par = body.parameters;
@@ -211,15 +217,15 @@ function buildVideoRequest(ctx) {
   if (prompt) {
     inp.prompt = input.prompt;
   }
-  if (typeof input.negative_prompt === "string" && input.negative_prompt) {
+  if (!isHappywan && typeof input.negative_prompt === "string" && input.negative_prompt) {
     inp.negative_prompt = input.negative_prompt;
   }
 
   // 通用参数：用户输入优先，prompt_extend 默认开（数字人除外）
-  if (kind !== "speech") {
+  if (kind !== "speech" && !isHappywan) {
     par.prompt_extend = true;
   }
-  copyDefined(par, input, ["prompt_extend", "watermark", "seed"]);
+  copyDefined(par, input, isHappywan ? ["watermark"] : ["prompt_extend", "watermark", "seed"]);
   if (typeof input.generate_audio === "boolean") {
     par.audio = input.generate_audio;
   }
@@ -242,10 +248,14 @@ function buildVideoRequest(ctx) {
       par.resolution = resolution;
     }
     var rr = ratio || (kind === "all" ? "adaptive" : "16:9");
-    if (indexOf(["16:9", "9:16", "1:1", "4:3", "3:4"].concat(kind === "all" ? ["adaptive"] : []), rr) < 0) {
+    if (/^auto$/i.test(rr)) { rr = "adaptive"; }
+    var allowedRatios = ["16:9", "9:16", "1:1", "4:3", "3:4"].concat(kind === "all" ? ["adaptive"] : []);
+    if (isHappywan) { allowedRatios = allowedRatios.concat(["21:9"]); }
+    if (indexOf(allowedRatios, rr) < 0) {
       throw new Error(model + " 不支持画面比例 " + rr);
     }
     par.ratio = rr;
+    if (isHappywan) { par.reference_task_type = "auto"; }
   } else if (resolution) {
     par.resolution = resolution; // 图生视频的比例跟随首帧，不可配置
   }
@@ -271,14 +281,20 @@ function buildVideoRequest(ctx) {
   var audios = refList(input.audios);
   if (kind === "all") {
     inp.media = [];
+    var refMax = profile.refMax || { image: 10, video: 5, audio: 5 };
     if (input.op === "omni") {
-      pushMedia(inp.media, "reference_image", images, 10, referenceFormat);
-      pushMedia(inp.media, "reference_video", videos, 5, referenceFormat);
-      pushMedia(inp.media, "reference_audio", audios, 5, referenceFormat);
+      pushMedia(inp.media, "reference_image", images, refMax.image, referenceFormat);
+      pushMedia(inp.media, "reference_video", videos, refMax.video, referenceFormat);
+      pushMedia(inp.media, "reference_audio", audios, refMax.audio, referenceFormat);
     } else {
+      if (profile.framesExclusive && audios.length > 0) {
+        throw new Error(model + " 的首帧/尾帧模式不能混用参考音频（素材互斥），请改用全能参考模式");
+      }
       pushMedia(inp.media, "first_frame", images.slice(0, 1), 1, referenceFormat);
       pushMedia(inp.media, "last_frame", images.slice(1, 2), 1, referenceFormat);
-      pushMedia(inp.media, "reference_audio", audios, 1, referenceFormat);
+      if (!profile.framesExclusive) {
+        pushMedia(inp.media, "reference_audio", audios, 1, referenceFormat);
+      }
     }
     if (inp.media.length === 0) {
       delete inp.media;
@@ -384,7 +400,7 @@ function normResolution(v) {
   if (!s) {
     return "";
   }
-  return /P$/.test(s) ? s : s + "P";
+  return /P$/.test(s) ? s : (/K$/.test(s) ? s : s + "P");
 }
 
 
