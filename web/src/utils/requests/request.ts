@@ -93,7 +93,9 @@ const handleAccountDisabled = (url?: string) => {
 };
 
 const instance: AxiosInstance = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL,
+  // 裸机构建若漏设 VITE_API_BASE_URL，兜底同域 /api/v1（与 buildWsUrl / cliApiBase 的兜底一致），
+  // 否则请求会丢掉前缀打到静态页上（POST /auth/login → nginx 405）。
+  baseURL: import.meta.env.VITE_API_BASE_URL || "/api/v1",
   timeout: 2 * 60 * 1000,
   headers: {
     "Content-Type": "application/json",
