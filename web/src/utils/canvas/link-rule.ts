@@ -65,6 +65,32 @@ export function opForLink(source: LinkEnd, target: LinkEnd): GenerationOp | unde
   return opToAcceptSource(caps, currentOp(caps, readParams(target)), source.kind);
 }
 
+/**
+ * 引用上游建新节点时挑一个收得下该上游的模型：优先默认模型；默认收不下（如默认文生图却引用图片）
+ * 按清单顺序退到第一个收得下的；都收不下返回 undefined，调用方保留默认。
+ * 口径与 canLinkNodes 一致（种类规则 + 有没有任一生成方式收这种上游）。
+ */
+export function modelKeyForLink(
+  source: LinkEnd,
+  kind: CanvasNodeData["kind"],
+  preferred?: string,
+): string | undefined {
+  if (isUploading(source)) return undefined;
+  if (source.kind === "cut" && (!source.assetId || !source.src)) return undefined;
+  if (!canConnectKinds(source.kind, "source", kind)) return undefined;
+  const remote = remoteKindOf(kind);
+  const models = (remote && useModelsStore.getState().byKind[remote]?.models) || [];
+  // 分镜表连线只表示来源、剪辑不收参考：不用看模型能力
+  if (source.kind === "storyboard" || kind === "cut") return preferred ?? models[0]?.key;
+  const accepts = (caps: (typeof models)[number]["capabilities"]) => {
+    const op = currentOp(caps, {});
+    return acceptsSourceKind(caps, op, source.kind) || !!opToAcceptSource(caps, op, source.kind);
+  };
+  const preferredModel = models.find((item) => item.key === preferred);
+  if (preferredModel && accepts(preferredModel.capabilities)) return preferredModel.key;
+  return models.find((item) => accepts(item.capabilities))?.key;
+}
+
 /** 从 from 节点的某一端拉线，落到 other 节点上能不能接：source 端拉出时 other 是下游 */
 export function canLinkFrom(
   from: LinkEnd,

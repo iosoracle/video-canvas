@@ -37,7 +37,7 @@ module.exports = {
     apiVersion: 1,
     key: "doubao-video",
     name: "豆包（火山方舟） · 视频",
-    version: "1.2.2",
+    version: "1.2.3",
     vendor: "volcengine",
     description: "火山引擎豆包 Seedance 视频生成（异步）",
     auth: { type: "bearer" },
@@ -77,7 +77,7 @@ module.exports = {
     return {
       method: "GET",
       path: taskPath(ctx) + "/" + encodeURIComponent(ctx.task.providerTaskId),
-      timeout: 30,
+      timeout: 60, // 跨境链路（海外服务器 → 国内上游）轮询也要留足余量
     };
   },
 
@@ -159,7 +159,9 @@ function buildVideoRequest(ctx) {
     body.generate_audio = input.generate_audio;
   }
   body.watermark = false; // 默认不加水印（方舟默认加）
-  return { method: "POST", path: taskPath(ctx), json: body, timeout: 60 };
+  // 提交超时放宽到 180s：跨境链路或上游同步拉参考素材（如 S3 海外桶）时 60s 容易读超时，
+  // 落 submit_unknown（退积分+人工核对）；放宽只给响应更多时间，不改变未知结果的保护逻辑。
+  return { method: "POST", path: taskPath(ctx), json: body, timeout: 180 };
 }
 
 // content 数组：文本在前，随后是图片 / 视频 / 音频参考。图片和音频按渠道设置传输，视频使用签名 URL。

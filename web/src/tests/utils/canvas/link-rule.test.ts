@@ -4,6 +4,7 @@ import { useModelsStore } from "@/store/models";
 import {
   canLinkNodes,
   mentionableNodes,
+  modelKeyForLink,
   opForLink,
   partitionLinkable,
   unlinkSource,
@@ -221,5 +222,53 @@ describe("canLinkNodes：上传节点不收输入", () => {
     expect(canLinkNodes({ kind: "script" }, uploaded)).toBe(false);
     expect(canLinkNodes({ kind: "image" }, uploaded)).toBe(false);
     expect(canLinkNodes(uploaded, { kind: "image" })).toBe(true);
+  });
+});
+
+describe("modelKeyForLink：引用上游建节点时挑收得下上游的模型", () => {
+  const off = { on: false, max: 0, max_mb: 0 };
+  const t2i = { ops: ["t2i"], refs: { image: off, audio: off, video: off } };
+  const i2i = {
+    ops: ["t2i", "i2i"],
+    refs: { image: { on: true, max: 4, max_mb: 10 }, audio: off, video: off },
+  };
+  const img = { kind: "image" as const, src: "/a.png", assetId: "a" };
+  const setModels = () =>
+    useModelsStore.setState({
+      byKind: {
+        image: {
+          status: "ready",
+          models: [
+            { key: "t2i-only", capabilities: t2i },
+            { key: "i2i-ok", capabilities: i2i },
+          ],
+        },
+      } as never,
+    });
+  afterEach(() => useModelsStore.setState({ byKind: {} }));
+
+  test("默认文生图、引用图片：退到图生图模型", () => {
+    setModels();
+    expect(modelKeyForLink(img, "image", "t2i-only")).toBe("i2i-ok");
+  });
+
+  test("默认模型自己收得下：保持默认", () => {
+    setModels();
+    expect(modelKeyForLink(img, "image", "i2i-ok")).toBe("i2i-ok");
+    expect(modelKeyForLink({ kind: "script", text: "x" }, "image", "t2i-only")).toBe("t2i-only");
+  });
+
+  test("清单里都收不下：undefined，调用方保留默认", () => {
+    useModelsStore.setState({
+      byKind: { image: { status: "ready", models: [{ key: "t2i-only", capabilities: t2i }] } } as never,
+    });
+    expect(modelKeyForLink(img, "image", "t2i-only")).toBeUndefined();
+  });
+
+  test("种类规则本就接不上：undefined", () => {
+    setModels();
+    expect(
+      modelKeyForLink({ kind: "video", src: "/v.mp4", assetId: "v" }, "image", "t2i-only"),
+    ).toBeUndefined();
   });
 });

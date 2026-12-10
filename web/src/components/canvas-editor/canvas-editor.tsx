@@ -80,7 +80,7 @@ import type {
 } from "@/types";
 import { getModelOptions, pruneRemoteDefaults } from "@/utils/canvas/canvas";
 import type { CanvasDetailDto, CanvasGraphDto } from "@/api/canvas/type";
-import { canLinkFrom, canLinkNodes } from "@/utils/canvas/link-rule";
+import { canLinkFrom, canLinkNodes, modelKeyForLink, type LinkEnd } from "@/utils/canvas/link-rule";
 import { planFileDrop } from "@/utils/canvas/fill-upload";
 import { TEXT_BODY_MAX, clipFileName, clipText, type ClipboardContent } from "@/utils/canvas/paste";
 import { DEFAULT_NODE_SIZE } from "@/utils/canvas/placement";
@@ -1348,15 +1348,25 @@ const EditableCanvasEditor = memo(function EditableCanvasEditor({
   const menuItems = useMemo<AddNodeMenuItem[]>(() => {
     const from = pending && getNode(pending.nodeId);
     const items = buildMenuItems((kind) => {
-      const target = { kind, model: defaultModels?.[kind] };
+      // 引用上游时按「收得下该上游的模型」判定：默认模型收不下就退到清单里能收的模型
+      // （placeNode 建节点同口径挑模型），避免默认是文生图时引用图片的入口被误禁用。
+      const modelFor = (source: LinkEnd) =>
+        modelKeyForLink(source, kind, defaultModels?.[kind]) ?? defaultModels?.[kind];
       if (pendingGroup) {
         return !pendingGroup.nodeIds.some((id) => {
           const source = getNode(id);
-          return !!source && !isGroupNode(source) && canLinkFrom(source.data, "source", target);
+          return (
+            !!source &&
+            !isGroupNode(source) &&
+            canLinkFrom(source.data, "source", { kind, model: modelFor(source.data) })
+          );
         });
       }
       return from && !isGroupNode(from)
-        ? !canLinkFrom(from.data, pending.handleType, target)
+        ? !canLinkFrom(from.data, pending.handleType, {
+            kind,
+            model: pending.handleType === "source" ? modelFor(from.data) : defaultModels?.[kind],
+          })
         : false;
     });
     return pendingGroup

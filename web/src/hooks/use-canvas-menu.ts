@@ -36,7 +36,7 @@ import type {
 } from "@/types";
 import { isBlankCanvas } from "@/utils/canvas/blank-canvas";
 import { isGroupNode } from "@/utils/canvas/group";
-import { canLinkFrom, opForLink, partitionLinkable } from "@/utils/canvas/link-rule";
+import { canLinkFrom, modelKeyForLink, opForLink, partitionLinkable } from "@/utils/canvas/link-rule";
 import { takeUploadFile } from "@/utils/canvas/media";
 import { probeFileAspect } from "@/utils/canvas/media-aspect";
 import { topLeftFromAnchor } from "@/utils/canvas/placement";
@@ -218,6 +218,18 @@ export function useCanvasMenu({ setNodes, setEdges, defaultModels }: UseCanvasMe
       const meta = NODE_META.get(kind) ?? NODE_LIBRARY[0];
       const { connection, group } = placement;
       const id = crypto.randomUUID();
+      // 引用上游建节点：默认模型收不下该上游时换清单里收得下的（如默认文生图却引用图片 → 图生图模型），
+      // 与菜单的可用判定同口径，建出来才接得上线
+      const fromNode = connection ? getNode(connection.nodeId) : undefined;
+      const linkSource =
+        connection?.handleType === "source"
+          ? fromNode?.data
+          : group
+            ? group.nodeIds.map((nodeId) => getNode(nodeId)?.data).find((data) => !!data)
+            : undefined;
+      const model =
+        (linkSource && modelKeyForLink(linkSource, meta.kind, defaultModels?.[meta.kind])) ||
+        defaultModels?.[meta.kind];
       // 拉线生成时让落点落在新节点自己的连接点上，线头才不会飘在半空；从多选区拉出同理，接在新节点左侧
       const anchor: [number, number] = group
         ? [0, 0.5]
@@ -237,7 +249,7 @@ export function useCanvasMenu({ setNodes, setEdges, defaultModels }: UseCanvasMe
             extra?.fileName ? uploadLabel(extra.fileName, meta.label) : meta.label,
             getNodes().map((item) => item.data.label),
           ),
-          model: defaultModels?.[meta.kind],
+          model,
           // 导演台一建出来就带默认场景：一个人物、一台机位，双击就能用
           ...(meta.kind === "director" ? { scene: createDefaultScene() } : {}),
           // 分镜表一建出来是空表，镜头由用户在表格里加
@@ -257,7 +269,7 @@ export function useCanvasMenu({ setNodes, setEdges, defaultModels }: UseCanvasMe
           .concat({ ...node, selected: true }),
       );
 
-      const from = connection && getNode(connection.nodeId);
+      const from = fromNode;
       const connected =
         !!connection && !!from && canLinkFrom(from.data, connection.handleType, node.data);
 
