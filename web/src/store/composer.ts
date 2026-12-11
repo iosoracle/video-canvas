@@ -1,6 +1,8 @@
 import { create } from "zustand";
 
 import type { GenerateKind } from "@/api/conversation/type";
+import { useModelsStore } from "@/store/models";
+import { currentOp, opToAcceptSource } from "@/utils/tasks/capabilities";
 import { loadPrefs, savePrefs } from "@/utils/conversation/composer-prefs";
 import type { ComposerRef } from "@/utils/conversation/submission";
 
@@ -65,6 +67,32 @@ const initial = loadPrefs();
  * 模式、模型、参数、草稿和参考图放在这里，页面之间切换时跟着走，不会丢。
  * 草稿和参考图只在内存里，刷新后重新开始；模式、模型和参数是个人习惯，记在 localStorage。
  */
+/**
+ * 换模型 / 换模式后按已有参考重估生成方式：新模型当前方式不收已有素材时切到收的方式
+ * （与加素材时 switchOpToAccept 同口径，优先全能参考），避免「文生视频不接收图片参考」误报。
+ * 没有参考或不需要切时原样返回，不产生多余写入。
+ */
+function reconcileOp(
+  state: ComposerState,
+  mode: GenerateKind,
+  modelKey: string | undefined,
+): ComposerState["paramsByModel"] {
+  const models = useModelsStore.getState().byKind[mode]?.models ?? [];
+  const model = models.find((item) => item.key === modelKey) ?? models[0];
+  if (!model || state.refs.length === 0) return state.paramsByModel;
+  const old = state.paramsByModel[model.key] ?? {};
+  const params = { ...old };
+  const kinds = [...new Set(state.refs.map((ref) => ref.kind))];
+  for (const kind of kinds) {
+    const hasImage = state.refs.some((ref) => ref.kind === "image");
+    const op = currentOp(model.capabilities, params, hasImage);
+    const next = opToAcceptSource(model.capabilities, op, kind);
+    if (next) params.op = next;
+  }
+  if (params.op === old.op) return state.paramsByModel;
+  return { ...state.paramsByModel, [model.key]: params };
+}
+
 export const useComposerStore = create<ComposerState>((set) => ({
   mode: initial.mode,
   modelByMode: initial.modelByMode,
@@ -73,9 +101,16 @@ export const useComposerStore = create<ComposerState>((set) => ({
   refs: [],
   fillSeq: 0,
   sending: false,
-  setMode: (mode) => set({ mode }),
+  setMode: (mode) =>
+    set((state) => ({
+      mode,
+      paramsByModel: reconcileOp(state, mode, state.modelByMode[mode]),
+    })),
   setModel: (mode, modelKey) =>
-    set((state) => ({ modelByMode: { ...state.modelByMode, [mode]: modelKey } })),
+    set((state) => ({
+      modelByMode: { ...state.modelByMode, [mode]: modelKey },
+      paramsByModel: reconcileOp(state, mode, modelKey),
+    })),
   setParams: (modelKey, params) =>
     set((state) => {
       // 先删再写：保证最近改的排在最后，超出上限时丢的是最久没动的

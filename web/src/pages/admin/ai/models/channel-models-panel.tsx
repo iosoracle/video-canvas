@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Box, Plus, RefreshCw } from "lucide-react";
+import { Box, Plus } from "lucide-react";
 import { useSearchParams } from "react-router";
 
 import { listModels, setChannelModelOrder } from "@/api/admin/ai";
@@ -49,8 +49,8 @@ export type ChannelModelsPanelProps = {
   reloadToken: number;
   /** 模型增删改 / 启停 / 排序后调用，宿主用它刷新左栏的模型数与健康状态 */
   onChanged: () => void;
-  /** 点“拉取模型”时调用；拉取弹窗由宿主负责 */
-  onPull: () => void;
+  /** 已停用：拉取模型按钮置灰，宿主仍可传但面板不再响应 */
+  onPull?: () => void;
   /** 深链：要打开编辑弹窗的模型 key（见 onOpenHandled） */
   openModelKey?: string | null;
   /** 深链：直接打开测试弹窗而不是编辑弹窗 */
@@ -62,7 +62,7 @@ export type ChannelModelsPanelProps = {
 };
 
 /**
- * 渠道下的模型管理（渠道与模型主从页的右栏）：标题与数量、自定义排序 / 拉取模型 / 新增模型、
+ * 渠道下的模型管理（渠道与模型主从页的右栏）：标题与数量、自定义排序 / 新增模型（拉取模型入口已隐藏）、
  * 搜索与能力 / 状态筛选、模型表格、批量栏、模型编辑弹窗与测试弹窗。
  * 列表用后端分页，范围固定在当前渠道；选中的模型与弹窗状态放在面板自己的 state 里，不进 URL。
  * 切换渠道时整块重建，搜索、筛选、页码一并回到初始。
@@ -88,7 +88,6 @@ function PanelBody({
   canWriteChannel,
   reloadToken,
   onChanged,
-  onPull,
   openModelKey,
   openTest,
   onOpenHandled,
@@ -185,10 +184,6 @@ function PanelBody({
         </h2>
         <Tag className="tabular-nums">{count}</Tag>
         <div className="ml-auto flex flex-wrap items-center gap-2">
-          <Button variant="outline" onClick={onPull}>
-            <RefreshCw />
-            拉取模型
-          </Button>
           <Button data-admin-tour="new-model" onClick={ws.startNew}>
             <Plus />
             新增模型
@@ -205,15 +200,11 @@ function PanelBody({
           {!channel.secret_set && (
             <EmptyStateDescription>
               {canWriteChannel
-                ? "未设置 API Key，拉取前请先设置"
+                ? "未设置 API Key，新增模型前请先设置"
                 : "未设置 API Key，请联系 super_admin 设置"}
             </EmptyStateDescription>
           )}
           <EmptyStateActions>
-            <Button onClick={onPull}>
-              <RefreshCw />
-              拉取模型
-            </Button>
             <Button variant="outline" onClick={ws.startNew}>
               <Plus />
               新增模型

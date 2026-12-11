@@ -70,6 +70,7 @@ export function ChipPopover({
   ariaLabel,
   width,
   contentClassName,
+  fitAvailableHeight = false,
   onOpen,
   onClose,
   children,
@@ -94,6 +95,9 @@ export function ChipPopover({
   width?: string;
   /** 弹层额外的样式，如限高滚动 */
   contentClassName?: string;
+  /** 弹层高度钳到视口可用高度（--available-height），内部列表自己滚：
+   *  方向固定不翻面的策略下，靠近视口底部的触发器向下弹会被裁掉，用这个保证看全 */
+  fitAvailableHeight?: boolean;
   /** 弹层打开时同步浮层内的草稿值 */
   onOpen?: () => void;
   /** 弹层收起前执行一次，用于提交浮层内的草稿值 */
@@ -135,6 +139,8 @@ export function ChipPopover({
       <PopoverContent
         align="start"
         sideOffset={6}
+        collisionPadding={fitAvailableHeight ? 8 : undefined}
+        style={fitAvailableHeight ? { maxHeight: "var(--available-height)" } : undefined}
         className={cn("gap-1", width ?? "w-64", contentClassName)}
       >
         {children(() => setOpen(false))}

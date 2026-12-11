@@ -152,9 +152,10 @@ export function PromptRows({
                     : undefined)
               }
               width="w-80"
+              fitAvailableHeight
             >
               {(close) => (
-                <div className="grid max-h-[min(55svh,400px)] gap-0.5 overflow-y-auto">
+                <div className="grid min-h-0 max-h-[min(55svh,400px)] flex-1 gap-0.5 overflow-y-auto">
                   {savedChoice && !keep && (
                     <Pick
                       onClick={() => {
