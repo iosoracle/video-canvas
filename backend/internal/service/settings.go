@@ -73,6 +73,10 @@ func (s *SettingsService) RegisterSettings(ctx context.Context) (*model.Register
 		QueueMaxWaitMinutes:   DefaultQueueMaxWaitMinutes,
 		CLITokenDays:          DefaultCLITokenDays,
 	}
+	v.InitialStatus = model.UserStatusActive
+	if kv[model.SettingRegisterInitialStatus] == model.UserStatusDisabled {
+		v.InitialStatus = model.UserStatusDisabled
+	}
 	// 库值损坏（非数字、越界）时忽略它而不是报错：设置读取在注册、提交任务的热路径上，不能因为一行脏数据让它们不可用
 	if n, err := strconv.Atoi(kv[model.SettingInitialCredits]); err == nil && n >= 0 && n <= maxInitialCredits {
 		v.InitialCredits = n
@@ -99,6 +103,15 @@ func (s *SettingsService) CLITokenDays(ctx context.Context) (int, error) {
 		return 0, err
 	}
 	return v.CLITokenDays, nil
+}
+
+// RegisterInitialStatus 实现 RegisterPolicy：新用户初始状态（active / disabled）。
+func (s *SettingsService) RegisterInitialStatus(ctx context.Context) (string, error) {
+	v, err := s.RegisterSettings(ctx)
+	if err != nil {
+		return "", err
+	}
+	return v.InitialStatus, nil
 }
 
 // RegisterEnabled 实现 RegisterPolicy：注册开关是否打开。
@@ -194,9 +207,17 @@ func (s *SettingsService) UpdateRegisterSettings(ctx context.Context, actorID ui
 		return nil, errcode.ErrInvalidParams.WithMsg("命令行登录有效期必须在 " + strconv.Itoa(minCLITokenDays) + " 到 " + strconv.Itoa(maxCLITokenDays) + " 天之间")
 	}
 
+	if req.InitialStatus == "" {
+		req.InitialStatus = before.InitialStatus
+	}
+	if req.InitialStatus != model.UserStatusActive && req.InitialStatus != model.UserStatusDisabled {
+		return nil, errcode.ErrInvalidParams.WithMsg("注册后初始状态只能是 active 或 disabled")
+	}
+
 	// 3. 一次性写库
 	err = s.repo.SetMany(ctx, map[string]string{
 		model.SettingRegisterEnabled:       strconv.FormatBool(req.RegisterEnabled),
+		model.SettingRegisterInitialStatus: req.InitialStatus,
 		model.SettingInitialCredits:        strconv.Itoa(req.InitialCredits),
 		model.SettingDefaultMaxActiveTasks: strconv.Itoa(req.DefaultMaxActiveTasks),
 		model.SettingQueueMultiplier:       strconv.Itoa(req.QueueMultiplier),
@@ -214,6 +235,6 @@ func (s *SettingsService) UpdateRegisterSettings(ctx context.Context, actorID ui
 	return &model.RegisterSettingsView{
 		RegisterEnabled: req.RegisterEnabled, InitialCredits: req.InitialCredits, DefaultMaxActiveTasks: req.DefaultMaxActiveTasks,
 		QueueMultiplier: req.QueueMultiplier, QueueMaxWaitMinutes: req.QueueMaxWaitMinutes,
-		CLITokenDays: req.CLITokenDays,
+		CLITokenDays: req.CLITokenDays, InitialStatus: req.InitialStatus,
 	}, nil
 }

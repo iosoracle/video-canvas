@@ -12,6 +12,8 @@ export interface RegisterSettings {
   queue_max_wait_minutes: number;
   /** 命令行登录有效期（天），1 到 365：命令行设备授权签发的登录态多久过期，网页会话不受影响 */
   cli_token_days: number;
+  /** 注册后初始状态：active 正常（注册即登录）/ disabled 待审核（管理员启用后才可登录） */
+  initial_status: string;
 }
 
 /** SMTP 加密方式 */

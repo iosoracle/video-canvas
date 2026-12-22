@@ -16,6 +16,8 @@ export interface LoginResponse {
   expire_at: number;
   /** 账号角色：user / admin / super_admin */
   role: string;
+  /** 注册成功但待管理员审核：无 token，前端据此弹审核提示 */
+  pending_review?: boolean;
 }
 
 /** 登录页注册相关的公开配置 */
@@ -38,7 +40,7 @@ export interface RegisterRequest {
   code?: string;
 }
 
-/** 注册响应：与登录一致，注册即登录 */
+/** 注册响应：正常注册即登录；待审核注册无 token 且 pending_review=true */
 export type RegisterResponse = LoginResponse;
 
 /**

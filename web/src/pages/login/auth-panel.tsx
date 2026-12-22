@@ -44,6 +44,7 @@ export function AuthPanel({
   onPasswordChange,
   onSubmit,
   onRegistered,
+  onPendingReview,
 }: {
   mode: AuthMode;
   config: AuthConfig | null;
@@ -62,6 +63,7 @@ export function AuthPanel({
   onPasswordChange: (value: string) => void;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
   onRegistered: (firstUser: boolean) => void;
+  onPendingReview?: () => void;
 }) {
   return (
     <>
@@ -147,7 +149,11 @@ export function AuthPanel({
         </>
       ) : (
         <div className="mt-4">
-          <RegisterForm needCode={config?.email_verify_required ?? true} onSuccess={onRegistered} />
+          <RegisterForm
+            needCode={config?.email_verify_required ?? true}
+            onSuccess={onRegistered}
+            onPendingReview={onPendingReview}
+          />
         </div>
       )}
     </>

@@ -9,6 +9,14 @@ import { Label } from "@/components/ui/label";
 import { ApiError } from "@/utils/requests/request";
 import { setToken } from "@/utils/storage/token";
 import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
   becameFirstAdmin,
   CODE_COOLDOWN_SECONDS,
   codeButtonState,
@@ -67,14 +75,18 @@ function Field({
 export function RegisterForm({
   needCode,
   onSuccess,
+  onPendingReview,
 }: {
   needCode: boolean;
   onSuccess: (firstUser: boolean) => void;
+  /** 注册成功但待审核：弹提示确认后切回登录页 */
+  onPendingReview?: () => void;
 }) {
   const [values, setValues] = useState<RegisterValues>(EMPTY);
   const [errors, setErrors] = useState<RegisterErrors>({});
   const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [pendingOpen, setPendingOpen] = useState(false);
   const [sending, setSending] = useState(false);
   const [remaining, setRemaining] = useState(0);
 
@@ -129,6 +141,10 @@ export function RegisterForm({
         password: values.password,
         ...(needCode ? { code: values.code.trim() } : {}),
       });
+      if (result.pending_review) {
+        setPendingOpen(true);
+        return;
+      }
       setToken(result.token, result.expire_at, result.role);
       onSuccess(becameFirstAdmin(result.role));
     } catch (error) {
@@ -145,104 +161,127 @@ export function RegisterForm({
   });
 
   return (
-    <form className="space-y-3" onSubmit={handleSubmit} noValidate>
-      <Field id="reg-username" label="用户名" icon={UserRound} error={errors.username}>
-        <Input
-          id="reg-username"
-          autoComplete="username"
-          maxLength={64}
-          placeholder="用户名，3 到 64 个字符"
-          value={values.username}
-          onChange={(event) => set("username", event.target.value)}
-          disabled={loading}
-          aria-invalid={!!errors.username}
-          className={AUTH_INPUT}
-        />
-      </Field>
-      <Field id="reg-email" label="邮箱" icon={Mail} error={errors.email}>
-        <Input
-          id="reg-email"
-          type="email"
-          autoComplete="email"
-          placeholder="邮箱"
-          value={values.email}
-          onChange={(event) => set("email", event.target.value)}
-          disabled={loading}
-          aria-invalid={!!errors.email}
-          className={AUTH_INPUT}
-        />
-      </Field>
-      {needCode && (
-        <Field id="reg-code" label="邮箱验证码" icon={ShieldCheck} error={errors.code}>
-          <div className="flex gap-2">
-            <Input
-              id="reg-code"
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              maxLength={6}
-              placeholder="6 位验证码"
-              value={values.code}
-              onChange={(event) => set("code", event.target.value.replace(/\D/g, ""))}
-              disabled={loading}
-              aria-invalid={!!errors.code}
-              className={AUTH_INPUT}
-            />
-            <Button
-              type="button"
-              variant="outline"
-              className="bg-chrome-hover ring-chrome-border h-11 w-32 shrink-0 rounded-full border-0 tabular-nums ring-1"
-              disabled={codeButton.disabled || loading}
-              onClick={() => void sendCode()}
-            >
-              {codeButton.label}
-            </Button>
-          </div>
+    <>
+      <form className="space-y-3" onSubmit={handleSubmit} noValidate>
+        <Field id="reg-username" label="用户名" icon={UserRound} error={errors.username}>
+          <Input
+            id="reg-username"
+            autoComplete="username"
+            maxLength={64}
+            placeholder="用户名，3 到 64 个字符"
+            value={values.username}
+            onChange={(event) => set("username", event.target.value)}
+            disabled={loading}
+            aria-invalid={!!errors.username}
+            className={AUTH_INPUT}
+          />
         </Field>
-      )}
-      <Field id="reg-password" label="密码" icon={LockKeyhole} error={errors.password}>
-        <PasswordField
-          id="reg-password"
-          autoComplete="new-password"
-          maxLength={128}
-          placeholder="密码，至少 8 位"
-          value={values.password}
-          onChange={(event) => set("password", event.target.value)}
-          disabled={loading}
-          aria-invalid={!!errors.password}
-          className={AUTH_INPUT}
-        />
-      </Field>
-      <Field id="reg-confirm" label="确认密码" icon={LockKeyhole} error={errors.confirm}>
-        <PasswordField
-          id="reg-confirm"
-          autoComplete="new-password"
-          maxLength={128}
-          placeholder="再次输入密码"
-          value={values.confirm}
-          onChange={(event) => set("confirm", event.target.value)}
-          disabled={loading}
-          aria-invalid={!!errors.confirm}
-          className={AUTH_INPUT}
-        />
-      </Field>
-
-      {formError && (
-        <p role="alert" className="text-destructive text-center text-sm">
-          {formError}
-        </p>
-      )}
-
-      <Button type="submit" size="lg" disabled={loading} className={AUTH_SUBMIT}>
-        {loading ? (
-          <>
-            <LoaderCircle className="size-4 animate-spin" /> 注册中...
-          </>
-        ) : (
-          <>
-            注册并登录 <ArrowRight className="size-4" />
-          </>
+        <Field id="reg-email" label="邮箱" icon={Mail} error={errors.email}>
+          <Input
+            id="reg-email"
+            type="email"
+            autoComplete="email"
+            placeholder="邮箱"
+            value={values.email}
+            onChange={(event) => set("email", event.target.value)}
+            disabled={loading}
+            aria-invalid={!!errors.email}
+            className={AUTH_INPUT}
+          />
+        </Field>
+        {needCode && (
+          <Field id="reg-code" label="邮箱验证码" icon={ShieldCheck} error={errors.code}>
+            <div className="flex gap-2">
+              <Input
+                id="reg-code"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                maxLength={6}
+                placeholder="6 位验证码"
+                value={values.code}
+                onChange={(event) => set("code", event.target.value.replace(/\D/g, ""))}
+                disabled={loading}
+                aria-invalid={!!errors.code}
+                className={AUTH_INPUT}
+              />
+              <Button
+                type="button"
+                variant="outline"
+                className="bg-chrome-hover ring-chrome-border h-11 w-32 shrink-0 rounded-full border-0 tabular-nums ring-1"
+                disabled={codeButton.disabled || loading}
+                onClick={() => void sendCode()}
+              >
+                {codeButton.label}
+              </Button>
+            </div>
+          </Field>
         )}
-      </Button>
-    </form>
+        <Field id="reg-password" label="密码" icon={LockKeyhole} error={errors.password}>
+          <PasswordField
+            id="reg-password"
+            autoComplete="new-password"
+            maxLength={128}
+            placeholder="密码，至少 8 位"
+            value={values.password}
+            onChange={(event) => set("password", event.target.value)}
+            disabled={loading}
+            aria-invalid={!!errors.password}
+            className={AUTH_INPUT}
+          />
+        </Field>
+        <Field id="reg-confirm" label="确认密码" icon={LockKeyhole} error={errors.confirm}>
+          <PasswordField
+            id="reg-confirm"
+            autoComplete="new-password"
+            maxLength={128}
+            placeholder="再次输入密码"
+            value={values.confirm}
+            onChange={(event) => set("confirm", event.target.value)}
+            disabled={loading}
+            aria-invalid={!!errors.confirm}
+            className={AUTH_INPUT}
+          />
+        </Field>
+
+        {formError && (
+          <p role="alert" className="text-destructive text-center text-sm">
+            {formError}
+          </p>
+        )}
+
+        <Button type="submit" size="lg" disabled={loading} className={AUTH_SUBMIT}>
+          {loading ? (
+            <>
+              <LoaderCircle className="size-4 animate-spin" /> 注册中...
+            </>
+          ) : (
+            <>
+              注册并登录 <ArrowRight className="size-4" />
+            </>
+          )}
+        </Button>
+      </form>
+      <Dialog open={pendingOpen} onOpenChange={setPendingOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>注册成功</DialogTitle>
+            <DialogDescription>
+              账号已创建，当前为待审核状态。请联系管理员在「管理后台 →
+              用户管理」中启用该账号，审核通过后即可登录。
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button
+              onClick={() => {
+                setPendingOpen(false);
+                onPendingReview?.();
+              }}
+            >
+              我知道了
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }

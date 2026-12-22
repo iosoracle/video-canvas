@@ -64,6 +64,8 @@ type LoginView struct {
 	Token    string `json:"token"`     // JWT
 	ExpireAt int64  `json:"expire_at"` // 过期时间（Unix 秒）
 	Role     string `json:"role"`      // 用户角色
+	// PendingReview 仅"注册成功但待审核"时为 true：不签发 token，前端据此弹审核提示
+	PendingReview bool `json:"pending_review,omitempty"`
 }
 
 // AdminUserRow 是后台用户列表一行的查询结果（用户 + 积分账户 + 进行中任务数），由 repository 联表查出。

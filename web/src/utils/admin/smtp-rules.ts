@@ -40,6 +40,8 @@ export type RegisterSettingsValues = {
   queue_max_wait_minutes: string;
   /** 命令行登录有效期（天）输入 */
   cli_token_days: string;
+  /** 注册后初始状态：active 正常 / disabled 待审核 */
+  initial_status: string;
 };
 
 /** 注册设置字段级错误 */

@@ -225,6 +225,7 @@ export default function Login() {
               onPasswordChange={setPassword}
               onSubmit={handleSubmit}
               onRegistered={handleRegistered}
+              onPendingReview={() => setMode("login")}
             />
           </IdeaDock>
         </div>

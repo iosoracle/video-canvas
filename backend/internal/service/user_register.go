@@ -32,6 +32,7 @@ type registerState struct {
 	open           bool // 当前是否开放注册
 	verifyRequired bool // 注册是否需要邮箱验证码
 	smtpOn         bool // SMTP 是否已启用
+	initialStatus  string // 新用户初始状态（active / disabled）
 }
 
 // loadRegisterState 读取注册开关、SMTP 状态与用户表是否为空，按契约算出 register_enabled / email_verify_required：
@@ -47,12 +48,16 @@ func (s *UserService) loadRegisterState(ctx context.Context) (registerState, err
 	if err != nil {
 		return registerState{}, err
 	}
+	initialStatus, err := s.Policy.RegisterInitialStatus(ctx)
+	if err != nil {
+		return registerState{}, err
+	}
 	n, err := s.Repo.Count(ctx)
 	if err != nil {
 		return registerState{}, err
 	}
 	empty := n == 0
-	return registerState{open: switchOn, verifyRequired: smtpOn && !empty, smtpOn: smtpOn}, nil
+	return registerState{open: switchOn, verifyRequired: smtpOn && !empty, smtpOn: smtpOn, initialStatus: initialStatus}, nil
 }
 
 // AuthConfig 返回登录页需要的注册配置（GET /auth/config）。
@@ -180,14 +185,17 @@ func (s *UserService) Register(ctx context.Context, req *model.RegisterUserReq, 
 	}
 
 	// 5. 事务内建号
-	user := &model.User{Username: req.Username, Email: email, Password: string(hashed), Status: model.UserStatusActive}
+	user := &model.User{Username: req.Username, Email: email, Password: string(hashed), Status: st.initialStatus}
 	if err := s.Repo.WithTx(ctx, func(tx repository.UserTx) error {
 		return s.registerInTx(ctx, tx, user, initial, verified, st.smtpOn, meta)
 	}); err != nil {
 		return nil, err
 	}
 
-	// 6. 注册即登录：签发 token
+	// 6. 待审核注册不签发 token（前端按 pending_review 弹审核提示）；正常注册即登录
+	if user.Status == model.UserStatusDisabled {
+		return &model.LoginView{Role: user.Role, PendingReview: true}, nil
+	}
 	return s.issueToken(user)
 }
 
@@ -226,10 +234,15 @@ func (s *UserService) registerInTx(ctx context.Context, tx repository.UserTx, us
 	user.Role = model.RoleUser
 	if first {
 		user.Role = model.RoleSuperAdmin
+		// 首号是引导管理员：恒为正常，否则"禁用"设置下将无人能审核
+		user.Status = model.UserStatusActive
 	}
-	// 注册即登录：首次登录也算登录，写最近登录时间，否则后台用户列表会显示「从未登录」
+	// 注册即登录：首次登录也算登录，写最近登录时间，否则后台用户列表会显示「从未登录」；
+	// 待审核注册不算登录，不写最近登录时间
 	now := time.Now()
-	user.LastLoginAt = &now
+	if user.Status == model.UserStatusActive {
+		user.LastLoginAt = &now
+	}
 	if verified {
 		user.EmailVerifiedAt = &now
 	}
@@ -242,6 +255,9 @@ func (s *UserService) registerInTx(ctx context.Context, tx repository.UserTx, us
 	}
 	if err := tx.CreateCredit(ctx, user.ID, initial); err != nil {
 		return err
+	}
+	if user.Status != model.UserStatusActive {
+		return nil // 待审核注册不算登录：不写登录日志
 	}
 	return tx.InsertLoginLog(ctx, &model.UserLoginLog{
 		UserID: user.ID, Kind: model.LoginKindRegister, Result: model.LoginResultOK, IP: meta.IP, UserAgent: truncate(meta.UserAgent, maxUserAgentLen),

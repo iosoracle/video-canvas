@@ -10,6 +10,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { GLASS_PANEL } from "@/components/admin-ui/glass";
 import { useAdminStore } from "@/store/admin";
 import { canManageInfra } from "@/utils/admin/role";
@@ -31,6 +38,7 @@ const toValues = (settings: RegisterSettings): RegisterSettingsValues => ({
   queue_multiplier: String(settings.queue_multiplier),
   queue_max_wait_minutes: String(settings.queue_max_wait_minutes),
   cli_token_days: String(settings.cli_token_days),
+  initial_status: settings.initial_status ?? "active",
 });
 
 /**
@@ -66,6 +74,7 @@ function RegisterForm({
         queue_multiplier: Number(values.queue_multiplier),
         queue_max_wait_minutes: Number(values.queue_max_wait_minutes),
         cli_token_days: Number(values.cli_token_days),
+        initial_status: values.initial_status,
       });
       if (!aliveRef.current) return;
       toast.success("注册设置已保存");
@@ -102,6 +111,21 @@ function RegisterForm({
               }
             />
           </div>
+          <FormField label="注册后初始状态" htmlFor="register-initial-status">
+            <Select
+              value={values.initial_status}
+              disabled={!canWrite || saving}
+              onValueChange={(value) => setValues((prev) => ({ ...prev, initial_status: value ?? "active" }))}
+            >
+              <SelectTrigger id="register-initial-status" className="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="active">正常（注册后即可登录）</SelectItem>
+                <SelectItem value="disabled">禁用（待管理员审核后登录）</SelectItem>
+              </SelectContent>
+            </Select>
+          </FormField>
           <div className="grid gap-4 sm:grid-cols-2">
             <FormField
               label="新用户初始积分"
