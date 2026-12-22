@@ -92,7 +92,9 @@ func NewApp(cfg *config.Config) (*App, error) {
 	pricingSvc := service.NewPricingSettingsService(pricingRepo, nil)
 	smtpSvc := service.NewSMTPService(repository.NewSMTPSettingRepository(db), mailer.NewSMTPSender(nil), auditRepo, cfg.AI.SecretKey, service.NewNetguardHostChecker())
 	userSvc := service.NewUserService(service.UserDeps{
-		Repo: userRepo, Cache: userCache, Codes: cache.NewRegisterCodeStore(rdb), Policy: settingsSvc, Mail: smtpSvc,
+		Repo: userRepo, Cache: userCache, Codes: cache.NewRegisterCodeStore(rdb),
+		ResetCodes: cache.NewPasswordResetCodeStore(rdb), // 与注册码分开命名空间，避免互相覆盖
+		Policy:     settingsSvc, Mail: smtpSvc,
 		JWTSecret: cfg.JWT.Secret, JWTIssuer: cfg.JWT.Issuer, JWTExpireHours: cfg.JWT.ExpireHours,
 		Debug: cfg.Server.Mode == "debug", // 仅 debug 模式把验证码打到日志
 	})
@@ -153,6 +155,9 @@ func NewApp(cfg *config.Config) (*App, error) {
 	assetSvc.SetVariantResolver(processorSvc)
 	assetSvc.SetPosterExtractor(videoframe.New(videoframe.Options{Timeout: time.Minute, MaxConcurrent: 2})) // 无云处理服务时用本地 ffmpeg 抽视频首帧封面
 	assetSvc.SetAvatarLocator(userRepo)                                                                     // /files/avatars/... 从用户表反查头像所在的存储
+	assetVariantSvc := service.NewAssetVariantService(repository.NewAssetVariantRepository(db), assetRepo, storeRegistry, videoframe.New(videoframe.Options{MaxConcurrent: 2}))
+	assetVariantSvc.SetProcessor(processorSvc)
+	assetVariantSvc.SetAssetScheduler(assetSvc)
 
 	// 登录页展示：条目引用素材表里的视频 / 封面，地址复用素材服务的稳定地址（/files/<key>），设置走 system_settings 键值表；
 	// 后台素材库列表另需生成任务（带出提示词 / 模型名）和用户名（显示作者）
@@ -191,6 +196,7 @@ func NewApp(cfg *config.Config) (*App, error) {
 	// 生成任务：提交 / 对账 / 取消 / 积分事务
 	taskRepo := repository.NewGenerationTaskRepository(db)
 	taskSvc := service.NewGenerationTaskService(service.GenerationTaskDeps{
+		FiledAssets: filedAssets,
 		Repo:        taskRepo,
 		Registry:    aiCfgSvc,
 		Executor:    executor,
@@ -325,7 +331,8 @@ func NewApp(cfg *config.Config) (*App, error) {
 	aiChannelSvc.UseFilingGroups(arkAssets, arkAssets)
 	filedAssets.UseFiling(aiChannelSvc, arkAssets)
 	virtualHumans := service.NewVirtualHumanService(service.VirtualHumanDeps{
-		Repo: virtualHumanRepo, Canvases: canvasProjectRepo, Assets: assetSvc, AssetRows: assetRepo, Views: assetSvc,
+		Registry: aiCfgSvc,
+		Repo:     virtualHumanRepo, Canvases: canvasProjectRepo, Assets: assetSvc, AssetRows: assetRepo, Views: assetSvc,
 		Filing: aiChannelSvc, Client: arkAssets,
 		Batches:  virtualHumanRepo,
 		Workflow: &service.FilingWorkflow{Store: virtualHumanRepo, Client: arkAssets, LoadTargetKeys: aiChannelSvc.LoadFilingKeys},
@@ -358,7 +365,11 @@ func NewApp(cfg *config.Config) (*App, error) {
 	// 生成任务队列（River）：任务调度、并发、重试之外的实例心跳与救回都交给它；业务处理仍是 worker。
 	// 入队和后台操作总是可用，是否在本实例执行任务由 ai.worker.enabled 决定（API-only 实例关闭它）。
 	canvasCutSvc := service.NewCanvasCutService(canvasProjectRepo, assetSvc, assetRepo, videoframe.New(videoframe.Options{Timeout: 30 * time.Minute}))
-	taskQueue, queueConn, err := newTaskQueue(cfg, db, taskSvc, executor, assetSvc, settingsSvc, dramaSvc, stepSvc, marketingSvc, storyboardSvc, composeSvc, canvasCutSvc)
+	archiveRepo := repository.NewCanvasArchiveRepository(db)
+	canvasShareSvc := service.NewCanvasShareService(canvasShares, assetSvc, canvasGuard).WithArchivePersistence(archiveRepo, nil).WithArchiveStore(assetSvc)
+	dramaImportRepo := repository.NewDramaCanvasImportRepository(db)
+	dramaImportSvc := service.NewDramaCanvasImportService(dramaImportRepo, cfg.JWT.Secret, assetSvc.FileURL)
+	taskQueue, queueConn, err := newTaskQueue(cfg, db, taskSvc, executor, assetSvc, settingsSvc, dramaSvc, stepSvc, marketingSvc, storyboardSvc, composeSvc, canvasCutSvc, dramaImportSvc, canvasShareSvc, assetVariantSvc)
 	if err != nil {
 		stopRunner(runnerStop)
 		closeRedis(rdb)
@@ -370,6 +381,9 @@ func NewApp(cfg *config.Config) (*App, error) {
 	marketingRepo.SetEnqueuer(taskQueue)  // 营销轮次与写脚本 job 在业务事务里一并提交。
 	storyboardRepo.SetEnqueuer(taskQueue) // 分镜表拆分镜任务与 job 在业务事务里一并提交。
 	dramaRepo.SetEnqueuer(taskQueue)      // 短剧项目、流水线任务与 River job 在业务事务里一并提交。
+	dramaImportRepo.SetEnqueuer(taskQueue)
+	assetVariantSvc.SetEnqueuer(taskQueue)
+	canvasShareSvc.WithArchivePersistence(archiveRepo, taskQueue)
 	if composeSvc != nil {
 		collaborationSvc.WithCompose(composeSvc.WithEnqueuer(taskQueue))
 	}
@@ -437,7 +451,8 @@ func NewApp(cfg *config.Config) (*App, error) {
 		CanvasProject:       handler.NewCanvasProjectHandler(canvasProjectSvc),
 		ProjectCreditUsage:  handler.NewProjectCreditUsageHandler(service.NewProjectCreditUsageService(repository.NewProjectCreditUsageRepository(db, cfg.Canvas.CollaborationEnabled))),
 		Drama:               handler.NewDramaHandler(dramaSvc),
-		CanvasShare:         handler.NewCanvasShareHandler(service.NewCanvasShareService(canvasShares, assetSvc, canvasGuard).WithRoomBus(canvasBus)),
+		DramaCanvasImport:   handler.NewDramaCanvasImportHandler(dramaImportSvc),
+		CanvasShare:         handler.NewCanvasShareHandler(canvasShareSvc.WithRoomBus(canvasBus)),
 		CanvasCollaboration: handler.NewCanvasCollaborationHandler(collaborationSvc),
 		DramaShare:          handler.NewDramaShareHandler(service.NewDramaShareService(repository.NewDramaShareRepository(db), assetSvc)),
 		AdminStep:           handler.NewAdminStepHandler(stepSvc),
@@ -474,7 +489,7 @@ func NewApp(cfg *config.Config) (*App, error) {
 		})),
 		VirtualHuman: handler.NewVirtualHumanHandler(virtualHumans),
 		Files:        handler.NewFilesHandler(assetSvc),
-		AIModel:      handler.NewAIModelHandler(aiCfgSvc),
+		AIModel:      handler.NewAIModelHandler(aiCfgSvc).WithFilingSupport(taskSvc),
 		AdminAI:      handler.NewAdminAIHandler(aiCfgSvc),
 		AdminCatalog: handler.NewAdminCatalogHandler(service.NewAICatalogService(aiChannelSvc, aiPluginSvc, aiCfgSvc)),
 		AdminPlugin:  handler.NewAdminPluginHandler(aiPluginSvc),

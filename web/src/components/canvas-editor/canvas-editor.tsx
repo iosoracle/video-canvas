@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import {
   cloneElement,
   createContext,
@@ -362,6 +363,7 @@ const EditableCanvasEditor = memo(function EditableCanvasEditor({
   takeoverState = "idle",
   onTakeover,
 }: CanvasEditorProps) {
+  const { t } = useTranslation("editor");
   const { connect, gestureVersion } = graphAdapter;
   const policy = canvasEditingPolicy(graphAdapter.policy);
   const { editable } = policy;
@@ -1500,6 +1502,7 @@ const EditableCanvasEditor = memo(function EditableCanvasEditor({
                               <TooltipProvider delay={400}>
                                 {/* 画布和页面停靠的侧栏（aside 插槽）并排；侧栏浮窗时盖在画布上 */}
                                 <CanvasWorkspace
+                                  filing={{ nodes, locate: focusNode }}
                                   contentNodes={tracksGestures ? undefined : contentNodes}
                                   containerClassName={containerClassName}
                                   tool={activeTool}
@@ -1788,7 +1791,11 @@ const EditableCanvasEditor = memo(function EditableCanvasEditor({
                                     limit={1}
                                     withHumans={fillPicker.character && fillPicker.kind === "image"}
                                     withOfficialVoices={fillPicker.kind === "audio"}
-                                    confirmLabel={fillPicker.replace ? "替换主图" : "放进节点"}
+                                    confirmLabel={t(
+                                      fillPicker.replace
+                                        ? "assetsUi.replaceImage"
+                                        : "assetsUi.fillNode",
+                                    )}
                                     onConfirm={(assets) => {
                                       if (!assets[0]) return;
                                       if (fillPicker.replace)

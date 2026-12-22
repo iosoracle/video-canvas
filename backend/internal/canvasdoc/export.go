@@ -130,6 +130,12 @@ func (e *exporter) rewriteData(data map[string]any) {
 	}
 	e.rewriteOutputs(data)
 	e.rewriteParams(data)
+	rewriteFilingRefs(data, func(id string) (string, bool) {
+		if _, exists := e.in.Assets[id]; !exists {
+			return "", false
+		}
+		return e.resolve(id)
+	})
 	e.rewriteParamAssets(data)
 	e.rewriteScene(data)
 	e.rewriteCharacter(data)
@@ -142,6 +148,7 @@ func (e *exporter) rewriteData(data map[string]any) {
 func (e *exporter) rewriteOutputs(data map[string]any) {
 	kept := keptOutput(data)
 	delete(data, "outputs")
+	delete(data, "importedOutputs")
 	delete(data, "activeOutputId")
 	if kept == nil {
 		return

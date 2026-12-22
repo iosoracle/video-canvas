@@ -2,6 +2,8 @@ import { openAsBlob } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { basename } from "node:path";
 
+import { cliLocale, cliText } from "./locale.ts";
+
 /** 业务错误：code 是后端信封里的 code，status 是 HTTP 状态码，exitCode 可覆盖进程退出码。 */
 export class APIError extends Error {
   readonly code: number;
@@ -9,14 +11,23 @@ export class APIError extends Error {
   readonly exitCode?: number;
   /** 重试后可能成功的错误：网络不通、服务端 5xx。4xx 与业务错误重试没有意义。 */
   readonly retryable: boolean;
+  readonly data?: unknown;
 
-  constructor(code: number, message: string, status: number, exitCode?: number, retryable = false) {
+  constructor(
+    code: number,
+    message: string,
+    status: number,
+    exitCode?: number,
+    retryable = false,
+    data?: unknown,
+  ) {
     super(message);
     this.name = "APIError";
     this.code = code;
     this.status = status;
     this.exitCode = exitCode;
     this.retryable = retryable;
+    this.data = data;
   }
 }
 
@@ -34,9 +45,24 @@ export function normalizeBase(raw: unknown): string {
     .trim()
     .replace(/\/+$/, "");
   // 地址写错属于用法错误（退出码 2），不是业务错误，脚本不该重试
-  if (!trimmed) throw new APIError(-1, "缺少 API 地址，请用 --base 或环境变量 VC_API_BASE 指定", 2);
+  if (!trimmed)
+    throw new APIError(
+      -1,
+      cliText(
+        "缺少 API 地址，请用 --base 或环境变量 VC_API_BASE 指定",
+        "Specify an API URL with --base or VC_API_BASE",
+      ),
+      2,
+    );
   if (!/^https?:\/\//i.test(trimmed))
-    throw new APIError(-1, `API 地址必须以 http:// 或 https:// 开头：${trimmed}`, 2);
+    throw new APIError(
+      -1,
+      cliText(
+        `API 地址必须以 http:// 或 https:// 开头：${trimmed}`,
+        `API URL must start with http:// or https://: ${trimmed}`,
+      ),
+      2,
+    );
   return /\/api\/v1$/i.test(trimmed) ? trimmed : `${trimmed}/api/v1`;
 }
 
@@ -98,9 +124,17 @@ export function parseExactIntegers(text: string): unknown {
   });
 }
 
+export function isUnsignedInteger(value: string): boolean {
+  return /^[1-9]\d{0,19}$/.test(value) && BigInt(value) <= 18_446_744_073_709_551_615n;
+}
+
 export function encodeUnsignedInteger(value: string): object | number {
-  if (!/^[1-9]\d{0,19}$/.test(value) || BigInt(value) > 18_446_744_073_709_551_615n)
-    throw new APIError(-1, "编号须在无符号 64 位整数范围内", 2);
+  if (!isUnsignedInteger(value))
+    throw new APIError(
+      -1,
+      cliText("编号须在无符号 64 位整数范围内", "ID must be an unsigned 64-bit integer"),
+      2,
+    );
   const numeric = Number(value);
   return Number.isSafeInteger(numeric) ? numeric : exactJSON.rawJSON(value);
 }
@@ -108,7 +142,16 @@ export function encodeUnsignedInteger(value: string): object | number {
 /** 拆统一信封：所有接口（JSON 与 multipart）共用同一套 401 / 错误码 / 重试语义。 */
 async function parseEnvelope<T>(res: Response, exactIntegers = false): Promise<T> {
   const text = await res.text().catch((err: unknown) => {
-    throw new APIError(-1, `未读完服务端响应：${errorMessage(err)}`, 0, undefined, true);
+    throw new APIError(
+      -1,
+      cliText(
+        `未读完服务端响应：${errorMessage(err)}`,
+        `Could not read the full server response: ${errorMessage(err)}`,
+      ),
+      0,
+      undefined,
+      true,
+    );
   });
   let envelope: Envelope;
   try {
@@ -118,7 +161,10 @@ async function parseEnvelope<T>(res: Response, exactIntegers = false): Promise<T
   } catch {
     throw new APIError(
       -1,
-      `服务端返回的不是 JSON（HTTP ${res.status}）`,
+      cliText(
+        `服务端返回的不是 JSON（HTTP ${res.status}）`,
+        `Server returned invalid JSON (HTTP ${res.status})`,
+      ),
       res.status,
       undefined,
       res.status >= 500,
@@ -127,17 +173,22 @@ async function parseEnvelope<T>(res: Response, exactIntegers = false): Promise<T
   if (res.status === 401) {
     throw new APIError(
       envelope.code ?? 20003,
-      "登录已过期或被撤销，请重新执行 lemon-cli login",
+      cliText(
+        "登录已过期或被撤销，请重新执行 lemon-cli login",
+        "Your login has expired or been revoked. Log in again with lemon-cli login.",
+      ),
       401,
     );
   }
   if (!res.ok || (envelope.code !== undefined && envelope.code !== 0)) {
     throw new APIError(
       envelope.code ?? -1,
-      envelope.msg || `请求失败（HTTP ${res.status}）`,
+      envelope.msg ||
+        cliText(`请求失败（HTTP ${res.status}）`, `Request failed (HTTP ${res.status})`),
       res.status,
       undefined,
       res.status >= 500,
+      envelope.code === 69015 ? envelope.data : undefined,
     );
   }
   return envelope.data as T;
@@ -164,7 +215,11 @@ export async function request<T = unknown>({
   exactIntegers,
   redirect,
 }: RequestOptions): Promise<T> {
-  const headers: Record<string, string> = { Accept: "application/json", ...extra };
+  const headers: Record<string, string> = {
+    Accept: "application/json",
+    "Accept-Language": cliLocale(),
+    ...extra,
+  };
   if (token) headers.Authorization = `Bearer ${token}`;
   if (body !== undefined) headers["Content-Type"] = "application/json";
 
@@ -178,7 +233,16 @@ export async function request<T = unknown>({
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch (err) {
-    throw new APIError(-1, `无法连接 ${base}：${errorMessage(err)}`, 0, undefined, true);
+    throw new APIError(
+      -1,
+      cliText(
+        `无法连接 ${base}：${errorMessage(err)}`,
+        `Could not connect to ${base}: ${errorMessage(err)}`,
+      ),
+      0,
+      undefined,
+      true,
+    );
   }
   return parseEnvelope<T>(res, exactIntegers);
 }
@@ -226,7 +290,10 @@ export async function uploadFile<T = unknown>({
     fileName || basename(file),
   );
 
-  const headers: Record<string, string> = { Accept: "application/json" };
+  const headers: Record<string, string> = {
+    Accept: "application/json",
+    "Accept-Language": cliLocale(),
+  };
   if (token) headers.Authorization = `Bearer ${token}`;
 
   let res: Response;
@@ -238,7 +305,16 @@ export async function uploadFile<T = unknown>({
       signal,
     });
   } catch (err) {
-    throw new APIError(-1, `无法连接 ${base}：${errorMessage(err)}`, 0, undefined, true);
+    throw new APIError(
+      -1,
+      cliText(
+        `无法连接 ${base}：${errorMessage(err)}`,
+        `Could not connect to ${base}: ${errorMessage(err)}`,
+      ),
+      0,
+      undefined,
+      true,
+    );
   }
   return parseEnvelope<T>(res);
 }

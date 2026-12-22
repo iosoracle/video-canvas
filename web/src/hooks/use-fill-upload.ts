@@ -1,3 +1,4 @@
+import i18n from "i18next";
 import { createContext, useCallback, useContext, useMemo } from "react";
 import { toast } from "sonner";
 
@@ -18,6 +19,7 @@ import {
 import { isGroupNode } from "@/utils/canvas/group";
 import { uploadRunner } from "@/utils/canvas/upload-runner";
 import { applyPickedAssets } from "@/utils/characters/node-character";
+import { roleFilingReplacement } from "@/utils/drama/role-filing";
 
 /** 往空节点里放素材的动作：节点空状态、短剧资产列表、文件拖放共用；引用稳定 */
 export type FillUploadActions = {
@@ -37,6 +39,8 @@ export type FillUploadActions = {
   replaceFile: (id: string, file: File) => void;
   /** 把素材库里选好的图换成图片节点的主图，旧图留在节点历史里 */
   replaceAsset: (id: string, asset: AssetDto) => void;
+  /** 将备案替换图设为当前形象，原图已变化时返回 false。 */
+  replaceRoleAsset: (id: string, previousId: string, asset: AssetDto) => boolean;
   /** 每个文件新建一个指定种类的节点并放进去，从视口中心起按网格排开；返回建出的节点 id */
   createFilled: (kind: NodeKind, files: File[]) => string[];
 };
@@ -128,7 +132,7 @@ export function useFillUpload({
       const node = getNode(id);
       if (!node || isGroupNode(node)) return null;
       if (!canFillNode(node.data)) {
-        warn("只有空节点能上传");
+        warn(i18n.t("canvas:useFillUpload.onlyEmptyNode"));
         return null;
       }
       return node;
@@ -182,7 +186,7 @@ export function useFillUpload({
         patchNode(id, patch);
         return;
       }
-      if (asset.kind !== node.data.kind) return warn("素材种类和节点对不上");
+      if (asset.kind !== node.data.kind) return warn(i18n.t("canvas:useFillUpload.kindMismatch"));
       dropIncoming(id);
       patchNode(id, fillAssetPatch(asset));
     },
@@ -195,7 +199,7 @@ export function useFillUpload({
       const node = getNode(id);
       if (!node || isGroupNode(node)) return null;
       if (!canReplaceImage(node.data)) {
-        warn("这张图正在生成或上传，完成后再换");
+        warn(i18n.t("canvas:useFillUpload.imageBusy"));
         return null;
       }
       return node;
@@ -229,7 +233,7 @@ export function useFillUpload({
           if (!current || isGroupNode(current)) return;
           if (!isImageAsset(asset)) {
             patchNode(id, { uploadProgress: undefined });
-            warn("节点只收图片");
+            warn(i18n.t("canvas:useFillUpload.imageOnly"));
             return;
           }
           if (!canReplaceImage({ ...current.data, uploadProgress: undefined })) {
@@ -267,7 +271,7 @@ export function useFillUpload({
     (id: string, asset: AssetDto) => {
       const node = replaceableNode(id);
       if (!node) return;
-      if (!isImageAsset(asset)) return warn("素材种类和节点对不上");
+      if (!isImageAsset(asset)) return warn(i18n.t("canvas:useFillUpload.kindMismatch"));
       // 换图不动接进来的线：生成节点换了主图，仍可以接着用它的提示词和参考图重新生成
       patchNode(id, replaceImagePatch(node.data, asset));
     },
@@ -302,12 +306,29 @@ export function useFillUpload({
       }
       if (rejected.length) {
         warn(
-          rejected.length === 1 ? rejected[0] : `${rejected.length} 个文件没收下：${rejected[0]}`,
+          rejected.length === 1
+            ? rejected[0]
+            : i18n.t("canvas:useFillUpload.someRejected", {
+                count: rejected.length,
+                reason: rejected[0],
+              }),
         );
       }
       return ids;
     },
     [addNodeAt, origin, patchNode, uploadCharacter],
+  );
+
+  const replaceRoleAsset = useCallback(
+    (id: string, previousId: string, asset: AssetDto) => {
+      const node = getNode(id);
+      const patch =
+        node && !isGroupNode(node) && roleFilingReplacement(node.data, previousId, asset);
+      if (!patch) return false;
+      patchNode(id, patch);
+      return true;
+    },
+    [getNode, patchNode],
   );
 
   return useMemo(
@@ -320,6 +341,7 @@ export function useFillUpload({
       pickReplaceFile,
       replaceFile,
       replaceAsset,
+      replaceRoleAsset,
       createFilled,
     }),
     [
@@ -331,6 +353,7 @@ export function useFillUpload({
       pickReplace,
       pickReplaceFile,
       replaceAsset,
+      replaceRoleAsset,
       replaceFile,
     ],
   );

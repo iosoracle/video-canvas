@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useSharedWorkspace } from "@/hooks/use-shared-workspace";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -27,18 +28,17 @@ import type { StageHints, WorkspaceStage } from "@/utils/drama/stages";
 import { useWorkspace } from "./context";
 import { TaskPill } from "./job-bar";
 import { StageTabs } from "./stage-tabs";
+import { CanvasImportDialog } from "./canvas-import-dialog";
 import type { SaveSummary } from "./use-workspace";
 
-const SAVE_LABEL: Record<SaveSummary, { text: string; icon: React.ReactNode; tone?: string }> = {
-  saved: { text: "已保存", icon: <CloudCheck className="size-3.5" /> },
-  saving: { text: "保存中", icon: <Loader2 className="size-3.5 animate-spin" /> },
+const SAVE_LABEL: Record<SaveSummary, { icon: React.ReactNode; tone?: string }> = {
+  saved: { icon: <CloudCheck className="size-3.5" /> },
+  saving: { icon: <Loader2 className="size-3.5 animate-spin" /> },
   error: {
-    text: "保存失败，将重试",
     icon: <CloudAlert className="size-3.5" />,
     tone: "text-destructive",
   },
   conflict: {
-    text: "有冲突，已停止保存",
     icon: <CloudAlert className="size-3.5" />,
     tone: "text-status-warning",
   },
@@ -162,6 +162,7 @@ export function Topbar({
   onGo: (stage: WorkspaceStage, ep?: number) => void;
 }) {
   const { save, drama } = useWorkspace();
+  const { t } = useTranslation("home");
   const navigate = useNavigate();
   const shared = useSharedWorkspace();
   const status = SAVE_LABEL[save];
@@ -172,7 +173,7 @@ export function Topbar({
           <Button
             variant="ghost"
             size="icon-sm"
-            aria-label="返回短剧列表"
+            aria-label={t("dramaWorkspace.back")}
             render={<Link to={shared ? "/canvases?scope=shared-drama" : "/drama"} />}
           >
             <ArrowLeft />
@@ -187,7 +188,15 @@ export function Topbar({
             )}
           >
             {!shared && status.icon}
-            {shared ? "仅查看" : status.text}
+            {shared
+              ? t("dramaWorkspace.viewOnly")
+              : t(
+                  save === "error"
+                    ? "dramaWorkspace.saveError"
+                    : save === "conflict"
+                      ? "dramaWorkspace.saveConflict"
+                      : `dramaWorkspace.${save}`,
+                )}
           </span>
           {shared && (
             <Button
@@ -222,6 +231,7 @@ export function Topbar({
       <div className="flex min-w-0 items-center justify-end gap-0.5 max-md:col-span-2 max-md:col-start-2 max-md:row-start-1 max-md:flex-wrap max-sm:[&_[data-slot=chrome-button]]:px-1.5 max-[25rem]:col-span-full max-[25rem]:col-start-1 max-[25rem]:row-start-2">
         {/* 画风 / 比例 / 模型：这里只显示；点开进项目设置，模型在那里改 */}
         {!shared && <ProjectSettings onSettings={onSettings} />}
+        {!shared && <CanvasImportDialog key={drama.id} />}
         <Button
           variant="ghost"
           size="sm"

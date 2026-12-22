@@ -1,15 +1,15 @@
 {
   "name": "lemon-cli",
-  "version": "0.7.0",
+  "version": "0.8.2",
   "private": true,
-  "description": "Lemon（lemon）命令行：设备授权登录、画布读写与节点编辑、生成与任务等待、小柠 Agent、运行记录导出",
+  "description": "连镜（video-canvas）命令行：设备授权登录、画布读写与节点编辑、生成与任务等待、小镜 Agent、运行记录导出",
   "keywords": [
     "agent-skill",
     "ai-video",
     "canvas",
     "cli",
     "storyboard",
-    "lemon"
+    "video-canvas"
   ],
   "homepage": "https://github.com/iosoracle/video-canvas/tree/master/cli#readme",
   "bugs": {

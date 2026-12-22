@@ -2,13 +2,20 @@
 import { randomUUID } from "node:crypto";
 import fs from "node:fs";
 
-import { APIError, errorMessage } from "../client.ts";
+import { APIError, errorMessage, isUnsignedInteger, request } from "../client.ts";
 import { boolFlag, intFlag, listFlag, stringFlag } from "./args.ts";
 import { generationBudget, submitGenerationRequest } from "./collaboration-generation.ts";
-import { TERMINAL_TASK_STATUSES, emit, formatElapsed, readJSONFile } from "./shared.ts";
+import {
+  TERMINAL_TASK_STATUSES,
+  baseOf,
+  emit,
+  formatElapsed,
+  readJSONFile,
+  requireToken,
+} from "./shared.ts";
 import { formatTask, waitTaskTerminal } from "./task.ts";
 import type { JSONValue } from "./shared.ts";
-import type { Args, Ctx, FlagValue, Flags, GenerateItem, Task } from "../types.ts";
+import type { Args, Ctx, FlagValue, Flags, GenerateItem, Model, Task } from "../types.ts";
 
 const GENERATE_KINDS = new Set<string>(["image", "video", "audio", "text"]);
 
@@ -149,27 +156,53 @@ function describeRefInput(input: Record<string, unknown>): string {
 function formatSubmittedItems(items: GenerateItem[]): string {
   const lines: string[] = [];
   for (const item of items) {
+    const target = item.node_id ? `节点 ${item.node_id}：` : "";
     if (item.task) {
       lines.push(
-        `+ 节点 ${item.node_id || "-"}：任务 ${item.task.task_ref || item.task.id}（${item.task.status}，冻结 ${item.task.credits} 积分）`,
+        `+ ${target}任务 ${item.task.task_ref || item.task.id}（${item.task.status}，冻结 ${item.task.credits} 积分）`,
       );
     } else if (item.error) {
-      lines.push(`! 节点 ${item.node_id || "-"}：失败 ${item.error.status} ${item.error.message}`);
+      lines.push(`! ${target}失败 ${item.error.status} ${item.error.message}`);
     }
   }
   return lines.length ? lines.join("\n") : "（没有提交任何任务）";
 }
 
-/**
- * 提交一次生成。产物回填由画布负责：任务已经绑在节点上，打开画布时按节点拉取生成记录并落到节点，
- * 与在网页上点生成是同一条链路——CLI 不自己改节点，也就不会和画布里的编辑抢版本。
- */
+/** 模型是否开放了某种生成方式；取不到模型信息时按不支持处理，由服务端用模型默认方式。 */
+async function modelSupportsOp(ctx: Ctx, model: string, op: string): Promise<boolean> {
+  const models =
+    (await request<Model[]>({
+      base: baseOf(ctx),
+      token: requireToken(ctx),
+      path: "/models",
+      query: { kind: "video" },
+      fetchImpl: ctx.fetchImpl,
+    })) || [];
+  return Boolean(models.find((item) => item.key === model)?.capabilities?.ops?.includes(op));
+}
+
+function requiredFiledImages(flags: Flags, kind: string): string[] {
+  const value = flags["require-filed-image"];
+  if (value === undefined) return [];
+  const entries = Array.isArray(value) ? value : [value];
+  const ids = entries.flatMap((entry) =>
+    typeof entry === "string" ? entry.split(",").map((id) => id.trim()) : [""],
+  );
+  if (kind !== "video" || ids.some((id) => !isUnsignedInteger(id))) {
+    throw new APIError(-1, "--require-filed-image 仅支持视频生成，必须填写有效的图片素材 ID", 2);
+  }
+  const unique = [...new Set(ids)];
+  if (unique.length > 20) throw new APIError(-1, "--require-filed-image 最多指定 20 张图片", 2);
+  return unique;
+}
+
+/** 仅绑定画布和节点的任务由服务端回填产物。CLI 不修改节点。 */
 export async function generate(ctx: Ctx, args: Args): Promise<void> {
   const kind = args.positional[0];
   const usage =
     "generate <image|video|audio|text> --model <模型key> " +
     "[--canvas <画布编号> --node <节点id>] [--prompt <提示词>] [--param 名=值]... " +
-    "[--input '<json>'|@文件|-] [--ref-image <素材id>]... " +
+    "[--input '<json>'|@文件|-] [--ref-image <素材id>]... [--require-filed-image <素材id>]... " +
     "[--first-frame <素材id> [--last-frame <素材id>]] [--count 1] [--max-credits N] [--wait] [--timeout 600] [--interval 3]";
   if (!kind || !GENERATE_KINDS.has(kind))
     throw new APIError(
@@ -201,6 +234,15 @@ export async function generate(ctx: Ctx, args: Args): Promise<void> {
     throw new APIError(-1, "--count 大于 1 时必须给 --node：多个任务要绑在同一个节点上", 2);
 
   const body: Record<string, unknown> = { kind, model_id: model, input };
+  const requiredImages = requiredFiledImages(args.flags, kind);
+  if (requiredImages.length) {
+    if (input.op === undefined) {
+      // 默认生成方式要看模型开放了哪些：硬塞不支持的 op 会被服务端按字段错误拒掉，任务根本建不起来
+      const wanted = input.mode === "keyframe" ? "i2v" : "omni";
+      if (await modelSupportsOp(ctx, model, wanted)) input.op = wanted;
+    }
+    body.required_filed_image_ids = requiredImages;
+  }
   if (canvas !== undefined) body.canvas_id = canvas;
   if (node !== undefined) {
     body.node_id = node;
@@ -238,6 +280,7 @@ export async function generate(ctx: Ctx, args: Args): Promise<void> {
     );
   }
 
+  const temporaryNote = "临时任务的生成结果不回填画布。";
   if (!wait) {
     emit(
       ctx,
@@ -245,7 +288,10 @@ export async function generate(ctx: Ctx, args: Args): Promise<void> {
       [
         formatSubmittedItems(items),
         "",
-        "任务已提交；完成后产物由服务端写回节点，不需要打开画布。看进度：task get <id>；要在这里等：加 --wait。",
+        node === undefined
+          ? "任务已提交。" + temporaryNote
+          : "任务已提交，生成成功后产物会自动写回节点，无需打开画布。",
+        "用 vc task get <任务号> 查看进度和结果，或用 vc task wait <任务号> 等待完成。",
       ].join("\n"),
     );
     return;
@@ -268,7 +314,7 @@ export async function generate(ctx: Ctx, args: Args): Promise<void> {
     (task) => TERMINAL_TASK_STATUSES.has(task.status) && task.status !== "succeeded",
   );
   if (!errored && !pending.length && !failed.length) {
-    emit(ctx, data, human);
+    emit(ctx, data, node === undefined ? [human, temporaryNote].join("\n") : human);
     return;
   }
 

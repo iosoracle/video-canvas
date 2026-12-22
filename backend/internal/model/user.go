@@ -29,15 +29,17 @@ type User struct {
 	LastLoginAt     *time.Time `json:"last_login_at"`                                                                                    // 最近一次登录时间
 	TokenVersion    int        `gorm:"not null;default:0" json:"token_version"`                                                          // token 版本：重置密码等操作 +1，使旧 token 失效
 	AvatarKey       string     `gorm:"size:255;not null;default:'';index:idx_users_avatar_key,where:avatar_key <> ''" json:"avatar_key"` // 头像在对象存储中的 key，空串表示没有头像；对外拼成 /files/<key>
-	AvatarStorageID uint64     `gorm:"not null;default:0" json:"avatar_storage_id"`                                                      // 头像所在的存储（storage_configs.id）：/files 反查与删除旧头像用，换默认存储后旧头像仍可访问
+	AvatarStorageID uint64     `gorm:"not null;default:0" json:"avatar_storage_id"`
+	Locale          string     `gorm:"size:16;not null;default:''" json:"locale"` // 界面语言：zh-CN / en-US；空串表示没选过                                                      // 头像所在的存储（storage_configs.id）：/files 反查与删除旧头像用，换默认存储后旧头像仍可访问
 }
 
 func (User) TableName() string { return "users" }
 
-// 登录请求参数
+// LoginUserReq 是登录请求参数。Username 同时接受用户名与邮箱，长度上限必须与注册时的邮箱一致，
+// 否则长邮箱能注册却在这一步被 422 拦掉。
 type LoginUserReq struct {
-	Username string `json:"username" binding:"required,min=3,max=64" label:"用户名"` // 用户名
-	Password string `json:"password" binding:"required,min=6,max=128" label:"密码"` // 明文密码
+	Username string `json:"username" binding:"required,min=3,max=128" label:"用户名或邮箱"` // 用户名或邮箱
+	Password string `json:"password" binding:"required,min=6,max=128" label:"密码"`     // 明文密码
 }
 
 // RegisterUserReq 是 POST /auth/register 的请求参数。
@@ -51,6 +53,18 @@ type RegisterUserReq struct {
 // SendRegisterCodeReq 是 POST /auth/register/code 的请求参数。
 type SendRegisterCodeReq struct {
 	Email string `json:"email" binding:"required,email,max=128" label:"邮箱"` // 接收验证码的邮箱
+}
+
+// SendForgotPasswordCodeReq 是 POST /auth/forgot-password/code 的请求参数。
+type SendForgotPasswordCodeReq struct {
+	Email string `json:"email" binding:"required,email,max=128" label:"邮箱"` // 接收验证码的邮箱
+}
+
+// ResetPasswordByEmailReq 是 POST /auth/forgot-password/reset 的请求参数。
+type ResetPasswordByEmailReq struct {
+	Email    string `json:"email" binding:"required,email,max=128" label:"邮箱"`    // 接收验证码的邮箱
+	Code     string `json:"code" binding:"required,len=6" label:"验证码"`            // 6 位数字验证码
+	Password string `json:"password" binding:"required,min=8,max=128" label:"密码"` // 新密码；统一规则在 service 校验
 }
 
 // AuthConfigView 是 GET /auth/config 的响应。

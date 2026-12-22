@@ -19,7 +19,7 @@ var (
 // docJSON 生成一份带两个素材的合法文档 JSON，nodes 由调用方给出。
 func docJSON(nodes string) string {
 	return `{
-  "format": "video-canvas/canvas",
+  "format": "lemon/canvas",
   "version": 1,
   "exportedAt": "2026-10-24T08:00:00Z",
   "appVersion": "0.4.16",
@@ -47,15 +47,15 @@ func TestParse(t *testing.T) {
 		{"format 写错", `{"format":"other/thing","version":1}`, canvasdoc.ErrInvalid},
 		{"format 不是字符串", `{"format":1,"version":1}`, canvasdoc.ErrInvalid},
 		{"顶层是数组", `[]`, canvasdoc.ErrInvalid},
-		{"顶层是字符串", `"video-canvas/canvas"`, canvasdoc.ErrInvalid},
+		{"顶层是字符串", `"lemon/canvas"`, canvasdoc.ErrInvalid},
 		{"空内容", ``, canvasdoc.ErrInvalid},
 		{"不是 JSON", `not json`, canvasdoc.ErrInvalid},
 		{"JSON 之后还有内容", docJSON(`[]`) + `{}`, canvasdoc.ErrInvalid},
-		{"缺 version", `{"format":"video-canvas/canvas"}`, canvasdoc.ErrInvalid},
-		{"version 为 0", `{"format":"video-canvas/canvas","version":0}`, canvasdoc.ErrInvalid},
+		{"缺 version", `{"format":"lemon/canvas"}`, canvasdoc.ErrInvalid},
+		{"version 为 0", `{"format":"lemon/canvas","version":0}`, canvasdoc.ErrInvalid},
 		{"nodes 里混入字符串", docJSON(`["n1"]`), canvasdoc.ErrInvalid},
-		{"version 高于当前", `{"format":"video-canvas/canvas","version":2}`, canvasdoc.ErrTooNew},
-		{"高版本且正文结构不同", `{"format":"video-canvas/canvas","version":2,"canvas":"换了结构"}`, canvasdoc.ErrTooNew},
+		{"version 高于当前", `{"format":"lemon/canvas","version":2}`, canvasdoc.ErrTooNew},
+		{"高版本且正文结构不同", `{"format":"lemon/canvas","version":2,"canvas":"换了结构"}`, canvasdoc.ErrTooNew},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -95,7 +95,7 @@ func TestParseKeepsNumbers(t *testing.T) {
 }
 
 func TestParseNormalizesNullMaps(t *testing.T) {
-	raw := `{"format":"video-canvas/canvas","version":1,"canvas":{"title":"t","nodes":[],"edges":[]},"assets":null}`
+	raw := `{"format":"lemon/canvas","version":1,"canvas":{"title":"t","nodes":[],"edges":[]},"assets":null}`
 	doc, err := canvasdoc.Parse([]byte(raw))
 	if err != nil {
 		t.Fatal(err)
@@ -103,7 +103,7 @@ func TestParseNormalizesNullMaps(t *testing.T) {
 	if doc.Assets == nil {
 		t.Fatalf("null 应规整成空 map: %v", doc.Assets)
 	}
-	raw = `{"format":"video-canvas/canvas","version":1,"canvas":{"title":"t"}}`
+	raw = `{"format":"lemon/canvas","version":1,"canvas":{"title":"t"}}`
 	doc, err = canvasdoc.Parse([]byte(raw))
 	if err != nil {
 		t.Fatal(err)
@@ -138,7 +138,7 @@ func TestValidate(t *testing.T) {
 		wantErr error
 	}{
 		{"合法文档", docJSON(`[]`), nil},
-		{"空画布且 assets 为空", `{"format":"video-canvas/canvas","version":1,"canvas":{"title":"t","nodes":[],"edges":[]},"assets":{}}`, nil},
+		{"空画布且 assets 为空", `{"format":"lemon/canvas","version":1,"canvas":{"title":"t","nodes":[],"edges":[]},"assets":{}}`, nil},
 		{"节点引用都存在", docJSON(nodeWithData(`{"kind":"image","assetHash":"` + h1 + `"}`)), nil},
 
 		{"assets 键为大写 hex", strings.Replace(docJSON(`[]`), h1, strings.Repeat("A", 64), 1), canvasdoc.ErrInvalid},

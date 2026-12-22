@@ -133,12 +133,12 @@ const EXECUTE_RETRY_MS = 100;
 /** 命名请求的超时：它是锦上添花，不能拖着运行的收尾 */
 const TITLE_TIMEOUT_MS = 20_000;
 /** 命名请求的最大输出：标题很短，留出余量给带思考的模型 */
-const TITLE_MAX_TOKENS = 512;
+const TITLE_MAX_TOKENS = 1024;
 /** 命名只看开头的几条事件：第一轮的用户消息和助手回答都在里面 */
 const TITLE_EVENT_SCAN = 60;
 /** 活动说明请求的超时和最大输出：只是一句话，不能拖着运行的收尾 */
 const ACTIVITY_TIMEOUT_MS = 8_000;
-const ACTIVITY_MAX_TOKENS = 64;
+const ACTIVITY_MAX_TOKENS = 256;
 /** 运行收尾时最多等多久，让还没写完的说明写完；超过就放弃剩下的（前端一直显示动作短语） */
 const ACTIVITY_DRAIN_MS = 10_000;
 
@@ -205,6 +205,7 @@ export interface StartRunRequest {
   collaborationEpoch?: CollaborationEpoch;
   maxSteps?: number;
   pageContext?: unknown;
+  locale?: "zh-CN" | "en-US";
 }
 
 /** 一个正在进行的运行片段 */
@@ -714,7 +715,8 @@ export class AgentEngine {
           headers: { "X-Agent-Purpose": "activity" },
         },
       );
-      if (msg.stopReason === "error" || msg.stopReason === "aborted") return;
+      if (msg.stopReason === "error" || msg.stopReason === "aborted" || msg.stopReason === "length")
+        return;
       const text = parseTitle(msg.content.map((p) => (p.type === "text" ? p.text : "")).join(""));
       if (text) this.#emit(this.#ev(a), "activity.summarized", { group_id: job.groupId, text });
     } catch {
@@ -805,6 +807,7 @@ export class AgentEngine {
         userId: req.userId,
         status: "queued",
         mode,
+        locale: req.locale,
         budgetCredits: req.budgetCredits ?? 0,
         collaborationEpoch: req.collaborationEpoch,
         maxSteps,
@@ -1041,6 +1044,7 @@ export class AgentEngine {
       session_id: sess.id,
       canvas_id: sess.canvasId,
       mode: run.mode,
+      ...(run.locale && { locale: run.locale }),
       model_key: sess.modelKey,
       selection,
       ...(run.budgetCredits ? { budget_credits: run.budgetCredits } : {}),
@@ -1125,7 +1129,8 @@ export class AgentEngine {
         },
       );
       await this.#settleSummaries(a); // 命名也要计费：结算出来有扣费就推一条 run.usage
-      if (msg.stopReason === "error" || msg.stopReason === "aborted") return;
+      if (msg.stopReason === "error" || msg.stopReason === "aborted" || msg.stopReason === "length")
+        return;
       const title = parseTitle(msg.content.map((p) => (p.type === "text" ? p.text : "")).join(""));
       if (title && store.setLlmTitle(sess.userId, sess.id, title))
         this.#push(this.#ev(a), "session.titled", { title });

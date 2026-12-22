@@ -10,6 +10,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
 
+	"lemon/internal/model"
 	"lemon/internal/pkg/errcode"
 	"lemon/internal/pkg/logger"
 	"lemon/internal/service"
@@ -31,6 +32,10 @@ type FileResolver interface {
 func NewFilesHandler(res FileResolver) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		key := strings.TrimPrefix(c.Param("filepath"), "/")
+		if strings.HasPrefix(key, model.CanvasArchiveObjectPrefix) {
+			c.AbortWithStatus(http.StatusNotFound)
+			return
+		}
 		// 带 v 参数是请求缩略图 / 封面：不带就是原文件，行为和以前完全一致
 		var (
 			target *service.FileTarget
@@ -60,7 +65,11 @@ func NewFilesHandler(res FileResolver) gin.HandlerFunc {
 		}
 
 		if target.Local != nil {
-			storage.FileServer(target.Local)(c)
+			key := target.LocalKey
+			if key == "" {
+				key = strings.TrimPrefix(c.Param("filepath"), "/")
+			}
+			storage.ServeFile(target.Local, key)(c)
 			return
 		}
 

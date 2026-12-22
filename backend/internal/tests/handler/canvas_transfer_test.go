@@ -123,7 +123,7 @@ func TestCanvasTransferHandler_ExportSuccess(t *testing.T) {
 	}
 	data := resp["data"].(map[string]any)
 	doc := data["document"].(map[string]any)
-	if doc["format"] != "video-canvas/canvas" {
+	if doc["format"] != "lemon/canvas" {
 		t.Errorf("format 不对：%v", doc["format"])
 	}
 	report, ok := data["report"].(map[string]any)
@@ -237,7 +237,7 @@ func TestCanvasTransferHandler_ImportBodyTooLarge(t *testing.T) {
 	r, tx := newTransferRouter()
 	// 10 MB 上限 + 1 MB 余量 = 11 MB，用一个超长字符串字段撑到略大于它，节省内存只造一份
 	pad := strings.Repeat(" ", int(canvasdoc.DefaultLimits().MaxBytes)+(1<<20)+1024)
-	body := `{"document":{"format":"video-canvas/canvas","pad":"` + pad + `"}}`
+	body := `{"document":{"format":"lemon/canvas","pad":"` + pad + `"}}`
 	status, resp := canvasCall(t, r, http.MethodPost, "/api/v1/canvas/import", body)
 	if status != http.StatusRequestEntityTooLarge || respCode(resp) != errcode.ErrCanvasImportTooLarge.Code {
 		t.Errorf("超大请求体应 413 + 30007：%d %v", status, resp)
@@ -251,7 +251,7 @@ func TestCanvasTransferHandler_ImportBodyTooLarge(t *testing.T) {
 func TestCanvasTransferHandler_ImportDocumentTooLarge(t *testing.T) {
 	r, _ := newTransferRouter()
 	pad := strings.Repeat(" ", int(canvasdoc.DefaultLimits().MaxBytes)+1024)
-	body := `{"document":{"format":"video-canvas/canvas","pad":"` + pad + `"}}`
+	body := `{"document":{"format":"lemon/canvas","pad":"` + pad + `"}}`
 	status, resp := canvasCall(t, r, http.MethodPost, "/api/v1/canvas/import", body)
 	if status != http.StatusRequestEntityTooLarge || respCode(resp) != errcode.ErrCanvasImportTooLarge.Code {
 		t.Errorf("超大文档应 413 + 30007：%d %v", status, resp)

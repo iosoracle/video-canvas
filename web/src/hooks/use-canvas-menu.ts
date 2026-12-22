@@ -36,7 +36,12 @@ import type {
 } from "@/types";
 import { isBlankCanvas } from "@/utils/canvas/blank-canvas";
 import { isGroupNode } from "@/utils/canvas/group";
-import { canLinkFrom, modelKeyForLink, opForLink, partitionLinkable } from "@/utils/canvas/link-rule";
+import {
+  canLinkFrom,
+  modelKeyForLink,
+  opForLink,
+  partitionLinkable,
+} from "@/utils/canvas/link-rule";
 import { takeUploadFile } from "@/utils/canvas/media";
 import { probeFileAspect } from "@/utils/canvas/media-aspect";
 import { topLeftFromAnchor } from "@/utils/canvas/placement";

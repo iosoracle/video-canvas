@@ -1,6 +1,7 @@
 import { type ReactNode } from "react";
 import { User } from "lucide-react";
 import { useNavigate } from "react-router";
+import { useTranslation } from "react-i18next";
 
 import { NavUser } from "@/components/admin-ui/nav-user";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
@@ -17,6 +18,7 @@ import { avatarInitial, displayName } from "@/utils/profile/profile-rules";
  * @param children 「个人中心」下面的额外菜单项，比如首页的「管理后台」
  */
 export function SidebarAccount({ children }: { children?: ReactNode }) {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   /** 管理员标记读登录时存在本机的角色，原因见首页侧栏：刷新后 store/admin 会回到未加载 */
   const isAdmin = useCanEnterAdmin();
@@ -26,17 +28,21 @@ export function SidebarAccount({ children }: { children?: ReactNode }) {
   const name = displayName(me) || tokenUsername;
 
   return (
-    <NavUser
-      name={name ?? "我的账户"}
-      description={isAdmin ? "管理员" : me?.nickname ? `@${me.username}` : undefined}
-      initials={name ? avatarInitial(name) : "我"}
-      avatarSrc={me?.avatarUrl}
-    >
-      <DropdownMenuItem onClick={() => navigate("/profile")}>
-        <User />
-        个人中心
-      </DropdownMenuItem>
-      {children}
-    </NavUser>
+    <>
+      <NavUser
+        name={name ?? t("account.fallbackName")}
+        description={
+          isAdmin ? t("account.adminRole") : me?.nickname ? `@${me.username}` : undefined
+        }
+        initials={name ? avatarInitial(name) : t("account.fallbackInitial")}
+        avatarSrc={me?.avatarUrl}
+      >
+        <DropdownMenuItem onClick={() => navigate("/profile")}>
+          <User />
+          {t("account.profile")}
+        </DropdownMenuItem>
+        {children}
+      </NavUser>
+    </>
   );
 }

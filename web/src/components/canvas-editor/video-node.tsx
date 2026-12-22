@@ -1,4 +1,12 @@
 import { useCallback, useEffect } from "react";
+import { useTranslation } from "react-i18next";
+import {
+  NO_VIDEO_FILING,
+  useVideoFiling,
+  useVideoRefFiling,
+  VideoFiling,
+  type VideoFilingState,
+} from "./video-filing";
 import { ChevronDown } from "lucide-react";
 import { Position, useReactFlow } from "@xyflow/react";
 import { toast } from "sonner";
@@ -76,6 +84,7 @@ import { deriveVideoNodeView } from "@/utils/tasks/node-view";
 
 import { useRegisterNodeActions } from "./node-actions";
 import { useNodeExtensions } from "./extensions";
+import { ImageFilingBadge } from "./image-filing-badge";
 import { NodeFillActions } from "./node-fill-actions";
 import { PROMPT_DIALOG_PANEL_CLASS, PromptEditDialog } from "./prompt-edit-dialog";
 import { NodeOverlays, NodeOverlaysPresence } from "./node-overlays";
@@ -171,6 +180,7 @@ export function TaskPromptPanel({
   width,
   className,
   secondarySubmit,
+  filing = NO_VIDEO_FILING,
 }: {
   vm: TaskNodeModel;
   data: CanvasNodeData;
@@ -181,10 +191,15 @@ export function TaskPromptPanel({
   className?: string;
   /** 发送键旁边的第二种生成（角色卡的「生成（含音色）」） */
   secondarySubmit?: SecondarySubmit;
+  /** 视频参考图的备案检查结果，由节点持有（标题行徽标也要用）；没有就当没开启 */
+  filing?: VideoFilingState;
 }) {
+  const { t } = useTranslation(["canvas", "generation"]);
   const { promptEditing } = useNodeExtensions();
   const canvasId = useCurrentCanvasId();
   const generation = useCanvasGeneration();
+  const filedReferences = data.filedImageRefs ?? [];
+  const refFiling = useVideoRefFiling(vm, filing, filedReferences, kind === "video");
   const meta = NODE_META.get(kind);
   // 连着图片 / 视频 / 音频节点，或手动加过参考素材，就算有参考素材（文本不算）
   const hasRefs =
@@ -198,19 +213,19 @@ export function TaskPromptPanel({
   }, [modelsStatus, reloadModels]);
 
   const modelLabel = vm.offline
-    ? "模型已下线"
+    ? t("generation:taskNode.blocked.offline")
     : modelsStatus === "error"
-      ? "模型加载失败"
+      ? t("generation:taskNode.blocked.modelsFailed")
       : modelsStatus === "ready" && !vm.model
-        ? "暂无可用模型"
+        ? t("generation:taskNode.blocked.noModel")
         : undefined;
 
   const notice = vm.submitError
     ? { tone: "error" as const, text: vm.submitError }
     : vm.offline
-      ? { tone: "error" as const, text: "这个模型已经下线，请换一个模型后再生成" }
+      ? { tone: "error" as const, text: t("generation:taskNode.blocked.offline") }
       : !generation.canGenerate
-        ? { tone: "info" as const, text: "可编辑提示词与参数，发起生成需画布所有者授权" }
+        ? { tone: "info" as const, text: t("mediaNode.noPermission") }
         : null;
 
   const locked = vm.running || vm.submitting;
@@ -288,12 +303,14 @@ export function TaskPromptPanel({
         submitting={vm.submitting}
         onSubmit={() => void vm.submit()}
         secondarySubmit={secondarySubmit}
-        canSubmit={!vm.blockedReason}
-        hint={vm.blockedReason ?? "开始生成"}
+        canSubmit={!vm.blockedReason && !filing.reason}
+        hint={vm.blockedReason ?? filing.reason ?? t("mediaNode.generate")}
         placeholder={
           vm.promptBinding
-            ? `上游「${vm.promptBinding.sourceLabel}」的文字会自动并入，输入 @ 引用素材`
-            : `${meta?.placeholder ?? "写下你想要的内容。"}输入 @ 引用画布里的素材。`
+            ? t("mediaNode.upstreamPrompt", { name: vm.promptBinding.sourceLabel })
+            : t("mediaNode.promptMention", {
+                prompt: meta?.placeholder ?? t("mediaNode.promptFallback"),
+              })
         }
         mention={vm.mention}
         promptMaxLength={vm.caps?.prompt?.max_length}
@@ -320,9 +337,12 @@ export function TaskPromptPanel({
           <>
             {panelProps && params.length > 0 && (
               <Popover>
-                <PopoverTrigger className={cn(PANEL_CHIP_CLASS, "shrink-0")} aria-label="生成参数">
+                <PopoverTrigger
+                  className={cn(PANEL_CHIP_CLASS, "shrink-0")}
+                  aria-label={t("generation:parameterPanel.trigger")}
+                >
                   <span className="min-w-0 truncate">
-                    {paramSummary(vm.caps, vm.params) || "参数"}
+                    {paramSummary(vm.caps, vm.params) || t("generation:parameterPanel.settings")}
                   </span>
                   <ChevronDown className="opacity-50" />
                 </PopoverTrigger>
@@ -365,6 +385,29 @@ export function TaskPromptPanel({
           errors={REF_KEYS.flatMap((ref) => (vm.errors[ref.key] ? [vm.errors[ref.key]] : []))}
           notices={vm.bindings.notices}
           referencePrompt={referencePrompt}
+          humanPicker={
+            kind === "video" && filing.check?.supported
+              ? {
+                  channel: filing.check.channel,
+                  onConfirm: (assets) => {
+                    const asset = assets[0];
+                    if (!asset) return;
+                    if (vm.op !== "omni" && vm.caps?.ops?.includes("omni")) vm.setOp("omni");
+                    vm.addRef(
+                      "images",
+                      asset.id,
+                      {
+                        url: asset.url,
+                        fileName: asset.fileName ?? "真人图片",
+                        mediaType: "image",
+                      },
+                      true,
+                    );
+                  },
+                }
+              : undefined
+          }
+          filingItems={refFiling}
           disabled={locked}
         />
       </NodePromptInput>
@@ -389,9 +432,17 @@ function MediaTaskNode({
   selected?: boolean;
   kind: MediaTaskKind;
 }) {
+  const { t } = useTranslation("canvas");
   const { getNode, updateNodeData } = useReactFlow<CanvasNode>();
   const generation = useTaskGeneration(id, kind);
   const vm = useTaskNode(id, data, kind, generation);
+  // 参考图备案检查：只在选中的视频节点上跑，免得画布上每个视频节点都发请求；
+  // 结果给标题行徽标和下方生成面板共用
+  const filing = useVideoFiling(
+    kind === "video" && selected ? vm.modelKey : undefined,
+    vm.filingImages,
+    data.filedImageRefs ?? [],
+  );
   const meta = NODE_META.get(kind);
   const PlaceholderIcon = meta?.placeholderIcon;
   const KindIcon = meta?.icon;
@@ -491,6 +542,7 @@ function MediaTaskNode({
   }, [id, leaveFramePick, multiSelected, selected]);
 
   const badge = showVersionBadge(data);
+  const frame = nodeFrameSize(aspect);
   // 空节点占位里给「上传」「素材库」，放进去后变成上传素材
   const fillActions = useFillUploadActions();
   const fillable = !!fillActions && canFillNode(data);
@@ -501,6 +553,17 @@ function MediaTaskNode({
         title={data.label}
         onRename={(label) => updateNodeData(id, { label })}
         icon={KindIcon ? <KindIcon /> : undefined}
+        titleSuffix={
+          kind === "image" && view.phase === "done" && data.assetId ? (
+            <ImageFilingBadge
+              nodeId={id}
+              assetId={data.assetId}
+              shortSide={Math.min(frame.width, frame.height)}
+            />
+          ) : kind === "video" && selected ? (
+            <VideoFiling vm={vm} filing={filing} disabled={vm.running || vm.submitting} />
+          ) : undefined
+        }
         status={
           trimEncoding ? (
             <span className="text-status-running font-mono tabular-nums">
@@ -512,7 +575,7 @@ function MediaTaskNode({
         }
         handles={vm.handles}
         canAcceptConnection={canAcceptConnection}
-        width={nodeFrameSize(aspect).width}
+        width={frame.width}
         corner={badge ? <VersionBadge nodeId={id} badge={badge} /> : undefined}
       >
         {trimming && view.phase === "done" ? (
@@ -523,7 +586,7 @@ function MediaTaskNode({
           <NodeVideoBody
             view={view}
             aspect={aspect}
-            placeholder={`选中后输入提示词生成${meta?.label ?? ""}`}
+            placeholder={t(`mediaNode.empty.${kind}`)}
             mediaType={mediaType}
             placeholderIcon={PlaceholderIcon ? <PlaceholderIcon className="size-10" /> : undefined}
             placeholderActions={
@@ -543,7 +606,14 @@ function MediaTaskNode({
         {selected && !dragSelected && !uploading && !uploadFailed && (
           <NodeOverlays key="overlays" id={id} data={data}>
             {(width) => (
-              <TaskPromptPanel vm={vm} data={data} kind={kind} nodeId={id} width={width} />
+              <TaskPromptPanel
+                vm={vm}
+                data={data}
+                kind={kind}
+                nodeId={id}
+                width={width}
+                filing={filing}
+              />
             )}
           </NodeOverlays>
         )}
@@ -558,6 +628,7 @@ function MediaTaskNode({
               nodeId={id}
               width={width}
               className={PROMPT_DIALOG_PANEL_CLASS}
+              filing={filing}
             />
           )}
         </PromptEditDialog>
@@ -576,6 +647,7 @@ const MEDIA_HANDLES: NodeCardHandle[] = [
 
 function SharedMediaTaskNode({ id, data, kind }: MediaNodeProps & { kind: MediaTaskKind }) {
   const meta = NODE_META.get(kind);
+  const { t } = useTranslation("canvas");
   const Icon = meta?.icon;
   const Placeholder = meta?.placeholderIcon;
   const mediaType = data.mediaType ?? kind;
@@ -604,7 +676,7 @@ function SharedMediaTaskNode({ id, data, kind }: MediaNodeProps & { kind: MediaT
         view={view}
         aspect={aspect}
         mediaType={mediaType}
-        placeholder={`暂无${meta?.label ?? "素材"}`}
+        placeholder={t(`mediaNode.sharedEmpty.${kind}`)}
         placeholderIcon={Placeholder ? <Placeholder className="size-10" /> : undefined}
       />
     </NodeCard>

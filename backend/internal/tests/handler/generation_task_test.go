@@ -240,6 +240,12 @@ func (fakeGenTaskAssets) Open(context.Context, uint64, uint64) (*provider.AssetF
 	return nil, provider.ErrAssetNotFound
 }
 
+type fakeGenTaskFiling struct{}
+
+func (fakeGenTaskFiling) StrictFiledAsset(context.Context, uint64, uint64, provider.ChannelSnapshot) (string, string, error) {
+	return "", "supported", nil
+}
+
 // ---------------------------------------------------------------------------
 // 测试装配
 // ---------------------------------------------------------------------------
@@ -289,6 +295,7 @@ func newGenTaskEnv(t *testing.T) *genTaskEnv {
 	}
 	env.svc = service.NewGenerationTaskService(service.GenerationTaskDeps{
 		Repo: env.repo, Registry: env.registry, Executor: fakeGenTaskExecutor{}, Assets: fakeGenTaskAssets{},
+		FiledAssets: fakeGenTaskFiling{},
 		Broadcaster: ws.NopBroadcaster{},
 		Limits:      genTaskLimits{maxActive: 2, initial: 50},
 	},
@@ -306,6 +313,7 @@ func newGenTaskEnv(t *testing.T) *genTaskEnv {
 	r.Use(func(c *gin.Context) { c.Set(middleware.CtxUserIDKey, env.userID); c.Next() })
 	v1 := r.Group("/api/v1")
 	v1.POST("/generation-tasks", h.Create)
+	v1.POST("/generation-tasks/filing-check", h.CheckFiling)
 	v1.GET("/generation-tasks", h.List)
 	v1.GET("/generation-tasks/:id", h.Get)
 	v1.POST("/generation-tasks/:id/cancel", h.Cancel)
@@ -336,6 +344,42 @@ func (e *genTaskEnv) call(t *testing.T, method, path, body string, headers map[s
 func genTaskRespCode(resp map[string]any) int {
 	c, _ := resp["code"].(float64)
 	return int(c)
+}
+
+func TestGenerationTaskCheckFiling(t *testing.T) {
+	const path = "/api/v1/generation-tasks/filing-check"
+	t.Run("按实际渠道返回逐图状态", func(t *testing.T) {
+		env := newGenTaskEnv(t)
+		env.registry.snap.Channel = provider.ChannelSnapshot{Key: "ark", PluginKey: "doubao-video", BaseURL: "https://ark.cn-beijing.volces.com/api/v3"}
+		status, resp := env.call(t, http.MethodPost, path, `{"model_key":"m1","asset_ids":["9007199254740993"]}`, nil)
+		if status != http.StatusOK || responseCode(t, resp) != 0 {
+			t.Fatalf("status=%d resp=%v", status, resp)
+		}
+		data := responseData(t, resp)
+		images, _ := data["images"].([]any)
+		if data["supported"] != true || data["channel"] != "ark" || data["site"] != "cn-beijing" || len(images) != 1 {
+			t.Fatalf("备案预检结果 = %v", data)
+		}
+		image, _ := images[0].(map[string]any)
+		if image["asset_id"] != "9007199254740993" || image["state"] != "unavailable" {
+			t.Fatalf("参考图状态 = %v", image)
+		}
+	})
+	t.Run("缺少模型时返回参数错误", func(t *testing.T) {
+		env := newGenTaskEnv(t)
+		status, resp := env.call(t, http.MethodPost, path, `{"asset_ids":["123"]}`, nil)
+		if status != http.StatusBadRequest || responseCode(t, resp) != errcode.ErrInvalidParams.Code {
+			t.Fatalf("status=%d resp=%v", status, resp)
+		}
+	})
+	t.Run("模型不可用时返回业务错误", func(t *testing.T) {
+		env := newGenTaskEnv(t)
+		env.registry.err = provider.ErrModelUnavailable
+		status, resp := env.call(t, http.MethodPost, path, `{"model_key":"m1"}`, nil)
+		if status != http.StatusBadRequest || responseCode(t, resp) != errcode.ErrModelUnavailable.Code {
+			t.Fatalf("status=%d resp=%v", status, resp)
+		}
+	})
 }
 
 var genTaskValidBody = `{"kind":"video","model_id":"m1","canvas_id":"` + idcodec.Encode(3) + `","node_id":"n1","input":{"prompt":"一只猫"}}`
@@ -594,6 +638,29 @@ func TestGenerationTaskHandler_Get(t *testing.T) {
 	}
 }
 
+func TestGenerationTaskHandler_ListErrorLocale(t *testing.T) {
+	env := newGenTaskEnv(t)
+	tests := []struct {
+		name, query, zh, en string
+	}{
+		{"mode", "?ids=1&status=active", "ids、status=active、node_id + canvas_project_id 必须且只能传一种", "Provide exactly one of ids, status=active, or node_id with canvas_project_id."},
+		{"node pair", "?node_id=voice:c1", "node_id 与 canvas_project_id 必须同时传", "Provide both node_id and canvas_project_id."},
+		{"canvas ID", "?node_id=voice:c1&canvas_project_id=0", "canvas_project_id 格式错误", "canvas_project_id has an invalid format."},
+		{"task IDs", "?ids=1,,2", "ids 格式错误，应为逗号分隔的任务 id", "ids must be a comma-separated list of task IDs."},
+		{"task ID limit", "?ids=" + strings.Repeat("1,", 100) + "1", "ids 最多 100 个", "Provide at most 100 task IDs."},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			for _, locale := range []struct{ header, want string }{{"", tc.zh}, {"en-US", tc.en}} {
+				status, resp := env.call(t, http.MethodGet, "/api/v1/generation-tasks"+tc.query, "", map[string]string{"Accept-Language": locale.header})
+				if status != http.StatusBadRequest || genTaskRespCode(resp) != errcode.ErrInvalidParams.Code || resp["msg"] != locale.want {
+					t.Errorf("Accept-Language %q: status=%d, response=%v, want message %q", locale.header, status, resp, locale.want)
+				}
+			}
+		})
+	}
+}
+
 func TestGenerationTaskHandler_List(t *testing.T) {
 	env := newGenTaskEnv(t)
 	a := env.repo.add(model.GenerationTask{UserID: 1, Status: model.TaskRunning})
@@ -678,6 +745,21 @@ func TestGenerationTaskHandler_List(t *testing.T) {
 	})
 }
 
+func TestGenerationTaskHandler_CancelFinalizingLocale(t *testing.T) {
+	env := newGenTaskEnv(t)
+	task := env.repo.add(model.GenerationTask{UserID: 1, Status: model.TaskFinalizing, Credits: 10})
+	path := "/api/v1/generation-tasks/" + genTaskItoa(task.ID) + "/cancel"
+	for _, tc := range []struct{ locale, message string }{
+		{"zh-CN", "结果已生成，正在保存，无法取消"},
+		{"en-US", "The result has been generated and is being saved. It cannot be canceled."},
+	} {
+		status, resp := env.call(t, http.MethodPost, path, "", map[string]string{"Accept-Language": tc.locale})
+		if status != http.StatusConflict || genTaskRespCode(resp) != errcode.ErrTaskNotCancelable.Code || resp["msg"] != tc.message {
+			t.Errorf("%s: %d %v", tc.locale, status, resp)
+		}
+	}
+}
+
 func TestGenerationTaskHandler_Cancel(t *testing.T) {
 	submittedAt := time.Date(2026, 10, 17, 10, 0, 0, 0, time.UTC)
 	tests := []struct {
@@ -759,4 +841,47 @@ func TestGenerationTaskHandler_Credits(t *testing.T) {
 func genTaskItoa(n uint64) string {
 	b, _ := json.Marshal(n)
 	return string(b)
+}
+
+// filingModelEnv 用同一份依赖按给定的备案探测结果造服务，供 FilingSupportedModels 逐条件验证。
+type unsupportedGenTaskFiling struct{}
+
+func (unsupportedGenTaskFiling) StrictFiledAsset(context.Context, uint64, uint64, provider.ChannelSnapshot) (string, string, error) {
+	return "", provider.FilingChannelUnsupported, nil
+}
+
+func TestGenerationTaskFilingSupportedModels(t *testing.T) {
+	official := provider.ChannelSnapshot{Key: "ark", PluginKey: "doubao-video", BaseURL: "https://ark.cn-beijing.volces.com/api/v3"}
+	tests := []struct {
+		name    string
+		kind    string
+		channel provider.ChannelSnapshot
+		filing  provider.StrictFiledAssetResolver
+		err     error
+		want    bool
+	}{
+		{"官方域名的 doubao-video 视频模型支持", model.KindVideo, official, fakeGenTaskFiling{}, nil, true},
+		{"第三方中转域名不支持", model.KindVideo, provider.ChannelSnapshot{Key: "relay", PluginKey: "doubao-video", BaseURL: "https://relay.example.com/api/v3"}, fakeGenTaskFiling{}, nil, false},
+		{"渠道用 base64 传图时不支持", model.KindVideo, provider.ChannelSnapshot{Key: "ark", PluginKey: "doubao-video", BaseURL: official.BaseURL, Settings: map[string]any{"as": "base64"}}, fakeGenTaskFiling{}, nil, false},
+		{"其他插件不支持", model.KindVideo, provider.ChannelSnapshot{Key: "k", PluginKey: "kling", BaseURL: official.BaseURL}, fakeGenTaskFiling{}, nil, false},
+		{"图片模型不支持", model.KindImage, official, fakeGenTaskFiling{}, nil, false},
+		{"渠道没启用备案时不支持", model.KindVideo, official, unsupportedGenTaskFiling{}, nil, false},
+		{"模型不可用时不支持，不让清单失败", model.KindVideo, official, fakeGenTaskFiling{}, provider.ErrModelUnavailable, false},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			env := newGenTaskEnv(t)
+			env.registry.snap.Model.Kind = tt.kind
+			env.registry.snap.Channel = tt.channel
+			env.registry.err = tt.err
+			svc := service.NewGenerationTaskService(service.GenerationTaskDeps{
+				Repo: env.repo, Registry: env.registry, Executor: fakeGenTaskExecutor{}, Assets: fakeGenTaskAssets{},
+				FiledAssets: tt.filing, Broadcaster: ws.NopBroadcaster{}, Limits: genTaskLimits{maxActive: 2, initial: 50},
+			})
+			got := svc.FilingSupportedModels(context.Background(), 1, []string{"m1"})
+			if got["m1"] != tt.want {
+				t.Fatalf("FilingSupportedModels = %v，期望 m1=%v", got, tt.want)
+			}
+		})
+	}
 }

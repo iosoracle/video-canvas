@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   animate,
   motion,
@@ -7,6 +8,7 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
+import { Link } from "react-router";
 
 import type { SegmentTake } from "@/api/drama/type";
 import { VideoPoster } from "@/components/canvas/media-preview";
@@ -67,6 +69,7 @@ function TakeCard({
   focused,
   chosen,
   onPick,
+  roleAssetsHref,
 }: {
   take: SegmentTake;
   index: number;
@@ -77,7 +80,9 @@ function TakeCard({
   focused: boolean;
   chosen: boolean;
   onPick: () => void;
+  roleAssetsHref?: string;
 }) {
+  const { t } = useTranslation("presets");
   const offset = useTransform(x, (value) => index * step + value);
   const distance = useTransform(offset, (value) =>
     step > 0 ? Math.min(Math.abs(value) / step, 2) : 0,
@@ -121,9 +126,21 @@ function TakeCard({
           className="size-full"
         />
       )}
+      {focused &&
+        take.status === "failed" &&
+        (take.errorCode === "filed_image_unavailable" ||
+          take.errorCode === "portrait_input_restricted") &&
+        roleAssetsHref && (
+          <Link
+            to={roleAssetsHref}
+            className="bg-background text-foreground focus-visible:ring-ring absolute right-2 bottom-2 rounded-md px-2.5 py-1.5 text-xs focus-visible:ring-2"
+          >
+            {t("studio.roleAssets")}
+          </Link>
+        )}
       {chosen && (
         <span className="bg-primary text-primary-foreground pointer-events-none absolute top-2 left-2 rounded-md px-1.5 py-0.5 text-[11px] font-semibold">
-          采用
+          {t("studio.chosen")}
         </span>
       )}
     </motion.div>
@@ -143,13 +160,16 @@ export function TakeCarousel({
   chosenTaskId,
   aspect,
   onChoose,
+  roleAssetsHref,
 }: {
   takes: readonly SegmentTake[];
   chosenTaskId: string;
   /** 宽 / 高 */
   aspect: number;
   onChoose: (taskId: string) => void;
+  roleAssetsHref?: string;
 }) {
+  const { t } = useTranslation("presets");
   const box = useBoxSize();
   const [focus, setFocus] = useState(() => initialTakeIndex(takes, chosenTaskId));
   const focusRef = useRef(focus);
@@ -222,7 +242,7 @@ export function TakeCarousel({
       ref={box.ref}
       role="group"
       aria-roledescription="carousel"
-      aria-label={`版本 ${focus + 1} / ${takes.length}`}
+      aria-label={t("studio.versions", { number: focus + 1, total: takes.length })}
       tabIndex={0}
       onWheel={onWheel}
       onKeyDown={(event) => {
@@ -267,6 +287,7 @@ export function TakeCarousel({
             focused={index === focus}
             chosen={take.taskId === chosenTaskId}
             onPick={() => goTo(index, true)}
+            roleAssetsHref={roleAssetsHref}
           />
         ))}
       {/* 位置点：当前版本是长条，采用的标主色，失败的标红；点一下滑过去 */}
@@ -277,7 +298,7 @@ export function TakeCarousel({
               key={take.taskId}
               type="button"
               tabIndex={-1}
-              aria-label={`第 ${index + 1} 版`}
+              aria-label={t("studio.version", { number: index + 1 })}
               onClick={() => goTo(index, true)}
               className={cn(
                 "h-1.5 rounded-full transition-all duration-200",

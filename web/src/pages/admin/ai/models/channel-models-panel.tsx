@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Box, Plus } from "lucide-react";
 import { useSearchParams } from "react-router";
 
@@ -49,7 +50,7 @@ export type ChannelModelsPanelProps = {
   reloadToken: number;
   /** 模型增删改 / 启停 / 排序后调用，宿主用它刷新左栏的模型数与健康状态 */
   onChanged: () => void;
-  /** 已停用：拉取模型按钮置灰，宿主仍可传但面板不再响应 */
+  /** 点“拉取模型”时调用；拉取弹窗由宿主负责 */
   onPull?: () => void;
   /** 深链：要打开编辑弹窗的模型 key（见 onOpenHandled） */
   openModelKey?: string | null;
@@ -62,7 +63,7 @@ export type ChannelModelsPanelProps = {
 };
 
 /**
- * 渠道下的模型管理（渠道与模型主从页的右栏）：标题与数量、自定义排序 / 新增模型（拉取模型入口已隐藏）、
+ * 渠道下的模型管理（渠道与模型主从页的右栏）：标题与数量、自定义排序 / 拉取模型 / 新增模型、
  * 搜索与能力 / 状态筛选、模型表格、批量栏、模型编辑弹窗与测试弹窗。
  * 列表用后端分页，范围固定在当前渠道；选中的模型与弹窗状态放在面板自己的 state 里，不进 URL。
  * 切换渠道时整块重建，搜索、筛选、页码一并回到初始。
@@ -93,6 +94,7 @@ function PanelBody({
   onOpenHandled,
   newModelToken = 0,
 }: ChannelModelsPanelProps) {
+  const { t } = useTranslation("admin");
   const aliveRef = useAliveRef();
   const catalog = useMemo<ModelCatalog>(
     () => ({ channels, plugins, pluginsStatus }),
@@ -177,16 +179,19 @@ function PanelBody({
   const empty = list.state === "ready" && !list.filtering && list.total === 0;
 
   return (
-    <section className="flex min-h-0 min-w-0 flex-1 flex-col gap-3" aria-label="模型管理">
+    <section
+      className="flex min-h-0 min-w-0 flex-1 flex-col gap-3"
+      aria-label={t("ai.modelManagement")}
+    >
       <div className="flex flex-wrap items-center gap-2">
         <h2 className="text-base font-semibold" data-admin-tour="models" tabIndex={-1}>
-          模型管理
+          {t("ai.modelManagement")}
         </h2>
         <Tag className="tabular-nums">{count}</Tag>
         <div className="ml-auto flex flex-wrap items-center gap-2">
           <Button data-admin-tour="new-model" onClick={ws.startNew}>
             <Plus />
-            新增模型
+            {t("ai.addModel")}
           </Button>
         </div>
       </div>
@@ -196,18 +201,16 @@ function PanelBody({
           <EmptyStateIcon>
             <Box />
           </EmptyStateIcon>
-          <EmptyStateTitle>这个渠道下还没有模型</EmptyStateTitle>
+          <EmptyStateTitle>{t("ai.noModelsInChannel")}</EmptyStateTitle>
           {!channel.secret_set && (
             <EmptyStateDescription>
-              {canWriteChannel
-                ? "未设置 API Key，新增模型前请先设置"
-                : "未设置 API Key，请联系 super_admin 设置"}
+              {canWriteChannel ? t("ai.apiKeyMissing") : t("ai.apiKeyMissingAdmin")}
             </EmptyStateDescription>
           )}
           <EmptyStateActions>
             <Button variant="outline" onClick={ws.startNew}>
               <Plus />
-              新增模型
+              {t("ai.addModel")}
             </Button>
           </EmptyStateActions>
         </EmptyState>

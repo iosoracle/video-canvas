@@ -1,13 +1,10 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowRight, LoaderCircle, LockKeyhole, Mail, ShieldCheck, UserRound } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { register, sendRegisterCode } from "@/api/auth";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { ApiError } from "@/utils/requests/request";
-import { setToken } from "@/utils/storage/token";
 import {
   Dialog,
   DialogContent,
@@ -16,6 +13,10 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { ApiError } from "@/utils/requests/request";
+import { setToken } from "@/utils/storage/token";
 import {
   becameFirstAdmin,
   CODE_COOLDOWN_SECONDS,
@@ -82,6 +83,7 @@ export function RegisterForm({
   /** 注册成功但待审核：弹提示确认后切回登录页 */
   onPendingReview?: () => void;
 }) {
+  const { t } = useTranslation("auth");
   const [values, setValues] = useState<RegisterValues>(EMPTY);
   const [errors, setErrors] = useState<RegisterErrors>({});
   const [formError, setFormError] = useState("");
@@ -119,7 +121,7 @@ export function RegisterForm({
     try {
       await sendRegisterCode({ email: values.email.trim() });
       setRemaining(CODE_COOLDOWN_SECONDS);
-      toast.success("验证码已发送，10 分钟内有效");
+      toast.success(t("register.codeSent"));
     } catch (error) {
       if (error instanceof ApiError) applyHint(error.code);
     } finally {
@@ -145,6 +147,10 @@ export function RegisterForm({
         setPendingOpen(true);
         return;
       }
+      if (result.pending_review) {
+        setPendingOpen(true);
+        return;
+      }
       setToken(result.token, result.expire_at, result.role);
       onSuccess(becameFirstAdmin(result.role));
     } catch (error) {
@@ -163,12 +169,17 @@ export function RegisterForm({
   return (
     <>
       <form className="space-y-3" onSubmit={handleSubmit} noValidate>
-        <Field id="reg-username" label="用户名" icon={UserRound} error={errors.username}>
+        <Field
+          id="reg-username"
+          label={t("register.username")}
+          icon={UserRound}
+          error={errors.username}
+        >
           <Input
             id="reg-username"
             autoComplete="username"
             maxLength={64}
-            placeholder="用户名，3 到 64 个字符"
+            placeholder={t("register.usernamePlaceholder")}
             value={values.username}
             onChange={(event) => set("username", event.target.value)}
             disabled={loading}
@@ -176,12 +187,12 @@ export function RegisterForm({
             className={AUTH_INPUT}
           />
         </Field>
-        <Field id="reg-email" label="邮箱" icon={Mail} error={errors.email}>
+        <Field id="reg-email" label={t("register.email")} icon={Mail} error={errors.email}>
           <Input
             id="reg-email"
             type="email"
             autoComplete="email"
-            placeholder="邮箱"
+            placeholder={t("register.email")}
             value={values.email}
             onChange={(event) => set("email", event.target.value)}
             disabled={loading}
@@ -190,14 +201,14 @@ export function RegisterForm({
           />
         </Field>
         {needCode && (
-          <Field id="reg-code" label="邮箱验证码" icon={ShieldCheck} error={errors.code}>
+          <Field id="reg-code" label={t("register.code")} icon={ShieldCheck} error={errors.code}>
             <div className="flex gap-2">
               <Input
                 id="reg-code"
                 inputMode="numeric"
                 autoComplete="one-time-code"
                 maxLength={6}
-                placeholder="6 位验证码"
+                placeholder={t("register.codePlaceholder")}
                 value={values.code}
                 onChange={(event) => set("code", event.target.value.replace(/\D/g, ""))}
                 disabled={loading}
@@ -216,12 +227,17 @@ export function RegisterForm({
             </div>
           </Field>
         )}
-        <Field id="reg-password" label="密码" icon={LockKeyhole} error={errors.password}>
+        <Field
+          id="reg-password"
+          label={t("register.password")}
+          icon={LockKeyhole}
+          error={errors.password}
+        >
           <PasswordField
             id="reg-password"
             autoComplete="new-password"
             maxLength={128}
-            placeholder="密码，至少 8 位"
+            placeholder={t("register.passwordPlaceholder")}
             value={values.password}
             onChange={(event) => set("password", event.target.value)}
             disabled={loading}
@@ -229,12 +245,17 @@ export function RegisterForm({
             className={AUTH_INPUT}
           />
         </Field>
-        <Field id="reg-confirm" label="确认密码" icon={LockKeyhole} error={errors.confirm}>
+        <Field
+          id="reg-confirm"
+          label={t("register.confirm")}
+          icon={LockKeyhole}
+          error={errors.confirm}
+        >
           <PasswordField
             id="reg-confirm"
             autoComplete="new-password"
             maxLength={128}
-            placeholder="再次输入密码"
+            placeholder={t("register.confirmPlaceholder")}
             value={values.confirm}
             onChange={(event) => set("confirm", event.target.value)}
             disabled={loading}
@@ -252,11 +273,11 @@ export function RegisterForm({
         <Button type="submit" size="lg" disabled={loading} className={AUTH_SUBMIT}>
           {loading ? (
             <>
-              <LoaderCircle className="size-4 animate-spin" /> 注册中...
+              <LoaderCircle className="size-4 animate-spin" /> {t("register.submitting")}
             </>
           ) : (
             <>
-              注册并登录 <ArrowRight className="size-4" />
+              {t("register.submit")} <ArrowRight className="size-4" />
             </>
           )}
         </Button>
@@ -264,11 +285,8 @@ export function RegisterForm({
       <Dialog open={pendingOpen} onOpenChange={setPendingOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>注册成功</DialogTitle>
-            <DialogDescription>
-              账号已创建，当前为待审核状态。请联系管理员在「管理后台 →
-              用户管理」中启用该账号，审核通过后即可登录。
-            </DialogDescription>
+            <DialogTitle>{t("register.pendingTitle")}</DialogTitle>
+            <DialogDescription>{t("register.pendingBody")}</DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button
@@ -277,7 +295,7 @@ export function RegisterForm({
                 onPendingReview?.();
               }}
             >
-              我知道了
+              {t("register.pendingOk")}
             </Button>
           </DialogFooter>
         </DialogContent>

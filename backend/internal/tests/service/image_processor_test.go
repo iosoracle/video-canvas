@@ -14,6 +14,7 @@ import (
 	"lemon/internal/imageproc"
 	"lemon/internal/model"
 	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/i18n"
 	"lemon/internal/repository"
 	"lemon/internal/storage"
 )
@@ -316,6 +317,18 @@ func TestProcessorPresets(t *testing.T) {
 	w := newProcWorld(t)
 	if got := w.svc.Presets(); len(got) != 3 {
 		t.Fatalf("应有 3 个预设，实际 %d", len(got))
+	}
+}
+
+func TestProcessorValidationLocale(t *testing.T) {
+	w := newProcWorld(t)
+	_, err := w.svc.Create(context.Background(), 1, ProcessorCreateInput{Name: "x", Vendor: imageproc.VendorCloudflare, StorageID: 2, Config: imageproc.Config{Domain: "assets.example.com", Width: 5000}})
+	var e *errcode.Error
+	if !errors.As(err, &e) || e.Msg != "缩略图长边需在 16–2000 之间" {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if got := i18n.T(i18n.EnUS, e.Key, e.Msg, e.Params); got != "Thumbnail width must be between 16 and 2000" {
+		t.Errorf("English validation: %q", got)
 	}
 }
 

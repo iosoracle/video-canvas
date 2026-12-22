@@ -17,6 +17,7 @@ import (
 
 	"lemon/internal/model"
 	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/i18n"
 	"lemon/internal/pkg/idcodec"
 	"lemon/internal/pkg/ws"
 	"lemon/internal/provider"
@@ -1068,6 +1069,21 @@ func TestGenerationTaskService_Create_Idempotency(t *testing.T) {
 	})
 }
 
+func TestGenerationTaskStrictFilingDoesNotReplayAnOrdinaryTask(t *testing.T) {
+	env := newTaskSvcEnv(defaultTaskLimits())
+	ctx := context.Background()
+	_, err := createSingle(ctx, env.svc, 1, "shared-key", validCreateReq())
+	assertTaskCode(t, err, 0)
+	strict := validCreateReq()
+	withImages(strict, "12")
+	strict.RequiredFiledImageIDs = []string{"12"}
+	_, err = createSingle(ctx, env.svc, 1, "shared-key", strict)
+	assertTaskCode(t, err, errcode.ErrCanvasConflict.Code)
+	if len(env.repo.tasks) != 1 || env.repo.credits[1].Frozen != 10 {
+		t.Fatal("拒绝严格请求时不应再次创建任务或冻结积分")
+	}
+}
+
 // ---------------------------------------------------------------------------
 // SubmitTest
 // ---------------------------------------------------------------------------
@@ -1194,6 +1210,21 @@ func TestGenerationTaskService_SubmitTest(t *testing.T) {
 // ---------------------------------------------------------------------------
 // 查询 / 对账
 // ---------------------------------------------------------------------------
+
+func TestGenerationTaskService_GetLocalizedFailure(t *testing.T) {
+	env := newTaskSvcEnv(defaultTaskLimits())
+	ctx := i18n.WithLocale(context.Background(), i18n.EnUS)
+	for _, tc := range []struct{ code, stored, want string }{
+		{"timeout", "排队超时，积分已退回", "The queue timed out and your credits were refunded."},
+		{"provider_error", "供应商原文", "供应商原文"},
+	} {
+		task := env.repo.addTask(model.GenerationTask{UserID: 1, Status: model.TaskFailed, ErrorCode: tc.code, ErrorMessage: tc.stored})
+		view, err := env.svc.Get(ctx, 1, task.ID)
+		if err != nil || view.ErrorMessage != tc.want {
+			t.Fatalf("Get = %+v, %v; want %q", view, err, tc.want)
+		}
+	}
+}
 
 func TestGenerationTaskService_Get(t *testing.T) {
 	env := newTaskSvcEnv(defaultTaskLimits())

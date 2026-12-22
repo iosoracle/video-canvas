@@ -15,6 +15,7 @@ import (
 	"lemon/internal/handler"
 	"lemon/internal/model"
 	"lemon/internal/pkg/errcode"
+	"lemon/internal/pkg/i18n"
 	"lemon/internal/pkg/idcodec"
 	"lemon/internal/pkg/logger"
 	"lemon/internal/pkg/response"
@@ -346,7 +347,7 @@ func (h *PlatformHandler) PrepareRun(c *gin.Context) {
 	if c.Request.ContentLength != 0 && !handler.BindJSON(c, &req) {
 		return
 	}
-	out, err := h.svc.PrepareRun(c.Request.Context(), rc, agentsvc.PrepareRequest{Message: req.Message, MaxSteps: req.MaxSteps})
+	out, err := h.svc.PrepareRun(c.Request.Context(), rc, agentsvc.PrepareRequest{Message: req.Message, MaxSteps: req.MaxSteps, Locale: i18n.FromRequest(c.Request)})
 	if err != nil {
 		response.Fail(c, err)
 		return

@@ -32,6 +32,8 @@ agent_created: true
 
 ```bash
 vc --version          # 需要 Node 22.18+；没有这个命令就先装（见下）
+vc status --json      # 先核对站点、登录状态和可用积分
+vc doctor --json      # 排查连接或本机依赖时查看 data.ok 和 data.items
 vc whoami             # 令牌是否有效，失效会立刻报错
 vc credits            # 余额 / 冻结 / 可用：花钱之前先看
 ```
@@ -89,6 +91,8 @@ vc credits                                     # 余额 / 冻结 / 可用
 
 用户提到的模型不在清单里，就如实说「当前站点没有这个模型」，并给出 `model list` 里的候选。
 
+检查画幅、时长、音轨时用 `vc canvas media inspect <画布> <节点> --json`，先对照返回的 `assetId`。已知素材编号可直接用 `--asset ID`。封面不算视频流，探测结果不能保证完整解码。
+
 **本地文件先上传再引用**：`generate` 的 `--ref-*` 只认纯数字素材 id，不认本地路径。手里有图片 / 视频 / 音频文件时先传：
 
 ```bash
@@ -110,6 +114,23 @@ vc generate image --model <模型key> --prompt "<提示词>" \
 - `--param` 只能填 `model show` 列出的名字；值先按 JSON 解释（`5` → 数字，`true` → 布尔），解不出按字符串。
 - `--count N` 一次多个结果，都绑同一个节点（需要 `--node`）；`--wait` 时这些任务共用一个总超时。
 - `--ref-image` / `--ref-video` / `--ref-audio` 给素材 id（纯数字），可给多次。
+
+**Seedance 虚拟人像备案**。用 `targets` 查询可选渠道和已有真人编号。先 `preview` 查看逐图结果，用户确认后用相同选图、归属和渠道参数 `submit`。单图用 `--asset-id`，多图用 `--asset-ids` 或重复的 `--image ID=名称`，每批最多 20 张。`--new-human` 创建一个真人，`--human-id` 复用一个真人，`--image` 对每张图单独创建真人。
+
+```bash
+vc asset filing check --asset-id 123 --model MODEL --json
+vc asset filing preview --asset-ids 123,124 --model MODEL --new-human 林夏 --json
+vc asset filing submit --asset-ids 123,124 --model MODEL --new-human 林夏 --request-key project-linxia-v1 --json
+vc asset filing list --source library --status unfiled --model MODEL --json
+vc asset filing list --source records --status filed --json
+vc asset filing batches --status attention --json
+vc asset filing status BATCH_ID --wait --timeout 600 --json
+vc generate video --model MODEL --ref-image 123 --require-filed-image 123 --prompt '林夏走入街道' --json
+```
+
+重复提交时复用原 `--request-key` 和同一载荷。可同时传入 `--model` 和预检返回的唯一 `--channel` 固定目标。`list` 按所选来源分页，`next_cursor` 非空时即使本页无匹配项也可继续翻页。对画布独有或刚上传的图片，直接用素材 ID `check`。`status --wait` 返回后逐项检查 `state`。`retry` 重排可重试的失败，`refresh` 恢复待确认项的查询，`pause` 和 `resume` 管理待发送项，`export` 导出异常项。
+
+`--require-filed-image` 可重复填写，素材 ID 必须出现在这次实际使用的图片中。所选渠道备案可用后才能严格生成。未指定生成方式时，严格生成默认使用全能参考 `omni`，锁帧请求使用 `i2v`。
 
 **首帧 / 尾帧用专用参数**：只给 `--ref-image` 时走的是「参考生成」——图片影响风格与内容，但不锁首帧。
 要锁帧用 `--first-frame` / `--last-frame`（内部就是 keyframe 模式，第一张为首帧、第二张为尾帧）：
@@ -134,7 +155,9 @@ vc generate video --model <模型> --prompt "..." --canvas <画布> --node <节�
 
 - 复杂参数用 `--input '<json>'`、`--input @file.json` 或 `--input -`（读标准输入）。
 
-**产物由服务端写回节点**：任务进入终态后，服务端把产物写进节点并推 `canvas.patch`，
+**临时任务不回填画布**。省略 `--canvas` 和 `--node` 时，用 `vc task get <任务号>` 查看结果，或用 `vc task wait <任务号>` 等待完成。
+
+**同时指定 `--canvas` 和 `--node` 时**，生成成功后服务端把产物写进节点并推 `canvas.patch`，
 已打开的编辑器直接合并。所以提交成功后节点会自己长出结果，**不需要**也用不着 `canvas node set`
 去改 `src` / `assetId` / `outputs`（CLI 也不提供这些字段）。刚提交完节点还是空的，是任务还没跑完，
 用 `task get` 看状态，**不要重投**——重投会再冻结一次积分。
@@ -156,6 +179,8 @@ vc canvas node add <画布编号> --kind script --label "旁白" --text "第一�
 vc canvas node set <画布编号> <节点id> --label "新标题"
 vc canvas node rm <画布编号> <节点id>          # 连带清理连线、分镜挂接、成片顺序
 ```
+
+协作画布的 `canvas node add` 省略 `--at` 时，新节点放在顶层内容右侧，和已有组框或节点相隔 120。空画布从原点开始。需要精确落位时传 `--at x,y`。个人画布仍由服务端安排。
 
 同样**必须由人在终端确认**，没有 `--yes`、不能与 `--json` 同用。能建的种类只有 `script` / `image` /
 `video` / `audio`；角色卡、分镜表、成片、导演台要填内嵌结构，回网页建。

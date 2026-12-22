@@ -81,10 +81,11 @@ type AssetService struct {
 	cfg    config.Storage
 	now    func() time.Time
 
-	redirects            redirectCache        // /files 跳转的签名结果缓存
-	intents              UploadIntentRepo     // 浏览器直传的上传意图；没有开启直传能力时为 nil
-	variants             AssetVariantResolver // 缩略图 / 封面的处理服务解析；没有配置时变体一律回退
-	avatars              AvatarLocator        // 头像反查（头像不在 assets 表里）；为 nil 时 /files/avatars/... 一律 404
+	redirects            redirectCache         // /files 跳转的签名结果缓存
+	intents              UploadIntentRepo      // 浏览器直传的上传意图；没有开启直传能力时为 nil
+	variants             AssetVariantResolver  // 缩略图 / 封面的处理服务解析；没有配置时变体一律回退
+	variantScheduler     AssetVariantScheduler // 素材入库后的异步变体预生成；没有队列时不预生成
+	avatars              AvatarLocator         // 头像反查（头像不在 assets 表里）；为 nil 时 /files/avatars/... 一律 404
 	canvasReferences     *repository.CanvasCollaborationRepository
 	assetReferences      AssetReferenceRepo
 	dramaAssetReferences DramaAssetReferenceRepo
@@ -152,6 +153,36 @@ type UploadInput struct {
 	Body     io.Reader // 文件内容；类型以内容嗅探为准，不信任客户端的 Content-Type
 }
 
+// StoreArchive stores a generated archive in the default asset store without creating an asset row.
+func (s *AssetService) StoreArchive(ctx context.Context, key string, body io.Reader, size int64) (uint64, string, error) {
+	h, err := s.stores.Default(ctx)
+	if err != nil {
+		return 0, "", err
+	}
+	if err := h.Storage.Put(ctx, key, body, size, "application/zip"); err != nil {
+		return 0, "", err
+	}
+	return h.ID, key, nil
+}
+
+// OpenStored opens an object using the storage recorded by its durable job.
+func (s *AssetService) OpenStored(ctx context.Context, storageID uint64, key string) (io.ReadCloser, error) {
+	h, err := s.stores.Get(ctx, storageID)
+	if err != nil {
+		return nil, err
+	}
+	return h.Storage.Open(ctx, key)
+}
+
+// DeleteStored 删除指定存储中的过期归档文件。
+func (s *AssetService) DeleteStored(ctx context.Context, storageID uint64, key string) error {
+	h, err := s.stores.Get(ctx, storageID)
+	if err != nil {
+		return err
+	}
+	return h.Storage.Delete(ctx, key)
+}
+
 // MaxUpload 返回单个上传文件的大小上限（供 handler 设置请求体上限）。
 func (s *AssetService) MaxUpload() int64 {
 	if s.cfg.MaxUpload > 0 {
@@ -165,7 +196,7 @@ func (s *AssetService) MaxUpload() int64 {
 func (s *AssetService) Upload(ctx context.Context, userID uint64, in UploadInput) (*model.AssetView, error) {
 	// 1. 基本校验：必须有内容；声明的大小已超限就不必再读
 	if in.Body == nil {
-		return nil, errcode.ErrAssetInvalid.WithMsg("请选择要上传的文件")
+		return nil, errcode.ErrAssetInvalid.WithText("errors.asset.chooseFile", "请选择要上传的文件", nil)
 	}
 	max := s.MaxUpload()
 	if in.Size > max {
@@ -186,7 +217,7 @@ func (s *AssetService) Upload(ctx context.Context, userID uint64, in UploadInput
 		if errors.As(err, &re) {
 			// 读取请求体失败几乎都是客户端中断 / 网络问题，按参数错误返回而不是 500
 			logger.Warn("读取上传内容失败", zap.Uint64("user_id", userID), zap.Error(re.err))
-			return nil, errcode.ErrAssetInvalid.WithMsg("上传中断或读取文件失败，请重试")
+			return nil, errcode.ErrAssetInvalid.WithText("errors.asset.uploadInterrupted", "上传中断或读取文件失败，请重试", nil)
 		}
 		return nil, err
 	}
@@ -466,7 +497,7 @@ func (s *AssetService) ingest(ctx context.Context, p assetIngest) (*model.Asset,
 		_ = os.Remove(f.Name())
 	}()
 	if n == 0 {
-		return nil, "", errcode.ErrAssetInvalid.WithMsg("文件内容为空")
+		return nil, "", errcode.ErrAssetInvalid.WithText("errors.asset.empty", "文件内容为空", nil)
 	}
 
 	// 2. 对整个临时文件计算 SHA-256：导入导出按内容哈希复用已有文件。用 SectionReader 走 ReadAt，
@@ -485,7 +516,7 @@ func (s *AssetService) ingest(ctx context.Context, p assetIngest) (*model.Asset,
 		// 用户上传的 .txt / .md：整份读出来按文本判断（上限 20 万字节，不会占多少内存）
 		if _, isDoc := documentMimeOfName(p.FileName); isDoc {
 			if n > maxDocumentBytes {
-				return nil, "", errcode.ErrAssetInvalid.WithMsg(msgDocumentTooLarge)
+				return nil, "", errcode.ErrAssetInvalid.WithText("errors.asset.documentTooLarge", msgDocumentTooLarge, nil)
 			}
 			whole := make([]byte, n)
 			if _, err := f.ReadAt(whole, 0); err != nil && !errors.Is(err, io.EOF) {
@@ -501,7 +532,7 @@ func (s *AssetService) ingest(ctx context.Context, p assetIngest) (*model.Asset,
 		}
 	}
 	if !ok {
-		return nil, "", errcode.ErrAssetInvalid.WithMsg("不支持的文件类型，仅支持常见的图片、视频、音频格式，以及 .txt、.md 文本")
+		return nil, "", errcode.ErrAssetInvalid.WithText("errors.asset.typeUnsupported", "不支持的文件类型，仅支持常见的图片、视频、音频格式，以及 .txt、.md 文本", nil)
 	}
 
 	// 4. 确定种类：以内容为准；生成产物若与期望种类冲突则拒绝。
@@ -509,7 +540,7 @@ func (s *AssetService) ingest(ctx context.Context, p assetIngest) (*model.Asset,
 	kind := assetKindOfMime(mime)
 	if p.Kind != "" && p.Kind != kind {
 		if (p.Kind == "image") != (kind == "image") {
-			return nil, "", errcode.ErrAssetInvalid.WithMsg(fmt.Sprintf("产物类型 %s 与期望的 %s 不一致", mime, p.Kind))
+			return nil, "", errcode.ErrAssetInvalid.WithText("errors.asset.typeMismatch", "产物类型 {{actual}} 与期望的 {{expected}} 不一致", map[string]any{"actual": mime, "expected": p.Kind})
 		}
 		kind = p.Kind
 	}
@@ -571,6 +602,7 @@ func (s *AssetService) storeIngestedAsset(ctx context.Context, store storage.Sto
 		s.cleanup(ctx, store, key)
 		return nil, "", fmt.Errorf("保存素材记录失败: %w", err)
 	}
+	s.ScheduleVariants(ctx, asset)
 	url := s.fileURL(key)
 	return asset, url, nil
 }
@@ -643,7 +675,7 @@ func (a *assetSrcReader) Read(p []byte) (int, error) {
 
 // assetTooLarge 构造带上限提示的 413 错误。
 func assetTooLarge(max int64) *errcode.Error {
-	return errcode.ErrAssetTooLarge.WithMsg(fmt.Sprintf("素材超过大小限制（最大 %d MB）", (max+(1<<20)-1)>>20))
+	return errcode.ErrAssetTooLarge.WithText("errors.asset.maxSize", "素材超过大小限制（最大 {{max}} MB）", map[string]any{"max": (max + (1 << 20) - 1) >> 20})
 }
 
 // newAssetUUID 生成 UUID v4 格式的随机串，用作对象 key 的文件名，保证不可猜测。
@@ -698,6 +730,7 @@ func sanitizeAssetFileName(name string) string {
 // FileTarget 是 /files/<key> 的处理结果：本地存储由后端直接提供文件，对象存储跳转到签名 / 公开地址。
 type FileTarget struct {
 	Local       *storage.LocalStorage // 非空：由后端直接提供文件
+	LocalKey    string                // 本地存储实际提供的 key；空值表示使用请求 URL 中的 key
 	RedirectURL string                // 非空：302 跳转目标
 	MaxAge      time.Duration         // 允许浏览器缓存这次跳转的时长
 	Inline      io.ReadCloser         // 非空：直接内联返回这些字节（本地生成的视频封面）
@@ -763,7 +796,7 @@ func (s *AssetService) lookupAvatar(ctx context.Context, key string) (*model.Ass
 func (s *AssetService) targetOf(ctx context.Context, h *storage.Handle, key string, a *model.Asset) (*FileTarget, error) {
 	// 1. 本地磁盘：后端直接提供（支持 Range，视频可拖动）
 	if ls, ok := h.Storage.(*storage.LocalStorage); ok {
-		return &FileTarget{Local: ls}, nil
+		return &FileTarget{Local: ls, LocalKey: key}, nil
 	}
 
 	// 2. 对象存储：跳转到签名（或公开）地址。同一个文件在 ttl/2 内复用同一个地址，

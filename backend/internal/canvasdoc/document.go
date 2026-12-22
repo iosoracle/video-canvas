@@ -15,7 +15,7 @@ import (
 
 const (
 	// Format 是画布导出文件的固定标识，导入时第一项校验。
-	Format = "video-canvas/canvas"
+	Format = "lemon/canvas"
 	// CurrentVersion 是当前支持的文件格式版本。
 	CurrentVersion = 1
 )

@@ -1,4 +1,5 @@
 import type { FormEvent } from "react";
+import { useTranslation } from "react-i18next";
 import { ArrowRight, LoaderCircle, LockKeyhole, UserRound } from "lucide-react";
 
 import type { AuthConfig } from "@/api/auth";
@@ -8,11 +9,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
+import { ForgotForm } from "./forgot-form";
 import { PasswordField } from "./password-field";
 import { RegisterForm } from "./register-form";
 
-/** 卡片里的两种表单 */
-export type AuthMode = "login" | "register";
+/** 卡片里的三种表单：登录、注册、找回密码 */
+export type AuthMode = "login" | "register" | "forgot";
 
 /** 卡片里的胶囊输入框：半透明底 + 细描边，左侧留出图标的位置 */
 export const AUTH_INPUT =
@@ -65,18 +67,19 @@ export function AuthPanel({
   onRegistered: (firstUser: boolean) => void;
   onPendingReview?: () => void;
 }) {
+  const { t } = useTranslation("auth");
   return (
     <>
-      {registerOpen && (
+      {registerOpen && mode !== "forgot" && (
         <Segmented<AuthMode>
           variant="chrome"
-          label="登录或注册"
+          label={t("login.modeLabel")}
           value={mode}
           onChange={onModeChange}
           className="mt-4 flex w-full *:flex-1"
           options={[
-            { value: "login", label: "登录" },
-            { value: "register", label: "注册" },
+            { value: "login", label: t("login.modeLogin") },
+            { value: "register", label: t("login.modeRegister") },
           ]}
         />
       )}
@@ -85,13 +88,13 @@ export function AuthPanel({
         <>
           {registerClosedHint && (
             <Notice tone="warning" className="mt-4">
-              暂未开放注册
+              {t("login.registerClosed")}
             </Notice>
           )}
           <form className="mt-4 space-y-3" onSubmit={onSubmit}>
             <div className="relative">
               <Label htmlFor="username" className="sr-only">
-                用户名
+                {t("login.username")}
               </Label>
               <UserRound className={AUTH_ICON} />
               <Input
@@ -101,7 +104,7 @@ export function AuthPanel({
                 required
                 minLength={3}
                 maxLength={64}
-                placeholder="用户名"
+                placeholder={t("login.username")}
                 value={username}
                 onChange={(event) => onUsernameChange(event.target.value)}
                 disabled={loading}
@@ -110,7 +113,7 @@ export function AuthPanel({
             </div>
             <div className="relative">
               <Label htmlFor="password" className="sr-only">
-                密码
+                {t("login.password")}
               </Label>
               <LockKeyhole className={AUTH_ICON} />
               <PasswordField
@@ -120,7 +123,7 @@ export function AuthPanel({
                 required
                 minLength={6}
                 maxLength={128}
-                placeholder="密码"
+                placeholder={t("login.password")}
                 value={password}
                 onChange={(event) => onPasswordChange(event.target.value)}
                 disabled={loading}
@@ -137,16 +140,26 @@ export function AuthPanel({
             <Button type="submit" size="lg" disabled={loading} className={AUTH_SUBMIT}>
               {loading ? (
                 <>
-                  <LoaderCircle className="size-4 animate-spin" /> 登录中...
+                  <LoaderCircle className="size-4 animate-spin" /> {t("login.submitting")}
                 </>
               ) : (
                 <>
-                  登录 <ArrowRight className="size-4" />
+                  {t("login.submit")} <ArrowRight className="size-4" />
                 </>
               )}
             </Button>
+
+            <button
+              type="button"
+              onClick={() => onModeChange("forgot")}
+              className="text-on-stage-muted hover:text-on-stage mx-auto block text-sm"
+            >
+              {t("login.forgot")}
+            </button>
           </form>
         </>
+      ) : mode === "forgot" ? (
+        <ForgotForm onDone={() => onModeChange("login")} />
       ) : (
         <div className="mt-4">
           <RegisterForm

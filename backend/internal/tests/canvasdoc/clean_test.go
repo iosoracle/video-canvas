@@ -43,7 +43,7 @@ func TestCheckDocumentClean_RejectsSmuggledFields(t *testing.T) {
 			if tc.edge != "" {
 				edges = "[" + tc.edge + "]"
 			}
-			raw := `{"format":"video-canvas/canvas","version":1,"canvas":{"title":"t","nodes":[` + tc.node + `],"edges":` + edges + `}}`
+			raw := `{"format":"lemon/canvas","version":1,"canvas":{"title":"t","nodes":[` + tc.node + `],"edges":` + edges + `}}`
 			doc := mustParseDoc(t, raw)
 			err := canvasdoc.CheckDocumentClean(doc)
 			if !errors.Is(err, canvasdoc.ErrInvalid) {
@@ -58,7 +58,7 @@ func TestCheckDocumentClean_RejectsSmuggledFields(t *testing.T) {
 
 // url 只是访问地址、不是原环境身份引用，且 Restore 会重建它出现的已知位置，所以扫描放过它。
 func TestCheckDocumentClean_IgnoresURL(t *testing.T) {
-	raw := `{"format":"video-canvas/canvas","version":1,"canvas":{"title":"t","nodes":[
+	raw := `{"format":"lemon/canvas","version":1,"canvas":{"title":"t","nodes":[
 		{"id":"n1","type":"canvas","data":{"x-extra":{"url":"https://example.com/a.png"}}}],"edges":[]}}`
 	if err := canvasdoc.CheckDocumentClean(mustParseDoc(t, raw)); err != nil {
 		t.Fatalf("url 不应被拒绝: %v", err)

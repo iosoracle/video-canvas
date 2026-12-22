@@ -41,6 +41,13 @@ const MODELS = [
       params: { duration: { type: "number", min: 1, max: 10, label: "时长" } },
     },
   },
+  {
+    key: "seedance-video",
+    kind: "video",
+    label: "Seedance 视频",
+    hint: "",
+    capabilities: { ops: ["text2video", "omni", "i2v"], params: {} },
+  },
 ];
 
 interface FakeSite {
@@ -84,6 +91,32 @@ async function fakeSite(): Promise<FakeSite> {
     }
     if (req.method === "GET" && p === "/api/v1/credits") {
       return send(res, { code: 0, data: { balance: 120, frozen: 20, available: 100 } });
+    }
+    if (req.method === "POST" && p === "/api/v1/generation-tasks/filing-check") {
+      const body = await readBody(req);
+      state.posts.push(body);
+      return send(res, {
+        code: 0,
+        data: {
+          supported: true,
+          channel: "ark-test",
+          images: [{ asset_id: "102", state: "missing" }],
+        },
+      });
+    }
+    if (p === "/api/v1/virtual-human-filings/batches" && req.method === "POST") {
+      state.posts.push(await readBody(req));
+      return send(
+        res,
+        { code: 0, data: { id: "abc", items: [{ asset_id: "102", state: "queued" }] } },
+        202,
+      );
+    }
+    if (p === "/api/v1/virtual-human-filings/batches/abc" && req.method === "GET") {
+      return send(res, {
+        code: 0,
+        data: { id: "abc", items: [{ asset_id: "102", state: "active" }] },
+      });
     }
     if (req.method === "POST" && p === "/api/v1/generation-tasks") {
       const body = await readBody(req);
@@ -358,7 +391,7 @@ test("model list：按种类过滤并打印表头", async () => {
     assert.equal(body.ok, true);
     assert.deepEqual(
       body.data.map((m) => m.key),
-      ["agnes-video"],
+      ["agnes-video", "seedance-video"],
     );
   } finally {
     await site.close();
@@ -389,6 +422,139 @@ test("credits：三行数值一眼看清", async () => {
     const { code, stdout } = await run(["credits"], env);
     assert.equal(code, 0);
     assert.match(stdout, /余额 120\s+冻结 20\s+可用 100/);
+  } finally {
+    await site.close();
+  }
+});
+
+test("generate video：严格备案图作为提交约束保留精确素材 ID，模型支持 omni 时默认走 omni", async () => {
+  const site = await fakeSite();
+  try {
+    const env = { XDG_CONFIG_HOME: tempConfig(site.base) };
+    const result = await run(
+      [
+        "generate",
+        "video",
+        "--model",
+        "seedance-video",
+        "--prompt",
+        "测试",
+        "--ref-image",
+        "9007199254740993,102",
+        "--require-filed-image",
+        "9007199254740993",
+        "--require-filed-image",
+        "102",
+        "--json",
+      ],
+      env,
+    );
+    assert.equal(result.code, 0, result.stdout + result.stderr);
+    assert.deepEqual(site.posts[0]?.required_filed_image_ids, ["9007199254740993", "102"]);
+    assert.equal((site.posts[0]?.input as { op?: string })?.op, "omni");
+  } finally {
+    await site.close();
+  }
+});
+
+test("generate video：严格备案时模型不支持 omni 就不强塞 op，交给服务端默认", async () => {
+  const site = await fakeSite();
+  try {
+    const env = { XDG_CONFIG_HOME: tempConfig(site.base) };
+    const result = await run(
+      [
+        "generate",
+        "video",
+        "--model",
+        "agnes-video",
+        "--prompt",
+        "测试",
+        "--ref-image",
+        "102",
+        "--require-filed-image",
+        "102",
+        "--json",
+      ],
+      env,
+    );
+    assert.equal(result.code, 0, result.stdout + result.stderr);
+    assert.deepEqual(site.posts[0]?.required_filed_image_ids, ["102"]);
+    assert.equal((site.posts[0]?.input as { op?: string })?.op, undefined);
+  } finally {
+    await site.close();
+  }
+});
+
+test("generate video：拒绝空白、越界和超量的严格备案参数，不提交任务", async () => {
+  const site = await fakeSite();
+  try {
+    const env = { XDG_CONFIG_HOME: tempConfig(site.base) };
+    for (const invalid of [
+      "",
+      " , ",
+      "101,",
+      "18446744073709551616",
+      Array.from({ length: 21 }, (_, index) => index + 1).join(","),
+    ]) {
+      const result = await run(
+        [
+          "generate",
+          "video",
+          "--model",
+          "agnes-video",
+          "--prompt",
+          "测试",
+          "--require-filed-image",
+          invalid,
+          "--json",
+        ],
+        env,
+      );
+      assert.equal(result.code, 2, result.stdout + result.stderr);
+    }
+    assert.deepEqual(site.posts, []);
+  } finally {
+    await site.close();
+  }
+});
+
+test("asset filing：使用模型预检渠道提交并按批次恢复查询", async () => {
+  const site = await fakeSite();
+  try {
+    const env = { XDG_CONFIG_HOME: tempConfig(site.base) };
+    const submit = await run(
+      [
+        "asset",
+        "filing",
+        "submit",
+        "--asset-id",
+        "102",
+        "--model",
+        "seedance",
+        "--new-human",
+        "测试角色",
+        "--request-key",
+        "portrait-102",
+        "--json",
+      ],
+      env,
+    );
+    assert.equal(submit.code, 0, submit.stderr);
+    assert.equal(JSON.parse(submit.stdout).data.id, "abc");
+    assert.deepEqual(site.posts, [
+      { model_key: "seedance", asset_ids: ["102"] },
+      {
+        mode: "new",
+        name: "测试角色",
+        channels: ["ark-test"],
+        model_key: "seedance",
+        request_key: "portrait-102",
+        items: [{ asset_id: 102 }],
+      },
+    ]);
+    const status = await run(["asset", "filing", "status", "abc", "--wait", "--json"], env);
+    assert.equal(status.code, 0, status.stderr);
+    assert.equal(JSON.parse(status.stdout).data.items[0].state, "active");
   } finally {
     await site.close();
   }
@@ -435,9 +601,54 @@ test("generate：prompt / param / 参考素材合成 input，count 落成 node_i
     assert.ok(site.headers[0]?.idempotency, "必须带 Idempotency-Key");
     assert.match(stdout, /任务 t500/);
     assert.match(stdout, /冻结 5 积分/);
+    assert.match(stdout, /写回节点/);
+    assert.doesNotMatch(stdout, /临时任务/);
+    assert.match(stdout, /vc task get/);
+    assert.match(stdout, /vc task wait/);
   } finally {
     await site.close();
   }
+});
+
+test("generate：未绑定画布时说明临时任务不回填，保留查询方式", async (t) => {
+  const site = await fakeSite();
+  t.after(() => site.close());
+  const env = { XDG_CONFIG_HOME: tempConfig(site.base) };
+  const { code, stdout, stderr } = await run(
+    ["generate", "image", "--model", "agnes-image", "--prompt", "海边日出"],
+    env,
+  );
+  assert.equal(code, 0, stderr);
+  assert.match(stdout, /任务 t500/);
+  assert.match(stdout, /临时任务.*不回填画布/);
+  assert.doesNotMatch(stdout, /写回节点|节点 -/);
+  assert.match(stdout, /vc task get/);
+  assert.match(stdout, /vc task wait/);
+});
+
+test("generate --json：临时任务和节点任务都只输出一行结构化结果", async (t) => {
+  const site = await fakeSite();
+  t.after(() => site.close());
+  const env = { XDG_CONFIG_HOME: tempConfig(site.base) };
+  for (const target of [[], ["--canvas", "c1", "--node", "n1"]]) {
+    const { code, stdout, stderr } = await run(
+      ["generate", "image", "--model", "agnes-image", "--prompt", "海边日出", ...target, "--json"],
+      env,
+    );
+    assert.equal(code, 0, stderr);
+    assert.equal(stdout.trim().split("\n").length, 1);
+    const { ok, data } = JSON.parse(stdout);
+    assert.equal(ok, true);
+    assert.equal(data.items[0].node_id, target.length ? "n1" : "");
+    assert.equal(data.tasks[0].task_ref, "t500");
+    assert.equal(data.idempotency_key, site.headers.at(-1)?.idempotency);
+  }
+});
+
+test("--help 说明生成任务何时回填画布", async () => {
+  const { stdout } = await run(["--help"], { XDG_CONFIG_HOME: tempConfig("http://127.0.0.1:1") });
+  assert.match(stdout, /--canvas.*--node.*写回节点/);
+  assert.match(stdout, /临时任务.*不回填画布/);
 });
 
 test("generate：参数不足与半截参数给用法错误，且不发请求", async () => {
@@ -491,6 +702,8 @@ test("generate --wait：成功时打印产物地址，退出码 0", async () => 
     );
     assert.equal(code, 0, stdout);
     assert.match(stdout, /https:\/\/cdn\.test\/a\.mp4/);
+    assert.match(stdout, /临时任务.*不回填画布/);
+    assert.doesNotMatch(stdout, /写回节点|节点 -/);
     assert.ok(site.polls >= 1);
   } finally {
     await site.close();

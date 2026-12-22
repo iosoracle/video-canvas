@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { Logo } from "@/components/brand/logo";
 import { FocusLoader } from "@/components/focus-loader";
 
 /**
- * 进入画布前的加载层：Lemon Logo 做「结果 · 呼吸 · 散开」，
+ * 进入画布前的加载层：Lemon Logo 做「开镜 · 对焦 · 光铺开」（docs/design/品牌Logo），
  * 产品名照旧聚焦显影；画布数据到了（ready）后退场。停留时长在 FocusLoader 里，和进后台共用。
  */
 export function CanvasLoader({
@@ -17,13 +18,14 @@ export function CanvasLoader({
   onOpen: () => void;
   onDone: () => void;
 }) {
+  const { t } = useTranslation(["collab", "common"]);
   return (
     <FocusLoader
       icon={<Logo size={56} animated />}
       plainIcon
-      title="Lemon"
-      subtitle={title ? `正在打开「${title}」` : "正在打开画布"}
-      label={title ? `正在打开画布「${title}」` : "正在打开画布"}
+      title={t("common:brand.name")}
+      subtitle={title ? t("loader.openingTitled", { title }) : t("loader.opening")}
+      label={title ? t("loader.openingCanvasTitled", { title }) : t("loader.opening")}
       ready={ready}
       onOpen={onOpen}
       onDone={onDone}

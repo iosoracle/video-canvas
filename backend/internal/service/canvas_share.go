@@ -5,6 +5,7 @@ import (
 	"crypto/rand"
 	"encoding/json"
 	"errors"
+	"io"
 	"strings"
 	"time"
 
@@ -21,6 +22,7 @@ import (
 
 // CanvasShareRepo 提供授权管理和原子交付所需的持久化操作。
 type CanvasShareRepo interface {
+	ArchiveOwner(context.Context, uint64, uint64) (uint64, error)
 	Stage(context.Context, *model.CanvasDeliveryStage) error
 	Recipient(context.Context, string) (uint64, error)
 	Grant(context.Context, uint64, uint64, uint64) error
@@ -49,12 +51,22 @@ type CanvasShareAssets interface {
 	FileURL(string) string
 }
 
+// CanvasArchiveStore 复用已有存储配置读写归档文件。
+type CanvasArchiveStore interface {
+	StoreArchive(context.Context, string, io.Reader, int64) (uint64, string, error)
+	OpenStored(context.Context, uint64, string) (io.ReadCloser, error)
+	DeleteStored(context.Context, uint64, string) error
+}
+
 // CanvasShareService 处理普通画布的只读授权、副本与所有权转移。
 type CanvasShareService struct {
-	repo    CanvasShareRepo
-	assets  CanvasShareAssets
-	reserve CanvasDeliveryGuard
-	bus     *ws.CanvasCollaborationBus
+	repo         CanvasShareRepo
+	assets       CanvasShareAssets
+	reserve      CanvasDeliveryGuard
+	bus          *ws.CanvasCollaborationBus
+	archiveRepo  *repository.CanvasArchiveRepository
+	archiveQueue repository.CanvasArchiveEnqueuer
+	archiveStore CanvasArchiveStore
 }
 
 // CanvasDeliveryGuard 在交付期间持有阻止 Agent 运行的租约。
@@ -71,6 +83,18 @@ func (s *CanvasShareService) WithRoomBus(bus *ws.CanvasCollaborationBus) *Canvas
 	return s
 }
 
+// WithArchivePersistence 组装归档任务仓储和入队器。
+func (s *CanvasShareService) WithArchivePersistence(repo *repository.CanvasArchiveRepository, queue repository.CanvasArchiveEnqueuer) *CanvasShareService {
+	s.archiveRepo, s.archiveQueue = repo, queue
+	return s
+}
+
+// WithArchiveStore 配置归档文件存储。
+func (s *CanvasShareService) WithArchiveStore(store CanvasArchiveStore) *CanvasShareService {
+	s.archiveStore = store
+	return s
+}
+
 func canvasShareError(err error) error {
 	switch {
 	case errors.Is(err, repository.ErrNotFound):
@@ -80,9 +104,9 @@ func canvasShareError(err error) error {
 	case errors.Is(err, repository.ErrInUse):
 		return errcode.ErrCanvasDeliveryBusy
 	case errors.Is(err, provider.ErrAssetNotFound), errors.Is(err, ErrAssetUnreadable), errors.Is(err, ErrAssetNotFoundByHash):
-		return errcode.ErrAssetNotFound.WithMsg("画布引用的素材缺失或不可读取")
+		return errcode.ErrAssetNotFound.WithText("errors.canvas.missingMedia", "画布引用的素材缺失或不可读取", nil)
 	case errors.Is(err, canvasdoc.ErrInvalid):
-		return errcode.ErrCanvasPayload.WithMsg("画布中有无法独立交付的内容，请检查素材引用")
+		return errcode.ErrCanvasPayload.WithText("errors.canvas.undeliverableMedia", "画布中有无法独立交付的内容，请检查素材引用", nil)
 	default:
 		return err
 	}
@@ -92,7 +116,7 @@ func canvasShareError(err error) error {
 func (s *CanvasShareService) Share(ctx context.Context, user, id uint64, req model.CanvasShareReq) error {
 	recipient, err := s.repo.Recipient(ctx, strings.ToLower(strings.TrimSpace(req.Email)))
 	if errors.Is(err, repository.ErrNotFound) || recipient == user {
-		return errcode.ErrInvalidParams.WithMsg("请输入其他可接收用户的邮箱")
+		return errcode.ErrInvalidParams.WithText("errors.canvas.otherRecipient", "请输入其他可接收用户的邮箱", nil)
 	}
 	if err != nil {
 		return err

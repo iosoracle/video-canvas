@@ -514,7 +514,7 @@ func TestImport_RejectsBadDocuments(t *testing.T) {
 		code   int
 	}{
 		{"非 JSON", []byte("not json"), canvasdoc.DefaultLimits(), 30005},
-		{"format 不对", replace(`"format":"video-canvas/canvas"`, `"format":"other"`), canvasdoc.DefaultLimits(), 30005},
+		{"format 不对", replace(`"format":"lemon/canvas"`, `"format":"other"`), canvasdoc.DefaultLimits(), 30005},
 		{"版本过高", replace(`"version":1`, `"version":2`), canvasdoc.DefaultLimits(), 30006},
 		{"角色补充图引用悬空", replace(transferHash(202), transferHash(999)), canvasdoc.DefaultLimits(), 30005},
 		{"夹带原环境字段", replace(`"kind":"director"`, `"kind":"director","x-extra":{"assetId":"42"}`), canvasdoc.DefaultLimits(), 30005},

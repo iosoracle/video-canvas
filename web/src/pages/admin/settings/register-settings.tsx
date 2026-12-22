@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -56,6 +57,7 @@ function RegisterForm({
   canWrite: boolean;
   onSaved: (next: RegisterSettings) => void;
 }) {
+  const { t } = useTranslation("admin");
   const aliveRef = useAliveRef();
   const initial = toValues(settings);
   const [values, setValues] = useState(initial);
@@ -77,7 +79,7 @@ function RegisterForm({
         initial_status: values.initial_status,
       });
       if (!aliveRef.current) return;
-      toast.success("注册设置已保存");
+      toast.success(t("register.saved"));
       setValues(toValues(next));
       onSaved(next);
     } catch {
@@ -99,7 +101,7 @@ function RegisterForm({
           <div className="flex items-center justify-between gap-4">
             <div>
               <label htmlFor="register-enabled" className="text-sm font-medium">
-                开放注册
+                {t("register.enabled")}
               </label>
             </div>
             <Switch
@@ -115,7 +117,9 @@ function RegisterForm({
             <Select
               value={values.initial_status}
               disabled={!canWrite || saving}
-              onValueChange={(value) => setValues((prev) => ({ ...prev, initial_status: value ?? "active" }))}
+              onValueChange={(value) =>
+                setValues((prev) => ({ ...prev, initial_status: value ?? "active" }))
+              }
             >
               <SelectTrigger id="register-initial-status" className="w-full">
                 <SelectValue />
@@ -128,7 +132,7 @@ function RegisterForm({
           </FormField>
           <div className="grid gap-4 sm:grid-cols-2">
             <FormField
-              label="新用户初始积分"
+              label={t("register.initialCredits")}
               htmlFor="register-credits"
               error={errors.initial_credits}
             >
@@ -144,7 +148,7 @@ function RegisterForm({
               />
             </FormField>
             <FormField
-              label="默认并发上限"
+              label={t("register.concurrentLimit")}
               htmlFor="register-limit"
               error={errors.default_max_active_tasks}
             >
@@ -160,7 +164,7 @@ function RegisterForm({
               />
             </FormField>
             <FormField
-              label="排队倍数"
+              label={t("register.queueMultiplier")}
               htmlFor="register-queue-multiplier"
               hint="1–20"
               error={errors.queue_multiplier}
@@ -177,7 +181,7 @@ function RegisterForm({
               />
             </FormField>
             <FormField
-              label="排队超时（分钟）"
+              label={t("register.queueTimeout")}
               htmlFor="register-queue-max-wait"
               hint="5–1440"
               error={errors.queue_max_wait_minutes}
@@ -194,7 +198,7 @@ function RegisterForm({
               />
             </FormField>
             <FormField
-              label="命令行登录有效期（天）"
+              label={t("register.cliDays")}
               htmlFor="register-cli-token-days"
               hint="1–365"
               error={errors.cli_token_days}
@@ -216,7 +220,7 @@ function RegisterForm({
           <CardFooter className="justify-end">
             <Button type="submit" disabled={!canSave}>
               {saving && <Loader2 className="animate-spin" />}
-              保存
+              {t("register.save")}
             </Button>
           </CardFooter>
         )}
@@ -230,6 +234,7 @@ function RegisterForm({
  * 请求错误的全局提示由拦截器弹，这里不重复。
  */
 export default function RegisterSettingsPage() {
+  const { t } = useTranslation("admin");
   const role = useAdminStore((state) => state.role);
   const canWrite = canManageInfra(role);
   const { data, status, reload, setData } = useRegisterSettings();
@@ -239,11 +244,11 @@ export default function RegisterSettingsPage() {
       <main className="px-4 py-6 lg:px-6">
         <PageHeader>
           <PageHeaderHeading>
-            <PageHeaderTitle>注册设置</PageHeaderTitle>
+            <PageHeaderTitle>{t("nav.register")}</PageHeaderTitle>
           </PageHeaderHeading>
         </PageHeader>
 
-        {!canWrite && <ReadOnlyNotice className="mb-4" what="修改注册设置" />}
+        {!canWrite && <ReadOnlyNotice className="mb-4" what={t("register.editSettings")} />}
 
         {status === "loading" && <SettingsSkeleton />}
         {status === "error" && <SettingsError onRetry={() => void reload()} />}

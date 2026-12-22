@@ -46,6 +46,7 @@ type Handlers struct {
 	AssetLibrary        *handler.AssetLibraryHandler   // 资产库：文件夹、库归属、生成历史
 	VirtualHuman        *handler.VirtualHumanHandler   // 真人库：方舟虚拟人像库备案
 	Drama               *handler.DramaHandler          // 短剧项目、分集剧本、资产流水线
+	DramaCanvasImport   *handler.DramaCanvasImportHandler
 	CanvasShare         *handler.CanvasShareHandler
 	CanvasCollaboration *handler.CanvasCollaborationHandler
 	DramaShare          *handler.DramaShareHandler
@@ -85,6 +86,7 @@ func New(mode, jwtSecret string, h Handlers) *gin.Engine {
 	r := gin.New()
 	r.Use(
 		middleware.RequestID(),
+		middleware.Locale(),
 		middleware.Logger(),
 		middleware.Recovery(),
 		middleware.CORS(),
@@ -99,6 +101,8 @@ func New(mode, jwtSecret string, h Handlers) *gin.Engine {
 		v1.POST("/auth/register/code", h.User.SendRegisterCode)
 		v1.POST("/auth/register", h.User.Register)
 		v1.POST("/auth/login", h.User.Login)
+		v1.POST("/auth/forgot-password/code", h.User.SendForgotPasswordCode)
+		v1.POST("/auth/forgot-password/reset", h.User.ResetPasswordByEmail)
 		// 命令行登录：设备授权（RFC 8628 简化版）。申请与轮询发生在拿到令牌之前，不能要求登录态。
 		v1.POST("/auth/cli/device", h.CLIDevice.Start)
 		v1.POST("/auth/cli/token", h.CLIDevice.Poll)
@@ -198,9 +202,16 @@ func New(mode, jwtSecret string, h Handlers) *gin.Engine {
 		canvas.GET("/:id/reader", h.CanvasShare.Workspace(canvasSecret))
 		canvas.GET("/:id/reader/media/:asset", h.CanvasShare.Media)
 		canvas.GET("/:id/media/:asset", h.CanvasShare.DownloadMedia)
+		canvas.POST("/:id/media-archives", h.CanvasShare.StartArchive)
+		canvas.GET("/:id/media-archives", h.CanvasShare.LatestArchive)
+		canvas.GET("/:id/media-archives/:key", h.CanvasShare.ArchiveStatus)
+		canvas.GET("/:id/media-archives/:key/file", h.CanvasShare.DownloadArchive)
 		canvas.POST("", h.CanvasProject.Create)
 		canvas.GET("", h.CanvasProject.List)
 		canvas.GET("/:id", h.CanvasProject.Get)
+		if imports := h.DramaCanvasImport; imports != nil {
+			canvas.GET("/:id/drama-import", imports.Origin)
+		}
 		if h.ProjectCreditUsage != nil {
 			canvas.GET("/:id/credit-usage", h.ProjectCreditUsage.Canvas)
 		}
@@ -263,7 +274,8 @@ func New(mode, jwtSecret string, h Handlers) *gin.Engine {
 		auth.POST("/ws/ticket", h.WS.IssueTicket)
 		tasks := auth.Group("/generation-tasks")
 		tasks.POST("", h.GenerationTask.Create) // 202
-		tasks.GET("", h.GenerationTask.List)    // ?ids=1,2,3 或 ?status=active 或 ?node_id=&canvas_project_id=（节点的生成记录）
+		tasks.POST("/filing-check", h.GenerationTask.CheckFiling)
+		tasks.GET("", h.GenerationTask.List) // ?ids=1,2,3 或 ?status=active 或 ?node_id=&canvas_project_id=（节点的生成记录）
 		tasks.GET("/:id", h.GenerationTask.Get)
 		tasks.POST("/:id/cancel", h.GenerationTask.Cancel)
 		auth.GET("/credits", h.GenerationTask.Credits)
@@ -363,6 +375,12 @@ func New(mode, jwtSecret string, h Handlers) *gin.Engine {
 		dramas.GET("", h.Drama.List)
 		dramas.POST("", h.Drama.Create)
 		dramas.GET("/:id", h.Drama.Get)
+		if imports := h.DramaCanvasImport; imports != nil {
+			dramas.POST("/:id/canvas-imports/preview", imports.Preview)
+			dramas.POST("/:id/canvas-imports", imports.Create)
+			dramas.GET("/:id/canvas-imports", imports.List)
+			dramas.GET("/:id/canvas-imports/:jobId", imports.Status)
+		}
 		if h.ProjectCreditUsage != nil {
 			dramas.GET("/:id/credit-usage", h.ProjectCreditUsage.Drama)
 		}

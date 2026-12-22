@@ -54,10 +54,32 @@ func TestCanvasCutExportSubmit(t *testing.T) {
 	}
 }
 
+func TestCanvasCutExportIgnoresInactiveMissingMedia(t *testing.T) {
+	fixture := `[
+		{"id":"main","kind":"main","clips":[]},
+		{"id":"caption","kind":"text","clips":[{"id":"title","kind":"text","out_ms":1000,"text":"保留字幕","style":"subtitle","pos":"bottom","size":100}]},
+		{"id":"overlay","kind":"overlay","hidden":true,"clips":[{"id":"missing-video","kind":"asset","media":"video","out_ms":1000,"volume":100}]},
+		{"id":"audio","kind":"audio","clips":[{"id":"muted-clip","kind":"asset","media":"audio","out_ms":1000,"muted":true,"volume":100},{"id":"zero-volume","kind":"asset","media":"audio","out_ms":1000,"start_ms":1000,"volume":0}]},
+		{"id":"muted-audio","kind":"audio","muted":true,"clips":[{"id":"missing-audio","kind":"asset","media":"audio","out_ms":1000,"volume":100}]}
+	]`
+	svc := service.NewCanvasCutService(cutCanvases{}, &cutMediaStore{}, nil, nil)
+	queue := &cutQueue{}
+	req := model.CanvasCutExportReq{NodeID: "cut", Tracks: json.RawMessage(fixture)}
+	if _, err := svc.Submit(t.Context(), queue, 1, 3, req); err != nil || !queue.submitted {
+		t.Fatalf("可见字幕应正常入队: queued=%v, err=%v", queue.submitted, err)
+	}
+	req.Tracks = json.RawMessage(strings.Replace(fixture, `"hidden":true`, `"hidden":false`, 1))
+	if _, err := svc.Submit(t.Context(), queue, 1, 3, req); !errors.Is(err, errcode.ErrAssetNotFound) {
+		t.Fatalf("显示缺失素材的叠加轨应阻止导出: err=%v", err)
+	}
+}
+
 type cutMediaStore struct {
 	audio string
 	probe string
 	row   *model.Asset
+
+	scheduled []*model.Asset // 登记成片后被安排预生成封面的素材
 }
 
 func (s *cutMediaStore) Get(_ context.Context, user, id uint64) (*model.Asset, error) {
@@ -89,6 +111,9 @@ func (s *cutMediaStore) PrepareDramaVideo(ctx context.Context, user uint64, path
 }
 func (s *cutMediaStore) DiscardCopies(context.Context, []*model.Asset)    {}
 func (s *cutMediaStore) Create(_ context.Context, row *model.Asset) error { s.row = row; return nil }
+func (s *cutMediaStore) ScheduleVariants(_ context.Context, asset *model.Asset) {
+	s.scheduled = append(s.scheduled, asset)
+}
 
 func TestCanvasCutExportRendersAudioOnly(t *testing.T) {
 	ffmpeg, err := exec.LookPath("ffmpeg")
@@ -113,5 +138,8 @@ func TestCanvasCutExportRendersAudioOnly(t *testing.T) {
 	id, err := svc.RenderCutExport(t.Context(), 1, tracks)
 	if err != nil || id != "99" || store.row == nil {
 		t.Fatalf("合成失败: id=%s, err=%v", id, err)
+	}
+	if len(store.scheduled) != 1 || store.scheduled[0] != store.row {
+		t.Fatalf("成片登记后应安排封面预生成：%v", store.scheduled)
 	}
 }

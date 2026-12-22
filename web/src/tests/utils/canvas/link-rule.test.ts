@@ -260,7 +260,9 @@ describe("modelKeyForLink：引用上游建节点时挑收得下上游的模型"
 
   test("清单里都收不下：undefined，调用方保留默认", () => {
     useModelsStore.setState({
-      byKind: { image: { status: "ready", models: [{ key: "t2i-only", capabilities: t2i }] } } as never,
+      byKind: {
+        image: { status: "ready", models: [{ key: "t2i-only", capabilities: t2i }] },
+      } as never,
     });
     expect(modelKeyForLink(img, "image", "t2i-only")).toBeUndefined();
   });

@@ -229,6 +229,24 @@ func TestRestore_RoundTripWithBuild(t *testing.T) {
 	}
 }
 
+func TestRestore_FiledReferencesFollowImportedImage(t *testing.T) {
+	in := exportInput()
+	in.Payload = []byte(`{"nodes":[{"id":"image","data":{"assetId":"90417"}},{"id":"video","data":{"params":{"images":["90421"]},"filedImageRefs":["source:image","asset:90421","asset:999999"]}}],"edges":[{"id":"link","source":"image","target":"video"}]}`)
+	doc, _ := mustBuild(t, in)
+	assets := newAssets(doc)
+	image := in.Assets["90421"]
+	if _, exists := assets[image.Hash]; !exists {
+		t.Fatal("未导出参考图")
+	}
+	if refs := doc.Canvas.Nodes[1]["data"].(map[string]any)["filedImageRefs"]; !reflect.DeepEqual(refs, []any{"source:image", "asset:" + image.Hash}) {
+		t.Fatalf("导出的备案要求 = %v", refs)
+	}
+	payload, _, _ := mustRestore(t, canvasdoc.RestoreInput{Doc: doc, Assets: assets})
+	if refs := restoredData(t, payload, "video")["filedImageRefs"]; !reflect.DeepEqual(refs, []any{"source:image", "asset:" + assets[image.Hash].ID}) {
+		t.Fatalf("导入的备案要求 = %v", refs)
+	}
+}
+
 func TestRestore_MissingAssetKeepsNode(t *testing.T) {
 	doc, _ := mustBuild(t, exportInput())
 	// 主图和选中产物同为 90417，参考图 90421 同时在 params.images 和 paramAssets 里：各只报一次
@@ -382,7 +400,7 @@ func TestRestore_LegacyCharacterRefIsDropped(t *testing.T) {
 }
 
 func TestRestore_EmptyCanvas(t *testing.T) {
-	doc := mustParseDoc(t, `{"format":"video-canvas/canvas","version":1,"canvas":{"title":"空","nodes":null}}`)
+	doc := mustParseDoc(t, `{"format":"lemon/canvas","version":1,"canvas":{"title":"空","nodes":null}}`)
 	raw, rep, err := canvasdoc.Restore(canvasdoc.RestoreInput{Doc: doc})
 	if err != nil {
 		t.Fatalf("Restore 返回错误: %v", err)
