@@ -60,6 +60,8 @@ export function MarketingComposer({ project }: { project?: Project }) {
 
   const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
     if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
+    // Enter 只换行，⌘/Ctrl+Enter 才发送，防误触发布任务；Shift+Enter 与组字行为不变
+    if (!event.metaKey && !event.ctrlKey) return;
     event.preventDefault();
     event.currentTarget.form?.requestSubmit();
   };
@@ -218,7 +220,7 @@ export function MarketingComposer({ project }: { project?: Project }) {
           whileTap={TAP}
           disabled={!state.canSend}
           aria-label="写脚本"
-          title={state.hint ?? "写脚本（Enter，Shift+Enter 换行）"}
+          title={state.hint ?? "写脚本（⌘/Ctrl+Enter 发送，Enter 换行）"}
           className="bg-foreground text-background focus-visible:ring-ring/50 disabled:bg-muted disabled:text-muted-foreground grid size-9 shrink-0 place-items-center rounded-full outline-none transition-colors duration-120 hover:opacity-90 focus-visible:ring-3 disabled:opacity-100"
         >
           {composer.sending ? (
