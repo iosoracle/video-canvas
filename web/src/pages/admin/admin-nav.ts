@@ -1,5 +1,6 @@
 import {
   Activity,
+  Cable,
   Clapperboard,
   Coins,
   Film,
@@ -62,7 +63,10 @@ export const ADMIN_NAV: AdminNavSection[] = [
   },
   {
     label: "logs",
-    items: [{ to: "logs/audits", label: "audits", icon: ScrollText }],
+    items: [
+      { to: "logs/audits", label: "audits", icon: ScrollText },
+      { to: "logs/model-calls", label: "modelCalls", icon: Cable },
+    ],
   },
   {
     label: "settings",

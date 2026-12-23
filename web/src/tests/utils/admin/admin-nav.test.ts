@@ -121,7 +121,7 @@ describe("后台导航", () => {
     expect(findNav("/admin/unknown")).toBeNull();
   });
 
-  test("“用户”分组末尾是使用记录，“日志管理”分组只有操作审计", () => {
+  test("“用户”分组末尾是使用记录，“日志管理”分组是操作审计与模型日志", () => {
     const users = ADMIN_NAV.find((item) => item.label === "users");
     expect(users?.items.map((item) => [item.to, item.label])).toEqual([
       ["users", "userManagement"],
@@ -129,7 +129,11 @@ describe("后台导航", () => {
       ["usage", "usage"],
     ]);
     const logs = ADMIN_NAV.find((item) => item.label === "logs");
-    expect(logs?.items.map((item) => [item.to, item.label])).toEqual([["logs/audits", "audits"]]);
+    expect(logs?.items.map((item) => [item.to, item.label])).toEqual([
+      ["logs/audits", "audits"],
+      ["logs/model-calls", "modelCalls"],
+    ]);
+    expect(findNav("/admin/logs/model-calls")?.item.label).toBe("modelCalls");
   });
 
   test("访问使用记录不会高亮用户管理，面包屑落在对应分组", () => {

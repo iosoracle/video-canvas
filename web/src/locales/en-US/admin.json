@@ -237,7 +237,8 @@
     "email": "Email service",
     "announcements": "Announcements",
     "showcase": "Login page showcase",
-    "version": "Version and updates"
+    "version": "Version and updates",
+    "modelCalls": "Model calls"
   },
   "steps": {
     "running": "In progress",
@@ -267,6 +268,42 @@
     "target": "Target",
     "changes": "Changes",
     "operations": "Actions"
+  },
+  "modelCall": {
+    "title": "Model calls",
+    "searchPlaceholder": "Search id / model / URL / body",
+    "kindFilter": "Kind filter",
+    "allKinds": "All kinds",
+    "statusFilter": "Status filter",
+    "allStatuses": "All statuses",
+    "purposeFilter": "Purpose filter",
+    "allPurposes": "All purposes",
+    "ok": "OK",
+    "error": "Failed",
+    "kind": {
+      "llm": "LLM gateway",
+      "provider": "Plugin call",
+      "http": "HTTP"
+    },
+    "noMatch": "No matching calls",
+    "empty": "No model calls yet",
+    "clear": "Clear filters",
+    "refresh": "Refresh",
+    "time": "Time",
+    "model": "Model",
+    "purpose": "Purpose",
+    "request": "Request",
+    "status": "Status",
+    "operations": "Actions",
+    "details": "Call details",
+    "latency": "Latency",
+    "related": "Related",
+    "user": "User",
+    "errorInfo": "Error",
+    "reqBody": "Request body",
+    "respBody": "Response body",
+    "steps": "Plugin steps",
+    "noBody": "(empty)"
   },
   "tokens": {
     "purposeRequired": "Enter a purpose",

@@ -510,6 +510,7 @@ func NewApp(cfg *config.Config) (*App, error) {
 		AdminUser:      handler.NewAdminUserHandler(adminUsers),
 		AdminUsage:     handler.NewAdminUsageHandler(adminUsage),
 		AdminLogs:      handler.NewAdminLogHandler(adminLogs),
+		AdminModelLogs: handler.NewAdminModelLogHandler(service.NewModelCallLogService(cfg.Log.Payload.Filename)),
 		AdminSettings:  handler.NewAdminSettingsHandler(settingsSvc, smtpSvc),
 		AdminSystem:    newAdminSystemHandler(cfg, db, taskRepo, auditRepo),
 		Showcase:       handler.NewShowcaseHandler(showcaseSvc),

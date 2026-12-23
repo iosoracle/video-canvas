@@ -50,3 +50,63 @@ export interface AuditItem {
   detail_json: Record<string, unknown> | null;
   created_at: string;
 }
+
+/** 模型日志列表请求参数：读 payload.log 最近一段，全部可选 */
+export interface ListModelCallParams {
+  /** 模糊搜索：call_id / request_id / run_id / 模型 / URL / 用途 / 请求响应正文 */
+  q?: string;
+  /** 调用类型：llm / provider / http */
+  kind?: string;
+  /** 调用用途，如 gen.submit、agent.title */
+  purpose?: string;
+  /** ok / error */
+  status?: string;
+  /** 上游模型名或模型 key 的子串 */
+  model?: string;
+  page?: number;
+  page_size?: number;
+}
+
+/** 模型日志的一行：一次上游调用，正文是预览（可能截断） */
+export interface ModelCallItem {
+  time: string;
+  call_id: string;
+  request_id: string;
+  user_id: number;
+  kind: string;
+  purpose: string;
+  run_kind: string;
+  run_id: string;
+  /** 生成任务数字 id（provider 才有，0 表示没有） */
+  task_id: number;
+  provider_task_id: string;
+  model_key: string;
+  upstream_model: string;
+  method: string;
+  url: string;
+  status: "ok" | "error";
+  /** 上游 HTTP 状态码，0 表示没拿到响应 */
+  resp_status: number;
+  latency_ms: number;
+  error: string;
+  req_body: string;
+  resp_body: string;
+  req_truncated: boolean;
+  resp_truncated: boolean;
+}
+
+/** 模型日志分页返回：purposes 是扫描窗口内出现过的用途，给筛选用 */
+export interface ModelCallPage {
+  list: ModelCallItem[];
+  total: number;
+  page: number;
+  page_size: number;
+  purposes: string[];
+}
+
+/** 一次调用的完整详情：完整正文、遮敏后的头与插件步骤 */
+export interface ModelCallDetail extends ModelCallItem {
+  req_headers?: Record<string, string>;
+  resp_headers?: Record<string, string>;
+  steps?: unknown;
+}

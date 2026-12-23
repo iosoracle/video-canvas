@@ -24,6 +24,7 @@ import UsersPage from "@/pages/admin/users";
 import PaymentAdminPage from "@/pages/admin/payment";
 import UsagePage from "@/pages/admin/usage";
 import AuditsPage from "@/pages/admin/logs";
+import ModelCallsPage from "@/pages/admin/logs/model-calls";
 import EmailSettingsPage from "@/pages/admin/settings/email-settings";
 import ShowcaseSettingsPage from "@/pages/admin/settings/showcase";
 import AnnouncementsSettingsPage from "@/pages/admin/settings/announcements";
@@ -212,6 +213,7 @@ export const router = createBrowserRouter([
               { path: "usage", element: <UsagePage /> },
               { path: "logs", element: <Navigate to="audits" replace /> },
               { path: "logs/audits", element: <AuditsPage /> },
+              { path: "logs/model-calls", element: <ModelCallsPage /> },
               { path: "settings", element: <Navigate to="storage" replace /> },
               { path: "settings/storage", element: <StoragePage /> },
               { path: "settings/image-processor", element: <ImageProcessorPage /> },

@@ -237,7 +237,8 @@
     "email": "邮件服务",
     "announcements": "公告",
     "showcase": "登录页展示",
-    "version": "版本与升级"
+    "version": "版本与升级",
+    "modelCalls": "模型日志"
   },
   "steps": {
     "running": "进行中",
@@ -267,6 +268,42 @@
     "target": "对象",
     "changes": "变化",
     "operations": "操作"
+  },
+  "modelCall": {
+    "title": "模型日志",
+    "searchPlaceholder": "搜索编号 / 模型 / URL / 正文",
+    "kindFilter": "类型筛选",
+    "allKinds": "全部类型",
+    "statusFilter": "状态筛选",
+    "allStatuses": "全部状态",
+    "purposeFilter": "用途筛选",
+    "allPurposes": "全部用途",
+    "ok": "成功",
+    "error": "失败",
+    "kind": {
+      "llm": "文本网关",
+      "provider": "插件调用",
+      "http": "HTTP"
+    },
+    "noMatch": "没有符合条件的调用",
+    "empty": "暂无模型调用记录",
+    "clear": "清除筛选",
+    "refresh": "刷新",
+    "time": "时间",
+    "model": "模型",
+    "purpose": "用途",
+    "request": "请求",
+    "status": "状态",
+    "operations": "操作",
+    "details": "调用详情",
+    "latency": "耗时",
+    "related": "关联",
+    "user": "用户",
+    "errorInfo": "错误原文",
+    "reqBody": "请求体",
+    "respBody": "响应体",
+    "steps": "插件步骤",
+    "noBody": "（无内容）"
   },
   "tokens": {
     "purposeRequired": "请填写用途",

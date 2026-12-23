@@ -353,6 +353,10 @@ func TestAssetService_LocalPoster(t *testing.T) {
 		_, err := svc.ResolveVariant(ctx, key, "poster")
 		if got := assetErrCode(t, err); got != errcode.ErrAssetNotFound.Code {
 			t.Fatalf("实际 %d", got)
+		}
+	})
+}
+
 func TestAssetVariantService_Schedule(t *testing.T) {
 	assets := newFakeAssetRepo()
 	assets.rows[5] = &model.Asset{ID: 5, Kind: "video", StorageID: 2, StorageKey: "g1/video.mp4"}

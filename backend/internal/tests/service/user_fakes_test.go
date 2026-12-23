@@ -264,11 +264,18 @@ func (r *fakeUserRepo) logResults() []string {
 type fakePolicy struct {
 	enabled bool
 	initial int
+	status  string // 新用户初始状态；空串按 active 处理
 	err     error
 }
 
 func (p *fakePolicy) RegisterEnabled(context.Context) (bool, error) { return p.enabled, p.err }
 func (p *fakePolicy) InitialCredits(context.Context) (int, error)   { return p.initial, p.err }
+func (p *fakePolicy) RegisterInitialStatus(context.Context) (string, error) {
+	if p.status == "" {
+		return "active", p.err
+	}
+	return p.status, p.err
+}
 
 // fakeMail 实现 service.RegisterMail。
 // 找回密码是异步发信，发信 goroutine 与测试同时读写 sent，所以用 mu 保护；
