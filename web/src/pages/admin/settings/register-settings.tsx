@@ -113,7 +113,7 @@ function RegisterForm({
               }
             />
           </div>
-          <FormField label="注册后初始状态" htmlFor="register-initial-status">
+          <FormField label={t("register.initialStatus")} htmlFor="register-initial-status">
             <Select
               value={values.initial_status}
               disabled={!canWrite || saving}
@@ -125,8 +125,8 @@ function RegisterForm({
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="active">正常（注册后即可登录）</SelectItem>
-                <SelectItem value="disabled">禁用（待管理员审核后登录）</SelectItem>
+                <SelectItem value="active">{t("register.initialStatusActive")}</SelectItem>
+                <SelectItem value="disabled">{t("register.initialStatusDisabled")}</SelectItem>
               </SelectContent>
             </Select>
           </FormField>

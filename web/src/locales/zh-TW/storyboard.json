@@ -1,0 +1,162 @@
+{
+  "actions": {
+    "addShot": "新增鏡頭",
+    "cancel": "取消",
+    "close": "關閉",
+    "delete": "刪除",
+    "retry": "重試",
+    "undo": "撤銷",
+    "locate": "定位",
+    "locateTitle": "在畫布中定位"
+  },
+  "columns": {
+    "number": "鏡號",
+    "image": "分鏡圖",
+    "scene": "畫面描述",
+    "shot": "景別",
+    "camera": "運鏡",
+    "action": "動作/走位",
+    "dialogue": "對白",
+    "duration": "時長",
+    "video": "影片"
+  },
+  "shotSize": {
+    "extremeLong": "大遠景",
+    "long": "遠景",
+    "full": "全景",
+    "medium": "中景",
+    "mediumCloseUp": "中近景",
+    "closeUp": "近景",
+    "bigCloseUp": "特寫",
+    "extremeCloseUp": "大特寫"
+  },
+  "cameraMove": {
+    "static": "固定",
+    "pushIn": "推",
+    "pullOut": "拉",
+    "pan": "搖",
+    "truck": "移",
+    "follow": "跟",
+    "craneUp": "升",
+    "craneDown": "降",
+    "orbit": "環繞",
+    "zoom": "變焦",
+    "whipPan": "甩鏡",
+    "handheld": "手持",
+    "aerial": "航拍"
+  },
+  "dialog": {
+    "countLabel": "本分鏡表"
+  },
+  "empty": {
+    "title": "還沒有鏡頭"
+  },
+  "stats": {
+    "totalSeconds": "共 {{seconds}} 秒",
+    "summary_one": "{{count}} 鏡 · {{duration}}",
+    "summary_other": "{{count}} 鏡 · {{duration}}"
+  },
+  "row": {
+    "currentContent": "當前內容：{{value}}",
+    "empty": "（空）",
+    "keepCurrent": "保留當前內容",
+    "useDraft": "使用我的草稿",
+    "dragToReorder": "拖動第 {{number}} 鏡排序",
+    "sceneLabel": "第 {{number}} 鏡的畫面描述",
+    "required": "必填",
+    "actionLabel": "第 {{number}} 鏡的動作和走位",
+    "actionPlaceholder": "角色動作、走位、朝向",
+    "dialogueLabel": "第 {{number}} 鏡的對白",
+    "dialoguePlaceholder": "臺詞或旁白"
+  },
+  "menu": {
+    "label": "第 {{number}} 鏡的操作",
+    "confirmRemove": "刪除第 {{number}} 鏡？",
+    "generateImage": "生成分鏡圖",
+    "regenerateImage": "重新生成分鏡圖",
+    "generateVideo": "生成影片",
+    "regenerateVideo": "重新生成影片",
+    "insertAbove": "在上方插入",
+    "insertBelow": "在下方插入",
+    "duplicate": "複製鏡頭",
+    "remove": "刪除鏡頭"
+  },
+  "status": {
+    "failed": "生成失敗",
+    "queued": "排隊中",
+    "generating": "生成中",
+    "generatingProgress": "生成中 {{progress}}%"
+  },
+  "image": {
+    "alt": "第 {{number}} 鏡分鏡圖",
+    "uploading": "上傳中 {{progress}}%",
+    "generate": "生成",
+    "generateTitle": "生成分鏡圖",
+    "regenerate": "重新生成",
+    "upload": "上傳",
+    "uploadTitle": "上傳分鏡圖",
+    "replace": "替換",
+    "preview": "檢視",
+    "previewTitle": "檢視大圖",
+    "remove": "移除"
+  },
+  "video": {
+    "generate": "生成影片",
+    "idle": "未生成 ·",
+    "goGenerate": "去生成",
+    "done": "已完成",
+    "failed": "失敗 ·",
+    "goFix": "去處理"
+  },
+  "duration": {
+    "actual": "實際 {{seconds}}s",
+    "range": "時長範圍 {{min}}–{{max}} 秒",
+    "label": "時長（秒）",
+    "modelSupports": "所選影片模型只支援 {{durations}}",
+    "mismatch": "影片時長和這一行的時長不一樣"
+  },
+  "batch": {
+    "button": "批次生成分鏡圖",
+    "missingSceneOnly_one": "還有 {{count}} 鏡沒寫畫面描述，寫好再生成",
+    "missingSceneOnly_other": "還有 {{count}} 鏡沒寫畫面描述，寫好再生成",
+    "allDone": "每一鏡都有分鏡圖了",
+    "confirmTitle_one": "生成 {{count}} 張分鏡圖？",
+    "confirmTitle_other": "生成 {{count}} 張分鏡圖？",
+    "confirmDescription": "給還沒有分鏡圖的鏡頭生成，已有圖和正在生成的不動，會消耗積分。",
+    "skipMissingScene_one": "另有 {{count}} 鏡沒寫畫面描述，這次先跳過。",
+    "skipMissingScene_other": "另有 {{count}} 鏡沒寫畫面描述，這次先跳過。",
+    "start": "開始生成"
+  },
+  "split": {
+    "splitting": "拆分中",
+    "inProgress": "正在拆分鏡",
+    "fromScript": "從劇本拆分鏡",
+    "failed": "拆分鏡失敗：{{reason}}",
+    "failedFallback": "拆分鏡失敗",
+    "notSynced": "畫布修改尚未同步，請稍後重試",
+    "networkError": "網路異常，請稍後重試",
+    "noPermission": "沒有協作生成許可權",
+    "overwriteTitle_one": "分鏡表裡已有 {{count}} 個鏡頭",
+    "overwriteTitle_other": "分鏡表裡已有 {{count}} 個鏡頭",
+    "append": "追加到末尾",
+    "replace": "覆蓋",
+    "replaced_one": "已覆蓋為 {{count}} 個鏡頭",
+    "replaced_other": "已覆蓋為 {{count}} 個鏡頭",
+    "replaced": "replaced"
+  },
+  "generation": {
+    "missingScene": "先寫第 {{number}} 鏡的畫面描述",
+    "startFailed": "第 {{number}} 鏡沒能開始生成：{{reason}}",
+    "startFailedMany_one": "{{count}} 鏡沒能開始生成：{{reason}}",
+    "startFailedMany_other": "{{count}} 鏡沒能開始生成：{{reason}}",
+    "startFailedMany": "startFailedMany"
+  },
+  "upload": {
+    "notImage": "分鏡圖只能上傳圖片",
+    "generating": "這一鏡的分鏡圖正在生成，生成完再上傳"
+  },
+  "nodeLabel": {
+    "shot": "鏡頭 {{number}}",
+    "shotVideo": "鏡頭 {{number}} 影片"
+  }
+}

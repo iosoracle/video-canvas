@@ -26,6 +26,7 @@ import (
 // 支持的语言。
 const (
 	ZhCN = "zh-CN"
+	ZhTW = "zh-TW"
 	EnUS = "en-US"
 	// Default 是请求没带语言时用的语言：CLI、脚本和旧客户端的行为保持不变。
 	Default = ZhCN
@@ -39,7 +40,7 @@ var catalogs = mustLoad()
 
 func mustLoad() map[string]map[string]string {
 	out := map[string]map[string]string{}
-	for _, loc := range []string{EnUS} {
+	for _, loc := range []string{EnUS, ZhTW} {
 		raw, err := localeFS.ReadFile("locales/" + loc + ".json")
 		if err != nil {
 			panic(fmt.Sprintf("i18n: 读取 %s 失败：%v", loc, err))
@@ -88,6 +89,9 @@ func ResolveLocale(header string) string {
 	sort.SliceStable(tags, func(a, b int) bool { return tags[a].q > tags[b].q })
 	for _, t := range tags {
 		if strings.HasPrefix(t.lang, "zh") {
+			if traditionalChinese(t.lang) {
+				return ZhTW
+			}
 			return ZhCN
 		}
 		if strings.HasPrefix(t.lang, "en") {
@@ -95,6 +99,16 @@ func ResolveLocale(header string) string {
 		}
 	}
 	return EnUS
+}
+
+// traditionalChinese 判定繁中语言标签：zh-TW / zh-HK / zh-MO / zh-Hant（含地区后缀）。
+func traditionalChinese(lang string) bool {
+	for _, tag := range []string{"zh-tw", "zh-hk", "zh-mo", "zh-hant"} {
+		if lang == tag || strings.HasPrefix(lang, tag+"-") {
+			return true
+		}
+	}
+	return false
 }
 
 // FromRequest 取请求的语言：优先用中间件写进 context 的值，没有时直接解析请求头。

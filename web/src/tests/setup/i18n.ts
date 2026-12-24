@@ -36,11 +36,26 @@ import zhProfile from "@/locales/zh-CN/profile.json";
 import zhPayment from "@/locales/zh-CN/payment.json";
 import zhStoryboard from "@/locales/zh-CN/storyboard.json";
 import zhTimeline from "@/locales/zh-CN/timeline.json";
+import twCommon from "@/locales/zh-TW/common.json";
+import twAuth from "@/locales/zh-TW/auth.json";
+import twHome from "@/locales/zh-TW/home.json";
+import twCanvas from "@/locales/zh-TW/canvas.json";
+import twEditor from "@/locales/zh-TW/editor.json";
+import twAgent from "@/locales/zh-TW/agent.json";
+import twAdmin from "@/locales/zh-TW/admin.json";
+import twCollab from "@/locales/zh-TW/collab.json";
+import twDirector from "@/locales/zh-TW/director.json";
+import twTimeline from "@/locales/zh-TW/timeline.json";
+import twStoryboard from "@/locales/zh-TW/storyboard.json";
+import twPresets from "@/locales/zh-TW/presets.json";
+import twProfile from "@/locales/zh-TW/profile.json";
+import twPayment from "@/locales/zh-TW/payment.json";
+import twGeneration from "@/locales/zh-TW/generation.json";
 
 void i18n.use(initReactI18next).init({
   lng: "zh-CN",
   fallbackLng: "zh-CN",
-  supportedLngs: ["zh-CN", "en-US"],
+  supportedLngs: ["zh-CN", "zh-TW", "en-US"],
   defaultNS: "common",
   resources: {
     "zh-CN": {
@@ -76,6 +91,23 @@ void i18n.use(initReactI18next).init({
       profile: enProfile,
       payment: enPayment,
       generation: enGeneration,
+    },
+    "zh-TW": {
+      common: twCommon,
+      auth: twAuth,
+      home: twHome,
+      canvas: twCanvas,
+      editor: twEditor,
+      agent: twAgent,
+      admin: twAdmin,
+      collab: twCollab,
+      director: twDirector,
+      timeline: twTimeline,
+      storyboard: twStoryboard,
+      presets: twPresets,
+      profile: twProfile,
+      payment: twPayment,
+      generation: twGeneration,
     },
   },
   initAsync: false,

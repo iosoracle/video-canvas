@@ -4,7 +4,7 @@
  */
 
 /** 支持的界面语言 */
-export const LOCALES = ["zh-CN", "en-US"] as const;
+export const LOCALES = ["zh-CN", "zh-TW", "en-US"] as const;
 
 export type Locale = (typeof LOCALES)[number];
 
@@ -24,11 +24,16 @@ export function toLocale(value: unknown): Locale | null {
 }
 
 /**
- * 按浏览器语言判定：有 zh* 用简体中文，其他一律英文
+ * 按浏览器语言判定：zh-Hant/zh-TW/zh-HK/zh-MO 用繁体，其他 zh* 用简体，其余一律英文
  * @param languages navigator.languages
  */
 export function detectLocale(languages: readonly string[]): Locale {
-  return languages.some((lang) => /^zh\b/i.test(lang)) ? "zh-CN" : "en-US";
+  for (const lang of languages) {
+    if (/^zh\b/i.test(lang)) {
+      return /^zh-(tw|hk|mo|hant)\b/i.test(lang) ? "zh-TW" : "zh-CN";
+    }
+  }
+  return "en-US";
 }
 
 /**

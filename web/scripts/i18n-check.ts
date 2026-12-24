@@ -14,7 +14,7 @@ import ts from "typescript";
 const ROOT = join(import.meta.dir, "..");
 const LOCALES_DIR = join(ROOT, "src/locales");
 const SOURCE = "zh-CN";
-const TARGETS = ["en-US"];
+const TARGETS = ["en-US", "zh-TW"];
 
 const problems: string[] = [];
 

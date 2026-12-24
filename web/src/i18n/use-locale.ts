@@ -10,6 +10,7 @@ import { SOURCE_LOCALE, toLocale, type Locale } from "./locale";
 /** 语言选项的名称，各用自己的语言写，不随界面语言翻译：看不懂当前语言的人也能找到自己的语言 */
 export const LOCALE_NAMES: Record<Locale, string> = {
   "zh-CN": "简体中文",
+  "zh-TW": "繁體中文",
   "en-US": "English",
 };
 

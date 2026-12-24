@@ -5,7 +5,10 @@ import { detectLocale, reconcileWithServer, resolveInitialLocale, toLocale } fro
 describe("detectLocale：按浏览器语言判定", () => {
   test("浏览器语言里有 zh* 用简体中文", () => {
     expect(detectLocale(["zh-CN"])).toBe("zh-CN");
-    expect(detectLocale(["zh-TW", "en"])).toBe("zh-CN");
+    expect(detectLocale(["zh-TW", "en"])).toBe("zh-TW");
+    expect(detectLocale(["zh-Hant"])).toBe("zh-TW");
+    expect(detectLocale(["zh-HK"])).toBe("zh-TW");
+    expect(detectLocale(["zh-CN"])).toBe("zh-CN");
     expect(detectLocale(["en-US", "zh"])).toBe("zh-CN");
   });
 

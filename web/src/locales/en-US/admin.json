@@ -360,7 +360,10 @@
     "concurrentLimit": "Default concurrent task limit",
     "queueMultiplier": "Queue multiplier",
     "queueTimeout": "Queue timeout (minutes)",
-    "cliDays": "CLI login validity (days)"
+    "cliDays": "CLI login validity (days)",
+    "initialStatus": "Initial status after sign-up",
+    "initialStatusActive": "Active (can log in immediately after sign-up)",
+    "initialStatusDisabled": "Disabled (log in after admin approval)"
   },
   "email": {
     "notTested": "Not tested",

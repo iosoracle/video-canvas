@@ -360,7 +360,10 @@
     "concurrentLimit": "默认并发上限",
     "queueMultiplier": "排队倍数",
     "queueTimeout": "排队超时（分钟）",
-    "cliDays": "命令行登录有效期（天）"
+    "cliDays": "命令行登录有效期（天）",
+    "initialStatus": "注册后初始状态",
+    "initialStatusActive": "正常（注册后即可登录）",
+    "initialStatusDisabled": "禁用（待管理员审核后登录）"
   },
   "email": {
     "notTested": "尚未测试",

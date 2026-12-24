@@ -14,7 +14,10 @@ func TestResolveLocale(t *testing.T) {
 	}{
 		{"", ZhCN}, // CLI、脚本不带请求头：保持现在的中文
 		{"zh-CN", ZhCN},
-		{"zh-TW", ZhCN}, // 本期没有繁中，zh* 都用简中
+		{"zh-TW", ZhTW}, // 繁中
+		{"zh-Hant", ZhTW},
+		{"zh-HK", ZhTW},
+		{"zh-Hans", ZhCN},
 		{"zh", ZhCN},
 		{"en-US", EnUS},
 		{"en-GB,en;q=0.9", EnUS},

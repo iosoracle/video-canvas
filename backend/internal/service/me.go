@@ -132,7 +132,7 @@ func (s *MeService) Me(ctx context.Context, userID uint64) (*model.MeView, error
 }
 
 // supportedLocales 是 users.locale 允许的值；空串表示没选过语言。
-var supportedLocales = map[string]bool{"": true, i18n.ZhCN: true, i18n.EnUS: true}
+var supportedLocales = map[string]bool{"": true, i18n.ZhCN: true, i18n.ZhTW: true, i18n.EnUS: true}
 
 // UpdateProfile 修改昵称和界面语言（PATCH /me），只更新传了的字段，至少传一个。
 // 昵称去掉首尾空白后 0..32 个字符，不能含控制字符 / 换行；空串表示清空（前端回落显示 username）。

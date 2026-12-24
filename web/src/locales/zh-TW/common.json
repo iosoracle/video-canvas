@@ -1,0 +1,64 @@
+{
+  "brand": {
+    "name": "Lemon",
+    "agent": "小檸",
+    "slogan": "意義，在鏡頭之間。"
+  },
+  "language": {
+    "label": "語言"
+  },
+  "actions": {
+    "more": "更多"
+  },
+  "account": {
+    "menu": "賬戶",
+    "fallbackName": "我的賬戶",
+    "fallbackInitial": "我",
+    "adminRole": "管理員",
+    "profile": "個人中心",
+    "adminConsole": "管理後臺",
+    "cli": "$t(brand.name) CLI",
+    "logout": "退出登入",
+    "avatarAlt": "{{name}}的頭像",
+    "canvasSettings": "畫布設定",
+    "shortcuts": "快捷鍵"
+  },
+  "theme": {
+    "toLight": "切換到淺色",
+    "toDark": "切換到深色"
+  },
+  "credits": {
+    "label": "積分",
+    "mine": "我的積分",
+    "openStore": "{{label}}，點選進入積分商城",
+    "withConnection": "{{text}}，{{connection}}",
+    "available": "可用積分",
+    "balance": "總餘額",
+    "frozen": "生成中凍結",
+    "pendingOrder": "有一筆待支付的充值訂單"
+  },
+  "ws": {
+    "idle": "即時進度未連線",
+    "connecting": "正在連線即時進度",
+    "connected": "即時進度已連線",
+    "reconnecting": "即時進度已斷開，正在重連",
+    "closed": "即時進度已斷開"
+  },
+  "pageTitle": {
+    "admin": "後臺管理",
+    "untitledCanvas": "未命名畫布",
+    "sections": {
+      "canvases": "作品",
+      "assets": "資產",
+      "profile": "個人資料",
+      "conversations": "對話",
+      "drama": "短劇工作室",
+      "marketing": "營銷工作室"
+    }
+  },
+  "request": {
+    "failed": "請求失敗",
+    "timeout": "請求超時",
+    "network": "網路異常，請檢查後端服務"
+  }
+}
