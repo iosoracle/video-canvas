@@ -10,14 +10,17 @@ COPY backend/go.mod backend/go.sum ./
 RUN go mod download
 
 COPY backend/ .
+# 版本号单一来源是仓库根的 VERSION 文件：不传 --build-arg VERSION 时自动读它，避免各环境构建出版本不一致的镜像。
+COPY VERSION /src/VERSION
 
-ARG VERSION=dev
+ARG VERSION=
 ARG COMMIT=unknown
 ARG BUILDTIME=unknown
 ARG TARGETOS
 ARG TARGETARCH
-RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
-    go build -trimpath -ldflags "-s -w -X lemon/pkg/version.Version=${VERSION} -X lemon/pkg/version.GitCommit=${COMMIT} -X lemon/pkg/version.BuildTime=${BUILDTIME}" \
+RUN V="${VERSION}"; if [ -z "$V" ]; then V="$(cat /src/VERSION)"; fi; \
+    CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
+    go build -trimpath -ldflags "-s -w -X lemon/pkg/version.Version=$V -X lemon/pkg/version.GitCommit=${COMMIT} -X lemon/pkg/version.BuildTime=${BUILDTIME}" \
     -o /out/server ./cmd/server
 
 FROM alpine:3.22
