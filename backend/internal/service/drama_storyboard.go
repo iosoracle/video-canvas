@@ -118,6 +118,18 @@ func enqueueStoryboard(ctx context.Context, tx repository.DramaTx, j *model.Dram
 	return nil
 }
 
+// storyboardStreamProgress 把一次分镜模型调用的流式产出映射成 [from, to) 的进度：
+// 真实产出越多越接近 to，但 to 留到该段真正完成时再报，避免「进度满了却还在跑」。
+// dramaProgress 本身按 10% 档位节流，流式里频繁调用也只有跨档才写库推送。
+func (s *DramaService) storyboardStreamProgress(ctx context.Context, j *model.DramaJob, from, to int) context.Context {
+	received := 0
+	return withStreamActivity(ctx, func(delta int) {
+		received += delta
+		span := to - from
+		_ = s.dramaProgress(ctx, j, from+span*received/(received+600))
+	})
+}
+
 // runStoryboard 读取本集可用资产后复用一期JSON重试，仅在全部输出合法时准备替换。
 func (s *DramaService) runStoryboard(ctx context.Context, run *dramaRun, vars map[string]any, selected []model.DramaEpisode) (*dramaResult, error) {
 	if len(selected) != 1 {
@@ -142,8 +154,12 @@ func (s *DramaService) runStoryboard(ctx context.Context, run *dramaRun, vars ma
 	// 分镜时长由剧本内容决定：建剧时的单集时长不给分镜，模型会把它当目标，把整集压进几十秒、丢掉大部分台词。
 	delete(vars, "episode_seconds")
 	// 创作段：写法都在这一段（内置正文是即梦 / Seedance 分栏，用户可以整段换掉），输出纯文本分镜稿，不解析结构。
-	draft, draftCost, err := s.callDrama(ctx, run.job, &run.snapshot, "storyboard", "", vars, nil)
+	// 创作段是最长的一段：流式产出映射成 0→50% 的进度，避免进度条长时间停在 0% 像卡死。
+	draft, draftCost, err := s.callDrama(s.storyboardStreamProgress(ctx, run.job, 0, 50), run.job, &run.snapshot, "storyboard", "", vars, nil)
 	if err != nil {
+		return nil, err
+	}
+	if err := s.dramaProgress(ctx, run.job, 50); err != nil {
 		return nil, err
 	}
 	// 格式段：系统固定，只拿创作稿与资产清单，负责切段、时长、资产引用和 JSON，不改写法。校验失败只重试这一段，不重跑创作段。
@@ -154,7 +170,7 @@ func (s *DramaService) runStoryboard(ctx context.Context, run *dramaRun, vars ma
 		voiced[asset.NodeID] = asset.HasVoice
 		ids[asset.NodeID] = true
 	}
-	output, formatCost, err := s.callDrama(ctx, run.job, &run.snapshot, "storyboard_format", "", formatVars, func(value any) error {
+	output, formatCost, err := s.callDrama(s.storyboardStreamProgress(ctx, run.job, 50, 90), run.job, &run.snapshot, "storyboard_format", "", formatVars, func(value any) error {
 		out := value.(drama.StoryboardOutput)
 		// 先清理再校验：台词『』里称呼到的人会被还原成文字，不该计入本段配音角色，否则会触发多余的格式段重试
 		out.SanitizeReferences(ids)
@@ -164,6 +180,9 @@ func (s *DramaService) runStoryboard(ctx context.Context, run *dramaRun, vars ma
 		return out.ValidateVoices(input.MaxAudios, voiced)
 	})
 	if err != nil {
+		return nil, err
+	}
+	if err := s.dramaProgress(ctx, run.job, 90); err != nil {
 		return nil, err
 	}
 	result := output.(drama.StoryboardOutput)

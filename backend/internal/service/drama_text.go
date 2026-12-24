@@ -189,6 +189,14 @@ func renderDramaPrompt(step string, vars map[string]any, setting model.DramaProm
 }
 
 // streamDramaText 经LLM网关向Agent模型的渠道发一次对话请求；请求期间任务被取消会中断上游调用。
+// streamActivityKey 携带「流式产出回调」：把模型正在吐字这件事变成可见进度（分镜用）。
+type streamActivityKey struct{}
+
+// withStreamActivity 给一次流式调用挂上产出回调，参数是每段正文/思考增量的 rune 数。
+func withStreamActivity(ctx context.Context, fn func(delta int)) context.Context {
+	return context.WithValue(ctx, streamActivityKey{}, fn)
+}
+
 func (s *DramaService) streamDramaText(ctx context.Context, j *model.DramaJob, snap *provider.Snapshot, prompt string) (*llmgateway.Result, error) {
 	return s.streamText(ctx, snap, prompt, func(c context.Context) error { return s.ensureDramaActive(c, j) })
 }
@@ -230,7 +238,18 @@ func (s *DramaService) streamText(ctx context.Context, snap *provider.Snapshot, 
 			}
 		}
 	}()
-	res, e := s.streamer.Stream(callCtx, tg, req, func(llmgateway.Event) {})
+	// 挂了产出回调时（分镜进度），把每段正文/思考增量的字数报出去，让进度条在长调用里也动起来。
+	activity, _ := ctx.Value(streamActivityKey{}).(func(int))
+	res, e := s.streamer.Stream(callCtx, tg, req, func(ev llmgateway.Event) {
+		if activity == nil {
+			return
+		}
+		if ev.Type == llmgateway.EventText || ev.Type == llmgateway.EventThinking {
+			if n := utf8.RuneCountInString(ev.Text); n > 0 {
+				activity(n)
+			}
+		}
+	})
 	cancel()
 	<-watched
 
