@@ -97,26 +97,6 @@ export function AuthPanel({
               {t("login.registerClosed")}
             </Notice>
           )}
-          {/* 登录方式切换：只在邮件服务启用时显示，做成右上角轻量文字链接，避免与上方「登录/注册」两条分段控件堆叠 */}
-          {config?.email_login_enabled && (
-            <div className="mt-3 flex justify-end">
-              <button
-                type="button"
-                onClick={() => setLoginMethod(loginMethod === "password" ? "code" : "password")}
-                className="text-on-stage-muted hover:text-on-stage inline-flex items-center gap-1 text-xs transition-colors"
-              >
-                {loginMethod === "password" ? (
-                  <>
-                    <ShieldCheck className="size-3.5" /> {t("login.methodCode")}
-                  </>
-                ) : (
-                  <>
-                    <LockKeyhole className="size-3.5" /> {t("login.methodPassword")}
-                  </>
-                )}
-              </button>
-            </div>
-          )}
           {loginMethod === "code" && config?.email_login_enabled ? (
             <CodeLoginForm onSuccess={onCodeLoggedIn} />
           ) : (
@@ -177,15 +157,45 @@ export function AuthPanel({
                   </>
                 )}
               </Button>
-
+            </form>
+          )}
+          {/* 开启邮箱登录：忘记密码居左 + 切换居右同一行；未开启：忘记密码保持居中 */}
+          {config?.email_login_enabled ? (
+            <div className="mt-3 flex items-center">
+              {/* 忘记密码只在密码登录模式出现；邮箱登录模式没有密码可找回 */}
+              {loginMethod === "password" && (
+                <button
+                  type="button"
+                  onClick={() => onModeChange("forgot")}
+                  className="text-on-stage-muted hover:text-on-stage text-sm"
+                >
+                  {t("login.forgot")}
+                </button>
+              )}
               <button
                 type="button"
-                onClick={() => onModeChange("forgot")}
-                className="text-on-stage-muted hover:text-on-stage mx-auto block text-sm"
+                onClick={() => setLoginMethod(loginMethod === "password" ? "code" : "password")}
+                className="text-on-stage-muted hover:text-on-stage ml-auto inline-flex items-center gap-1 text-sm transition-colors"
               >
-                {t("login.forgot")}
+                {loginMethod === "password" ? (
+                  <>
+                    <ShieldCheck className="size-3.5" /> {t("login.methodCode")}
+                  </>
+                ) : (
+                  <>
+                    <LockKeyhole className="size-3.5" /> {t("login.methodPassword")}
+                  </>
+                )}
               </button>
-            </form>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => onModeChange("forgot")}
+              className="text-on-stage-muted hover:text-on-stage mx-auto mt-3 block text-sm"
+            >
+              {t("login.forgot")}
+            </button>
           )}
         </>
       ) : mode === "forgot" ? (

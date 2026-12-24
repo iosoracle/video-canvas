@@ -210,7 +210,7 @@
     "weeksAgo": "{{count}} weeks ago",
     "monthsAgo": "{{count}} months ago",
     "yearsAgo": "{{count}} years ago",
-    "emailCodeLogin": "Email code login",
+    "emailCodeLogin": "Email login",
     "incorrectCode": "Incorrect code"
   },
   "nav": {

@@ -210,7 +210,7 @@
     "weeksAgo": "{{count}} 周前",
     "monthsAgo": "{{count}} 月前",
     "yearsAgo": "{{count}} 年前",
-    "emailCodeLogin": "验证码登录",
+    "emailCodeLogin": "邮箱登录",
     "incorrectCode": "验证码错误"
   },
   "nav": {
