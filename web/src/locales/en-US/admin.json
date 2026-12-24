@@ -209,7 +209,9 @@
     "daysAgo": "{{count}} days ago",
     "weeksAgo": "{{count}} weeks ago",
     "monthsAgo": "{{count}} months ago",
-    "yearsAgo": "{{count}} years ago"
+    "yearsAgo": "{{count}} years ago",
+    "emailCodeLogin": "Email code login",
+    "incorrectCode": "Incorrect code"
   },
   "nav": {
     "ai": "AI configuration",

@@ -51,6 +51,20 @@ export type RegisterResponse = LoginResponse;
 export const login = (data: LoginRequest) => service.post<LoginResponse>("/auth/login", data);
 
 /**
+ * 发送邮箱登录验证码（同邮箱 60 秒内限一次；邮箱是否存在不体现在响应里）
+ * @param data 接收验证码的邮箱
+ */
+export const sendLoginCode = (data: { email: string }) =>
+  service.post<null>("/auth/login/code", data);
+
+/**
+ * 邮箱验证码登录（免密码）；成功返回与密码登录同构的令牌
+ * @param data 邮箱与 6 位验证码
+ */
+export const loginByEmailCode = (data: { email: string; code: string }) =>
+  service.post<LoginResponse>("/auth/login/email-code", data);
+
+/**
  * 注册页配置：决定是否显示注册入口、是否需要验证码
  * @returns 注册开关与是否需要邮箱验证码
  */

@@ -94,6 +94,7 @@ func NewApp(cfg *config.Config) (*App, error) {
 	userSvc := service.NewUserService(service.UserDeps{
 		Repo: userRepo, Cache: userCache, Codes: cache.NewRegisterCodeStore(rdb),
 		ResetCodes: cache.NewPasswordResetCodeStore(rdb), // 与注册码分开命名空间，避免互相覆盖
+		LoginCodes: cache.NewLoginCodeStore(rdb),         // 邮箱验证码登录，独立命名空间
 		Policy:     settingsSvc, Mail: smtpSvc,
 		JWTSecret: cfg.JWT.Secret, JWTIssuer: cfg.JWT.Issuer, JWTExpireHours: cfg.JWT.ExpireHours,
 		Debug: cfg.Server.Mode == "debug", // 仅 debug 模式把验证码打到日志

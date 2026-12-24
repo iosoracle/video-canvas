@@ -1,14 +1,15 @@
-import type { FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, LoaderCircle, LockKeyhole, UserRound } from "lucide-react";
 
-import type { AuthConfig } from "@/api/auth";
+import type { AuthConfig, LoginResponse } from "@/api/auth";
 import { Notice } from "@/components/admin-ui/notice";
 import { Segmented } from "@/components/home/segmented";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
+import { CodeLoginForm } from "./code-login-form";
 import { ForgotForm } from "./forgot-form";
 import { PasswordField } from "./password-field";
 import { RegisterForm } from "./register-form";
@@ -45,6 +46,7 @@ export function AuthPanel({
   onUsernameChange,
   onPasswordChange,
   onSubmit,
+  onCodeLoggedIn,
   onRegistered,
   onPendingReview,
 }: {
@@ -64,10 +66,14 @@ export function AuthPanel({
   onUsernameChange: (value: string) => void;
   onPasswordChange: (value: string) => void;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
+  /** 邮箱验证码登录成功：与密码登录走同一套进入流程 */
+  onCodeLoggedIn: (view: LoginResponse) => void;
   onRegistered: (firstUser: boolean) => void;
   onPendingReview?: () => void;
 }) {
   const { t } = useTranslation("auth");
+  /** 登录方式：密码 / 邮箱验证码；仅登录模式内切换 */
+  const [loginMethod, setLoginMethod] = useState<"password" | "code">("password");
   return (
     <>
       {registerOpen && mode !== "forgot" && (
@@ -91,72 +97,87 @@ export function AuthPanel({
               {t("login.registerClosed")}
             </Notice>
           )}
-          <form className="mt-4 space-y-3" onSubmit={onSubmit}>
-            <div className="relative">
-              <Label htmlFor="username" className="sr-only">
-                {t("login.username")}
-              </Label>
-              <UserRound className={AUTH_ICON} />
-              <Input
-                id="username"
-                name="username"
-                autoComplete="username"
-                required
-                minLength={3}
-                maxLength={64}
-                placeholder={t("login.username")}
-                value={username}
-                onChange={(event) => onUsernameChange(event.target.value)}
-                disabled={loading}
-                className={AUTH_INPUT}
-              />
-            </div>
-            <div className="relative">
-              <Label htmlFor="password" className="sr-only">
-                {t("login.password")}
-              </Label>
-              <LockKeyhole className={AUTH_ICON} />
-              <PasswordField
-                id="password"
-                name="password"
-                autoComplete="current-password"
-                required
-                minLength={6}
-                maxLength={128}
-                placeholder={t("login.password")}
-                value={password}
-                onChange={(event) => onPasswordChange(event.target.value)}
-                disabled={loading}
-                className={AUTH_INPUT}
-              />
-            </div>
+          <Segmented<"password" | "code">
+            variant="chrome"
+            label={t("login.methodLabel")}
+            value={loginMethod}
+            onChange={setLoginMethod}
+            className="mt-4 flex w-full *:flex-1"
+            options={[
+              { value: "password", label: t("login.methodPassword") },
+              { value: "code", label: t("login.methodCode") },
+            ]}
+          />
+          {loginMethod === "code" ? (
+            <CodeLoginForm onSuccess={onCodeLoggedIn} />
+          ) : (
+            <form className="mt-4 space-y-3" onSubmit={onSubmit}>
+              <div className="relative">
+                <Label htmlFor="username" className="sr-only">
+                  {t("login.username")}
+                </Label>
+                <UserRound className={AUTH_ICON} />
+                <Input
+                  id="username"
+                  name="username"
+                  autoComplete="username"
+                  required
+                  minLength={3}
+                  maxLength={64}
+                  placeholder={t("login.username")}
+                  value={username}
+                  onChange={(event) => onUsernameChange(event.target.value)}
+                  disabled={loading}
+                  className={AUTH_INPUT}
+                />
+              </div>
+              <div className="relative">
+                <Label htmlFor="password" className="sr-only">
+                  {t("login.password")}
+                </Label>
+                <LockKeyhole className={AUTH_ICON} />
+                <PasswordField
+                  id="password"
+                  name="password"
+                  autoComplete="current-password"
+                  required
+                  minLength={6}
+                  maxLength={128}
+                  placeholder={t("login.password")}
+                  value={password}
+                  onChange={(event) => onPasswordChange(event.target.value)}
+                  disabled={loading}
+                  className={AUTH_INPUT}
+                />
+              </div>
 
-            {loginError && (
-              <p role="alert" className="text-destructive text-center text-sm">
-                {loginError}
-              </p>
-            )}
-
-            <Button type="submit" size="lg" disabled={loading} className={AUTH_SUBMIT}>
-              {loading ? (
-                <>
-                  <LoaderCircle className="size-4 animate-spin" /> {t("login.submitting")}
-                </>
-              ) : (
-                <>
-                  {t("login.submit")} <ArrowRight className="size-4" />
-                </>
+              {loginError && (
+                <p role="alert" className="text-destructive text-center text-sm">
+                  {loginError}
+                </p>
               )}
-            </Button>
 
-            <button
-              type="button"
-              onClick={() => onModeChange("forgot")}
-              className="text-on-stage-muted hover:text-on-stage mx-auto block text-sm"
-            >
-              {t("login.forgot")}
-            </button>
-          </form>
+              <Button type="submit" size="lg" disabled={loading} className={AUTH_SUBMIT}>
+                {loading ? (
+                  <>
+                    <LoaderCircle className="size-4 animate-spin" /> {t("login.submitting")}
+                  </>
+                ) : (
+                  <>
+                    {t("login.submit")} <ArrowRight className="size-4" />
+                  </>
+                )}
+              </Button>
+
+              <button
+                type="button"
+                onClick={() => onModeChange("forgot")}
+                className="text-on-stage-muted hover:text-on-stage mx-auto block text-sm"
+              >
+                {t("login.forgot")}
+              </button>
+            </form>
+          )}
         </>
       ) : mode === "forgot" ? (
         <ForgotForm onDone={() => onModeChange("login")} />

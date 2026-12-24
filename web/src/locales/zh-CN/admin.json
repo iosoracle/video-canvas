@@ -209,7 +209,9 @@
     "daysAgo": "{{count}} 天前",
     "weeksAgo": "{{count}} 周前",
     "monthsAgo": "{{count}} 月前",
-    "yearsAgo": "{{count}} 年前"
+    "yearsAgo": "{{count}} 年前",
+    "emailCodeLogin": "验证码登录",
+    "incorrectCode": "验证码错误"
   },
   "nav": {
     "ai": "AI 配置",

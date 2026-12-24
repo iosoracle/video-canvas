@@ -71,6 +71,8 @@ type RegisterMail interface {
 	SendVerifyCode(ctx context.Context, to, code string) error
 	// SendPasswordResetCode 向 to 发送找回密码验证码。
 	SendPasswordResetCode(ctx context.Context, to, code string) error
+	// SendLoginCode 向 to 发送邮箱验证码登录的验证码。
+	SendLoginCode(ctx context.Context, to, code string) error
 }
 
 // ClientMeta 是请求方的客户端信息，写进登录记录与用于发码限频。
@@ -85,6 +87,7 @@ type UserDeps struct {
 	Cache      *cache.UserCache // 用户状态缓存，Redis 未启用时是空操作
 	Codes      RegisterCodeStore
 	ResetCodes RegisterCodeStore // 找回密码验证码，与注册码分开存储
+	LoginCodes RegisterCodeStore // 邮箱验证码登录，与注册/找回码分开存储
 	Policy     RegisterPolicy
 	Mail       RegisterMail
 

@@ -283,6 +283,19 @@ func (s *SMTPService) SendVerifyCode(ctx context.Context, to, code string) error
 	})
 }
 
+// SendLoginCode 实现 RegisterMail：发送邮箱验证码登录的验证码邮件。
+func (s *SMTPService) SendLoginCode(ctx context.Context, to, code string) error {
+	cfg, err := s.mailConfig(ctx, true)
+	if err != nil {
+		return err
+	}
+	return s.send(ctx, cfg, model.MailMessage{
+		To:      to,
+		Subject: i18n.T(i18n.FromContext(ctx), "mail.login.subject", "Lemon 登录验证码", nil),
+		Body:    i18n.T(i18n.FromContext(ctx), "mail.login.body", "您正在登录 Lemon，验证码是 {{code}}，10 分钟内有效。如果不是您本人操作，请忽略这封邮件。", map[string]any{"code": code}),
+	})
+}
+
 // SendPasswordResetCode 实现 RegisterMail：发送找回密码验证码邮件。
 func (s *SMTPService) SendPasswordResetCode(ctx context.Context, to, code string) error {
 	cfg, err := s.mailConfig(ctx, true)

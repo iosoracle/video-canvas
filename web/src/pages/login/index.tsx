@@ -5,7 +5,7 @@ import { Clapperboard } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
-import { getAuthConfig, login, type AuthConfig } from "@/api/auth";
+import { getAuthConfig, login, type AuthConfig, type LoginResponse } from "@/api/auth";
 import { Logo } from "@/components/brand/logo";
 import { LanguageSwitcher } from "@/components/language-menu";
 import { ShowcaseCaption } from "@/components/showcase/showcase-caption";
@@ -132,6 +132,12 @@ export default function Login() {
     }
   };
 
+  /** 邮箱验证码登录成功：与密码登录同一套进入流程（欢迎过渡 + 跳转） */
+  const handleCodeLoggedIn = (view: LoginResponse) => {
+    setToken(view.token, view.expire_at, view.role);
+    enter("");
+  };
+
   const handleRegistered = (firstUser: boolean) => {
     if (firstUser) toast.success(t("welcome.firstAdmin"));
     enter("");
@@ -232,6 +238,7 @@ export default function Login() {
               onUsernameChange={setUsername}
               onPasswordChange={setPassword}
               onSubmit={handleSubmit}
+              onCodeLoggedIn={handleCodeLoggedIn}
               onRegistered={handleRegistered}
               onPendingReview={() => setMode("login")}
             />

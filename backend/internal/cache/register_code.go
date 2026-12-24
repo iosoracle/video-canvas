@@ -55,7 +55,20 @@ const (
 	resetCodeKeyPrefix = "reset:code:" // 找回密码验证码，与注册码分开
 	resetLockKeyPrefix = "reset:lock:"
 	resetRateKeyPrefix = "reset:rate:"
+	loginCodeKeyPrefix = "login:code:" // 邮箱验证码登录，与注册/找回码分开
+	loginLockKeyPrefix = "login:lock:"
+	loginRateKeyPrefix = "login:rate:"
 )
+
+// NewLoginCodeStore 是邮箱验证码登录专用的验证码存储：与注册码、找回码使用不同的 key 前缀，互不覆盖。
+func NewLoginCodeStore(rdb *redis.Client) RegisterCodeStore {
+	if rdb == nil {
+		return NewMemoryRegisterCodeStore(time.Now)
+	}
+	return &redisRegisterCodeStore{
+		rdb: rdb, codePrefix: loginCodeKeyPrefix, lockPrefix: loginLockKeyPrefix, ratePrefix: loginRateKeyPrefix,
+	}
+}
 
 // ---------------------------------------------------------------------------
 // Redis 实现

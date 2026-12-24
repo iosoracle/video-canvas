@@ -32,7 +32,7 @@ func newUserSvc(repo *fakeUserRepo, mutate func(*UserDeps)) (*UserService, *fake
 	policy := &fakePolicy{enabled: true, initial: 20}
 	codes := cache.NewMemoryRegisterCodeStore(time.Now)
 	deps := UserDeps{
-		Repo: repo, Cache: noCache(), Codes: codes, Policy: policy, Mail: mail,
+		Repo: repo, Cache: noCache(), Codes: codes, LoginCodes: cache.NewMemoryRegisterCodeStore(time.Now), Policy: policy, Mail: mail,
 		JWTSecret: testJWTSecret, JWTIssuer: "test", JWTExpireHours: 1,
 	}
 	if mutate != nil {

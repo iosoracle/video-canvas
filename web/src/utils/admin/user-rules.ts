@@ -422,12 +422,19 @@ export function parseUserAgent(ua: string): string {
 
 /** 登录记录结果的展示：文案与 Tag 语气 */
 export function loginResultView(
-  kind: "login" | "register" | "reset",
-  result: "ok" | "badpw" | "blocked",
+  kind: "login" | "register" | "reset" | "email_code",
+  result: "ok" | "badpw" | "blocked" | "badcode",
 ): { label: string; tone: "success" | "danger" | "info" } {
   if (kind === "register") return { label: i18n.t("admin:userManagement.register"), tone: "info" };
   if (kind === "reset")
     return { label: i18n.t("admin:userManagement.resetPassword"), tone: "info" };
+  if (kind === "email_code") {
+    if (result === "badcode")
+      return { label: i18n.t("admin:userManagement.incorrectCode"), tone: "danger" };
+    if (result === "blocked")
+      return { label: i18n.t("admin:userManagement.accountDisabled"), tone: "danger" };
+    return { label: i18n.t("admin:userManagement.emailCodeLogin"), tone: "info" };
+  }
   if (result === "badpw")
     return { label: i18n.t("admin:userManagement.incorrectPassword"), tone: "danger" };
   if (result === "blocked")

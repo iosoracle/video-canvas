@@ -86,6 +86,33 @@ func (h *UserHandler) ResetPasswordByEmail(c *gin.Context) {
 	response.OK(c, nil)
 }
 
+// SendLoginCode 给邮箱发送登录验证码（POST /auth/login/code）。
+func (h *UserHandler) SendLoginCode(c *gin.Context) {
+	var req model.SendLoginCodeReq
+	if !BindJSON(c, &req) {
+		return
+	}
+	if err := h.svc.SendLoginCode(c.Request.Context(), req.Email, clientMeta(c)); err != nil {
+		response.Fail(c, err)
+		return
+	}
+	response.OK(c, nil)
+}
+
+// LoginByEmailCode 用邮箱验证码登录，返回 JWT token、过期时间与角色（POST /auth/login/email-code）。
+func (h *UserHandler) LoginByEmailCode(c *gin.Context) {
+	var req model.LoginByEmailCodeReq
+	if !BindJSON(c, &req) {
+		return
+	}
+	view, err := h.svc.LoginByEmailCode(c.Request.Context(), req.Email, req.Code, clientMeta(c))
+	if err != nil {
+		response.Fail(c, err)
+		return
+	}
+	response.OK(c, view)
+}
+
 // Login 用户登录，返回 JWT token、过期时间与角色（POST /auth/login）。
 func (h *UserHandler) Login(c *gin.Context) {
 	var req model.LoginUserReq

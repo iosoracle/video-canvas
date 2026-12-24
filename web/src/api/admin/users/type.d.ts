@@ -163,9 +163,9 @@ export interface UserLoginItem {
   /** 记录 ID */
   id: number;
   /** login 登录，register 注册，reset 用邮箱验证码自助重置密码 */
-  kind: "login" | "register" | "reset";
+  kind: "login" | "register" | "reset" | "email_code";
   /** ok 成功，badpw 密码错误，blocked 账号已停用 */
-  result: "ok" | "badpw" | "blocked";
+  result: "ok" | "badpw" | "blocked" | "badcode";
   /** 来源 IP */
   ip: string;
   /** 原始 User-Agent */

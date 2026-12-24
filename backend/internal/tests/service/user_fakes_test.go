@@ -309,6 +309,13 @@ func (m *fakeMail) SendPasswordResetCode(ctx context.Context, to, code string) e
 	return m.SendVerifyCode(ctx, to, code)
 }
 
+func (m *fakeMail) SendLoginCode(ctx context.Context, to, code string) error {
+	if m.block != nil {
+		<-m.block
+	}
+	return m.SendVerifyCode(ctx, to, code)
+}
+
 func (m *fakeMail) lastCode() string {
 	m.mu.Lock()
 	defer m.mu.Unlock()
