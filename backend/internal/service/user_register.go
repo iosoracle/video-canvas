@@ -29,9 +29,9 @@ const (
 
 // registerState 汇总“能不能注册、要不要验证码”所需的现状。
 type registerState struct {
-	open           bool // 当前是否开放注册
-	verifyRequired bool // 注册是否需要邮箱验证码
-	smtpOn         bool // SMTP 是否已启用
+	open           bool   // 当前是否开放注册
+	verifyRequired bool   // 注册是否需要邮箱验证码
+	smtpOn         bool   // SMTP 是否已启用
 	initialStatus  string // 新用户初始状态（active / disabled）
 }
 
@@ -66,7 +66,7 @@ func (s *UserService) AuthConfig(ctx context.Context) (*model.AuthConfigView, er
 	if err != nil {
 		return nil, err
 	}
-	return &model.AuthConfigView{RegisterEnabled: st.open, EmailVerifyRequired: st.verifyRequired}, nil
+	return &model.AuthConfigView{RegisterEnabled: st.open, EmailVerifyRequired: st.verifyRequired, EmailLoginEnabled: st.smtpOn}, nil
 }
 
 // normalizeEmail 去掉首尾空白并转小写：邮箱大小写不敏感，库里统一存小写。

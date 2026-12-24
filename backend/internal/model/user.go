@@ -82,6 +82,7 @@ type LoginByEmailCodeReq struct {
 type AuthConfigView struct {
 	RegisterEnabled     bool `json:"register_enabled"`      // 当前是否开放注册
 	EmailVerifyRequired bool `json:"email_verify_required"` // 注册是否需要邮箱验证码
+	EmailLoginEnabled   bool `json:"email_login_enabled"`   // 邮箱验证码登录是否可用（SMTP 启用时才显示入口）
 }
 
 // LoginView 是登录 / 注册即登录的响应。

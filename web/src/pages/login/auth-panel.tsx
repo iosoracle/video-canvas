@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, LoaderCircle, LockKeyhole, UserRound } from "lucide-react";
+import { ArrowRight, LoaderCircle, LockKeyhole, ShieldCheck, UserRound } from "lucide-react";
 
 import type { AuthConfig, LoginResponse } from "@/api/auth";
 import { Notice } from "@/components/admin-ui/notice";
@@ -97,18 +97,27 @@ export function AuthPanel({
               {t("login.registerClosed")}
             </Notice>
           )}
-          <Segmented<"password" | "code">
-            variant="chrome"
-            label={t("login.methodLabel")}
-            value={loginMethod}
-            onChange={setLoginMethod}
-            className="mt-4 flex w-full *:flex-1"
-            options={[
-              { value: "password", label: t("login.methodPassword") },
-              { value: "code", label: t("login.methodCode") },
-            ]}
-          />
-          {loginMethod === "code" ? (
+          {/* 登录方式切换：只在邮件服务启用时显示，做成右上角轻量文字链接，避免与上方「登录/注册」两条分段控件堆叠 */}
+          {config?.email_login_enabled && (
+            <div className="mt-3 flex justify-end">
+              <button
+                type="button"
+                onClick={() => setLoginMethod(loginMethod === "password" ? "code" : "password")}
+                className="text-on-stage-muted hover:text-on-stage inline-flex items-center gap-1 text-xs transition-colors"
+              >
+                {loginMethod === "password" ? (
+                  <>
+                    <ShieldCheck className="size-3.5" /> {t("login.methodCode")}
+                  </>
+                ) : (
+                  <>
+                    <LockKeyhole className="size-3.5" /> {t("login.methodPassword")}
+                  </>
+                )}
+              </button>
+            </div>
+          )}
+          {loginMethod === "code" && config?.email_login_enabled ? (
             <CodeLoginForm onSuccess={onCodeLoggedIn} />
           ) : (
             <form className="mt-4 space-y-3" onSubmit={onSubmit}>

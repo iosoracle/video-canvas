@@ -71,6 +71,10 @@ func TestUserService_AuthConfig(t *testing.T) {
 			if err != nil || got.RegisterEnabled != tt.wantEnabled || got.EmailVerifyRequired != tt.wantVerifyOn {
 				t.Fatalf("期望 enabled=%v verify=%v，实际 %+v %v", tt.wantEnabled, tt.wantVerifyOn, got, err)
 			}
+			// 邮箱验证码登录入口只在 SMTP 启用时开放
+			if got.EmailLoginEnabled != tt.smtp {
+				t.Fatalf("邮箱登录可用应等于 SMTP 启用=%v，实际 %+v", tt.smtp, got)
+			}
 		})
 	}
 }

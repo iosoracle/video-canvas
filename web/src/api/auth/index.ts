@@ -26,6 +26,8 @@ export interface AuthConfig {
   register_enabled: boolean;
   /** 注册是否需要邮箱验证码；false 表示全新环境的首个账号，免验证 */
   email_verify_required: boolean;
+  /** 邮箱验证码登录是否可用；仅 SMTP 启用时为 true，登录页据此显示切换入口 */
+  email_login_enabled?: boolean;
 }
 
 /** 注册请求参数 */
