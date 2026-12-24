@@ -205,15 +205,31 @@ export function ModelDialog({
 
       {/* 页签（JSON 视图下隐藏） */}
       {mode === "form" ? (
-        <UnderlineTabs>
-          {TABS.map((item) => (
-            <UnderlineTab key={item.id} selected={tab === item.id} onClick={() => setTab(item.id)}>
-              <item.icon />
-              {item.label}
-              <TabDot checks={checks.filter((check) => check.tab === item.id)} />
-            </UnderlineTab>
-          ))}
-        </UnderlineTabs>
+        <div className="relative">
+          <UnderlineTabs>
+            {TABS.map((item) => (
+              <UnderlineTab
+                key={item.id}
+                selected={tab === item.id}
+                onClick={() => setTab(item.id)}
+              >
+                <item.icon />
+                {item.label}
+                <TabDot checks={checks.filter((check) => check.tab === item.id)} />
+              </UnderlineTab>
+            ))}
+          </UnderlineTabs>
+          {/* 表单没覆盖的字段（如 agent 的 extra_body）走 JSON 编辑；JSON 是事实来源，切回表单不丢未知字段 */}
+          <Button
+            size="xs"
+            variant="ghost"
+            className="absolute top-1/2 right-4 -translate-y-1/2"
+            onClick={() => ws.switchMode("json")}
+          >
+            <Braces />
+            JSON 编辑
+          </Button>
+        </div>
       ) : (
         <div className="flex items-center gap-2 border-b px-6 py-2.5 text-sm">
           <Braces className="size-4" />
