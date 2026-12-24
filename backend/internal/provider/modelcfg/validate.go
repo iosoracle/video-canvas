@@ -5,6 +5,7 @@
 package modelcfg
 
 import (
+	"encoding/json"
 	"fmt"
 	"reflect"
 	"regexp"
@@ -138,6 +139,7 @@ func validateModel(m *ModelConfig, issues *[]Issue) {
 	}
 	validateIdleTimeout(m, add)
 	validateContentStall(m, add)
+	validateExtraBody(m, add)
 	validateChannels(m.Kind, m.Channels, add)
 	validateCapabilities(m.Kind, &m.Capabilities, issues)
 	if m.Kind == KindAgent && m.Capabilities.Video && (len(m.Channels) != 1 || m.Channels[0].Format() != APIFormatGemini) {
@@ -172,6 +174,39 @@ func validateContentStall(m *ModelConfig, add func(path, msg string)) {
 	}
 	if d := m.ContentStall.D(); d < minContentStall || d > maxContentStall {
 		add("content_stall_timeout", "必须在 30s – 15m 之间（不填用平台默认 3m）")
+	}
+}
+
+// extraBodyReserved 是网关自有的请求体核心字段，extra_body 不允许覆盖，免得改坏协议或注入消息。
+var extraBodyReserved = map[string]bool{"model": true, "messages": true, "stream": true, "stream_options": true, "tools": true, "max_tokens": true, "temperature": true}
+
+// validateExtraBody 校验 Agent 模型的附加请求体字段：只有走 LLM 网关的 Agent 模型生效；Gemini 格式翻译后不认识这些字段，拒绝配置免得误导。
+func validateExtraBody(m *ModelConfig, add func(path, msg string)) {
+	if len(m.ExtraBody) == 0 {
+		return
+	}
+	if m.Kind != KindAgent {
+		add("extra_body", "只有 Agent 模型可以配置附加请求体字段")
+		return
+	}
+	if len(m.Channels) > 0 && m.Channels[0].Format() != APIFormatOpenAI {
+		add("extra_body", "只支持 openai 接口格式")
+	}
+	if len(m.ExtraBody) > 16 {
+		add("extra_body", "最多 16 个字段")
+	}
+	raw, err := json.Marshal(m.ExtraBody)
+	if err != nil {
+		add("extra_body", "无法序列化为 JSON")
+		return
+	}
+	if len(raw) > 4096 {
+		add("extra_body", "总大小不能超过 4KB")
+	}
+	for k := range m.ExtraBody {
+		if extraBodyReserved[k] {
+			add("extra_body."+k, "核心请求字段由平台管理，不能覆盖")
+		}
 	}
 }
 

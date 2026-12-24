@@ -6,6 +6,9 @@ import (
 	"strings"
 )
 
+// reservedBodyKeys 是网关自有的核心请求体字段，extra_body 不能覆盖。
+var reservedBodyKeys = map[string]bool{"model": true, "messages": true, "stream": true, "stream_options": true, "tools": true, "max_tokens": true, "temperature": true}
+
 // chatEndpoint 是 OpenAI 格式请求路径里版本段之后的部分；版本段默认 /v1（渠道的 base_url 不含 /v1），可由 Target.PathPrefix 改。
 const chatEndpoint = "/chat/completions"
 
@@ -64,6 +67,15 @@ func BuildBody(tg Target, req Request) ([]byte, error) {
 	}
 	if req.Temperature != nil {
 		body["temperature"] = *req.Temperature
+	}
+	// extra_body：模型配置的上游专用字段。核心字段受保护——配置校验已拒绝覆盖，这里再兜底一次；Gemini 翻译不认识这些字段，跳过。
+	if tg.Format != FormatGemini {
+		for k, v := range tg.ExtraBody {
+			if reservedBodyKeys[k] {
+				continue
+			}
+			body[k] = v
+		}
 	}
 	return json.Marshal(body)
 }

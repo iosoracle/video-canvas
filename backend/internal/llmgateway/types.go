@@ -117,6 +117,7 @@ type Target struct {
 	MaxConcurrency int               // 同时在途的请求数上限，0 不限
 	IdleTimeout    time.Duration     // 上游多久没发数据就判定超时（含等首字节）；0 用网关默认值。来自模型配置，不同模型的首字耗时差别很大
 	ContentStall   time.Duration     // 已经收到数据之后，正文多久没有增长就判定停滞；0 用网关默认值。防的是"思考增量/心跳不断、正文永不出、流也不结束"
+	ExtraBody      map[string]any    // Agent 模型配置的 extra_body：合并进 OpenAI 请求体的附加字段（如 disable_content_moderation）；Gemini 格式忽略
 }
 
 // Usage 是上游报告的 Token 用量。
