@@ -233,7 +233,7 @@ export function AgentComposer({
         <span className="min-w-1 flex-1" />
         <AgentModelMenu models={models} modelKey={modelKey} busy={busy} />
         <ContextRing tokens={context.tokens} window={context.window} />
-        <ChromeTooltip label={sendLabel} shortcut={stopMode ? "Esc" : "Enter"} side="top">
+        <ChromeTooltip label={sendLabel} shortcut={stopMode ? "Esc" : "⌘/Ctrl+Enter"} side="top">
           <motion.button
             type="button"
             aria-label={sendLabel}

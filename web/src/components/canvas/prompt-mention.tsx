@@ -563,7 +563,7 @@ export type PromptEditorHandle = {
 
 /**
  * 提示词编辑器：纯文本 + 素材 chip（设计稿 6.7）。value 是带 `@[名字](id)` token 的纯文本，
- * 输入 @ 弹出引用菜单。小框 Enter 发送、Shift+Enter 换行；大框 Enter 换行、⌘Enter 发送；组字中的 Enter 不算。
+ * 输入 @ 弹出引用菜单。大小框一致：Enter 换行、⌘/Ctrl+Enter 发送、Shift+Enter 硬换行；组字中的 Enter 不算。
  */
 export function PromptEditor({
   ref,
@@ -716,8 +716,8 @@ export function PromptEditor({
           return false;
         }
         if (event.key !== "Enter" || event.shiftKey) return false;
-        // 大编辑框里写长文，回车只换行，⌘Enter 才发
-        if (large && !event.metaKey && !event.ctrlKey) return false;
+        // 回车只换行（小框也一样，避免误触提交），⌘/Ctrl+Enter 才发送
+        if (!event.metaKey && !event.ctrlKey) return false;
         event.preventDefault();
         onSubmit();
         return true;

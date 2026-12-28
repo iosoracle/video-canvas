@@ -295,8 +295,8 @@ function handleMenuKey(
 }
 
 /**
- * 输入区的编辑器：文字 + 行内 chip（节点、模型、技能、附件）。Enter 发送，Shift+Enter 换行，
- * @ 弹出节点列表（向上），输入法选字时的回车不算发送。文本形式见 editor-doc。
+ * 输入区的编辑器：文字 + 行内 chip（节点、模型、技能、附件）。Enter 换行、⌘/Ctrl+Enter 发送，
+ * Shift+Enter 硬换行，@ 弹出节点列表（向上），输入法选字时的回车不算发送。文本形式见 editor-doc。
  */
 export function AgentEditor({
   handleRef,
@@ -475,6 +475,8 @@ export function AgentEditor({
           return true;
         }
         if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+          // Enter 只换行，⌘/Ctrl+Enter 才发送，防误触提交；Shift+Enter 与组字行为不变
+          if (!event.metaKey && !event.ctrlKey) return false;
           event.preventDefault();
           submit();
           return true;
