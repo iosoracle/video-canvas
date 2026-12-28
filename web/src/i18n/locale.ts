@@ -8,6 +8,12 @@ export const LOCALES = ["zh-CN", "zh-TW", "en-US"] as const;
 
 export type Locale = (typeof LOCALES)[number];
 
+/**
+ * 语言菜单里可选择的语言。简体中文只是不在菜单里展示（老用户本地/账号里存的 zh-CN 仍然生效），
+ * 语言本身与翻译都保留；默认语言见 detectLocale。
+ */
+export const SELECTABLE_LOCALES: readonly Locale[] = ["en-US", "zh-TW"];
+
 /** 源语言，也是翻译缺失时的兜底 */
 export const SOURCE_LOCALE: Locale = "zh-CN";
 
@@ -24,13 +30,14 @@ export function toLocale(value: unknown): Locale | null {
 }
 
 /**
- * 按浏览器语言判定：zh-Hant/zh-TW/zh-HK/zh-MO 用繁体，其他 zh* 用简体，其余一律英文
+ * 按浏览器语言判定：zh-Hant/zh-TW/zh-HK/zh-MO 用繁体，其余（含简体中文浏览器）一律默认英文。
+ * 简体中文已从语言菜单移除，不再自动检测。
  * @param languages navigator.languages
  */
 export function detectLocale(languages: readonly string[]): Locale {
   for (const lang of languages) {
     if (/^zh\b/i.test(lang)) {
-      return /^zh-(tw|hk|mo|hant)\b/i.test(lang) ? "zh-TW" : "zh-CN";
+      return /^zh-(tw|hk|mo|hant)\b/i.test(lang) ? "zh-TW" : "en-US";
     }
   }
   return "en-US";

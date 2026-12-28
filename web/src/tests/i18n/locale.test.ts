@@ -3,13 +3,13 @@ import { describe, expect, test } from "bun:test";
 import { detectLocale, reconcileWithServer, resolveInitialLocale, toLocale } from "@/i18n/locale";
 
 describe("detectLocale：按浏览器语言判定", () => {
-  test("浏览器语言里有 zh* 用简体中文", () => {
-    expect(detectLocale(["zh-CN"])).toBe("zh-CN");
+  test("繁体浏览器用繁体，简体浏览器默认英文", () => {
     expect(detectLocale(["zh-TW", "en"])).toBe("zh-TW");
     expect(detectLocale(["zh-Hant"])).toBe("zh-TW");
     expect(detectLocale(["zh-HK"])).toBe("zh-TW");
-    expect(detectLocale(["zh-CN"])).toBe("zh-CN");
-    expect(detectLocale(["en-US", "zh"])).toBe("zh-CN");
+    expect(detectLocale(["zh-CN"])).toBe("en-US");
+    expect(detectLocale(["zh"])).toBe("en-US");
+    expect(detectLocale(["en-US", "zh"])).toBe("en-US");
   });
 
   test("没有 zh* 一律英文", () => {
@@ -25,8 +25,9 @@ describe("resolveInitialLocale：启动时的语言", () => {
     expect(resolveInitialLocale("zh-CN", ["en-US"])).toBe("zh-CN");
   });
 
-  test("本地没有或值不合法时按浏览器判定", () => {
-    expect(resolveInitialLocale(null, ["zh-CN"])).toBe("zh-CN");
+  test("本地没有或值不合法时按浏览器判定，简体中文浏览器也默认英文", () => {
+    expect(resolveInitialLocale(null, ["zh-CN"])).toBe("en-US");
+    expect(resolveInitialLocale(null, ["zh-TW"])).toBe("zh-TW");
     expect(resolveInitialLocale("fr-FR", ["en-US"])).toBe("en-US");
   });
 });

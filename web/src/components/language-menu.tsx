@@ -12,10 +12,10 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { LOCALES, toLocale } from "@/i18n/locale";
+import { SELECTABLE_LOCALES, toLocale } from "@/i18n/locale";
 import { LOCALE_NAMES, useLocale } from "@/i18n/use-locale";
 
-/** 两种语言的单选项，菜单和子菜单共用 */
+/** 可选语言的单选项，菜单和子菜单共用；简体中文不在选项里（存量设置仍生效） */
 function LocaleOptions() {
   const { locale, setLocale } = useLocale();
   return (
@@ -26,7 +26,7 @@ function LocaleOptions() {
         if (next) setLocale(next);
       }}
     >
-      {LOCALES.map((item) => (
+      {SELECTABLE_LOCALES.map((item) => (
         <DropdownMenuRadioItem key={item} value={item} lang={item}>
           {LOCALE_NAMES[item]}
         </DropdownMenuRadioItem>
