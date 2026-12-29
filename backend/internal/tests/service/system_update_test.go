@@ -75,12 +75,25 @@ func TestSystemUpdateService_CheckUpdate(t *testing.T) {
 			{"0.7.4-beta.1", "0.7.3", false},
 			{"1.0.0", "0.9.0", false},
 			{"v0.3.2", "0.3.3", true}, // 带 v 前缀的构建也能比较
+			{"0.8.6", "0.8.6.1", true},   // 四段修订号比三段新
+			{"0.8.6.1", "0.8.6", false},
+			{"0.8.6.1", "0.8.7", true},
+			{"0.8.6.1", "0.8.6.1", false},
+			{"0.8.6.2", "0.8.6.10", true}, // 修订号按数字比，不是字符串
 		}
 		for _, c := range cases {
 			v := newSystem(c.current, &fakeReleases{rel: release(c.latest)}, newClock(), true).CheckUpdate(ctx, false)
 			if v.HasUpdate != c.want {
 				t.Fatalf("当前 %s、最新 %s：has_update 应为 %v，得到 %+v", c.current, c.latest, c.want, v)
 			}
+		}
+	})
+
+	t.Run("四段修订号是正式版本，不算开发构建", func(t *testing.T) {
+		rel := &fakeReleases{rel: release("0.8.7")}
+		v := newSystem("0.8.6.1", rel, newClock(), true).CheckUpdate(ctx, false)
+		if v.DevBuild || !v.HasUpdate || v.Current != "0.8.6.1" {
+			t.Fatalf("%+v", v)
 		}
 	})
 

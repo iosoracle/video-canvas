@@ -153,12 +153,12 @@ func buildUpdateView(current string, rel *model.ReleaseInfo, now time.Time) *mod
 	}
 }
 
-// parseSemver 提取版本号的三段数字，允许带预发布后缀。
-func parseSemver(v string) ([3]int, bool) {
-	var out [3]int
+// parseSemver 提取版本号的三段或四段数字（第四段是修订号，如 0.8.6.1；三段缺省按 0），允许带预发布后缀。
+func parseSemver(v string) ([4]int, bool) {
+	var out [4]int
 	core, _, _ := strings.Cut(strings.TrimPrefix(v, "v"), "-")
 	parts := strings.Split(core, ".")
-	if len(parts) != 3 {
+	if len(parts) != 3 && len(parts) != 4 {
 		return out, false
 	}
 	for i, p := range parts {
@@ -171,7 +171,7 @@ func parseSemver(v string) ([3]int, bool) {
 	return out, true
 }
 
-// semverGreater 判断 a 是否比 b 新。同一组三段数字下，正式版优先于预发布版。
+// semverGreater 判断 a 是否比 b 新。同一组数字下，正式版优先于预发布版。
 func semverGreater(a, b string) bool {
 	va, okA := parseSemver(a)
 	vb, okB := parseSemver(b)
