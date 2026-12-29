@@ -44,6 +44,16 @@ func SanitizeRaw(body []byte, tg Target, lim RawLimits) ([]byte, error) {
 	if n := capTokens(requestedTokens(in), lim.MaxTokens); n > 0 {
 		out["max_tokens"] = n
 	}
+	// extra_body：模型配置的上游专用字段（如 disable_content_moderation）。与 BuildBody 同规矩：
+	// 核心字段受保护，Gemini 翻译不认识这些字段，跳过。Agent 主对话走透传，这里不合并就会丢。
+	if tg.Format != FormatGemini {
+		for k, v := range tg.ExtraBody {
+			if reservedBodyKeys[k] {
+				continue
+			}
+			out[k] = v
+		}
+	}
 	return json.Marshal(out)
 }
 
