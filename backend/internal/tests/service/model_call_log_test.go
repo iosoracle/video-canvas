@@ -90,6 +90,9 @@ func TestModelCallLogList(t *testing.T) {
 	if first.URL != "https://api.up.example/v1/generation" || first.Method != "POST" || first.TaskID != 80 || first.ProviderTaskID != "task_abc" {
 		t.Fatalf("provider 请求信息不对：%+v", first)
 	}
+	if first.UpstreamRequestID != "up-req-1" {
+		t.Fatalf("provider 应提取上游请求 ID：%+v", first)
+	}
 	if !strings.Contains(first.ReqBody, "mtree/Strawberry1.0") || !strings.Contains(first.RespBody, "task_abc") || first.RespStatus != 200 || first.Status != "ok" {
 		t.Fatalf("provider 正文 / 状态不对：%+v", first)
 	}
@@ -185,5 +188,28 @@ func TestModelCallLogMissingFile(t *testing.T) {
 	empty := NewModelCallLogService("")
 	if page, err := empty.List(&model.ListModelCallReq{}); err != nil || page.Total != 0 {
 		t.Fatalf("未开启 payload 应返回空列表：%+v err=%v", page, err)
+	}
+}
+
+// 上游请求 ID：llm 响应头优先；头没有时退回响应体 request_id / Request id 文本；可按它搜索。
+func TestModelCallLogUpstreamRequestID(t *testing.T) {
+	withHeader := `{"msg":"payload","time":"2026-12-23T04:00:00.000Z","call_id":"h1","kind":"llm","purpose":"agent.main","request":{"method":"POST","url":"https://up.example/v1/chat/completions","body":"{}"},"response":{"status":200,"text":"ok","headers":{"X-Request-Id":"up-llm-1"}},"latency_ms":10}`
+	bodyJSON := `{"msg":"payload","time":"2026-12-23T04:01:00.000Z","call_id":"h2","kind":"llm","purpose":"drama.scripts","request":{"method":"POST","url":"https://up.example/v1/chat/completions","body":"{}"},"response":{"status":200,"text":"{\"request_id\":\"dash-req-9\"}"},"latency_ms":10}`
+	bodyText := `{"msg":"payload","time":"2026-12-23T04:02:00.000Z","call_id":"h3","kind":"llm","purpose":"gen.submit","request":{"method":"POST","url":"https://up.example/v3/tasks","body":"{}"},"response":{"status":403,"error_body":"The request failed. Request id: 0217973291197844e5"},"error":"AccessDenied","latency_ms":10}`
+	svc := NewModelCallLogService(writePayloadLog(t, withHeader, bodyJSON, bodyText))
+	page, err := svc.List(&model.ListModelCallReq{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	byID := map[string]string{}
+	for _, it := range page.List {
+		byID[it.CallID] = it.UpstreamRequestID
+	}
+	if byID["h1"] != "up-llm-1" || byID["h2"] != "dash-req-9" || byID["h3"] != "0217973291197844e5" {
+		t.Fatalf("上游请求 ID 提取不对：%v", byID)
+	}
+	hit, err := svc.List(&model.ListModelCallReq{Q: "up-llm-1"})
+	if err != nil || hit.Total != 1 || hit.List[0].CallID != "h1" {
+		t.Fatalf("应能按上游请求 ID 搜到调用：%+v err=%v", hit, err)
 	}
 }

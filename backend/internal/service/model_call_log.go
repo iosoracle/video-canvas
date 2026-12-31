@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"encoding/json"
 	"os"
+	"regexp"
 	"sort"
 	"strings"
 
@@ -175,7 +176,7 @@ func matchModelCall(it *model.ModelCallItem, req *model.ListModelCallReq) bool {
 		return false
 	}
 	if q := strings.ToLower(strings.TrimSpace(req.Q)); q != "" {
-		hay := strings.ToLower(strings.Join([]string{it.CallID, it.RequestID, it.RunID, it.ModelKey, it.UpstreamModel,
+		hay := strings.ToLower(strings.Join([]string{it.CallID, it.RequestID, it.UpstreamRequestID, it.RunID, it.ModelKey, it.UpstreamModel,
 			it.URL, it.Purpose, it.ProviderTaskID, it.Error, it.ReqBody, it.RespBody}, "\n"))
 		if !strings.Contains(hay, q) {
 			return false
@@ -237,11 +238,47 @@ func normalizeModelCall(rec map[string]any) model.ModelCallItem {
 			it.UpstreamModel = mcStr(body, "model")
 		}
 	}
+	it.UpstreamRequestID = upstreamRequestID(rec, it.RespBody)
 	it.Status = "ok"
 	if it.Error != "" || it.RespStatus >= 400 {
 		it.Status = "error"
 	}
 	return it
+}
+
+// upstreamIDHeaders 是上游常用的请求定位响应头，按优先级取第一个非空。
+var upstreamIDHeaders = []string{"x-request-id", "x-trace-id", "request-id", "x-ms-request-id", "x-amzn-requestid", "x-tt-logid"}
+
+var (
+	upstreamIDJSONRe = regexp.MustCompile(`"request_id"\s*:\s*"([^"]+)"`)
+	upstreamIDTextRe = regexp.MustCompile(`Request id: ([0-9a-zA-Z]+)`)
+)
+
+// upstreamRequestID 提取上游请求 ID：先取响应头（llm/http 在 response，provider 在 parse 钩子输入），
+// 头里没有再找响应体里的 request_id（DashScope 风格）或错误文本里的 Request id: xxx（BytePlus 风格）。
+func upstreamRequestID(rec map[string]any, respBody string) string {
+	headers := mcStrMap(mcMap(rec, "response"), "headers")
+	if len(headers) == 0 {
+		if resp := providerResp(rec); resp != nil {
+			headers = mcStrMap(resp, "headers")
+		}
+	}
+	lower := make(map[string]string, len(headers))
+	for k, v := range headers {
+		lower[strings.ToLower(k)] = v
+	}
+	for _, k := range upstreamIDHeaders {
+		if v := lower[k]; v != "" {
+			return v
+		}
+	}
+	if m := upstreamIDJSONRe.FindStringSubmatch(respBody); m != nil {
+		return m[1]
+	}
+	if m := upstreamIDTextRe.FindStringSubmatch(respBody); m != nil {
+		return m[1]
+	}
+	return ""
 }
 
 // providerHook 返回 steps 里第一个名字命中的钩子（kind=provider 的记录才有 steps）。

@@ -305,7 +305,10 @@
     "reqBody": "请求体",
     "respBody": "响应体",
     "steps": "插件步骤",
-    "noBody": "（无内容）"
+    "noBody": "（无内容）",
+    "upstreamId": "上游请求 ID",
+    "reqHeaders": "请求头",
+    "respHeaders": "响应头"
   },
   "tokens": {
     "purposeRequired": "请填写用途",

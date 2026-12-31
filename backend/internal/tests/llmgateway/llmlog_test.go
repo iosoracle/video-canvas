@@ -70,6 +70,7 @@ func byEvent(lines []map[string]any, ev string) []map[string]any {
 func TestLLMLog_SuccessWritesCallLineAndPayload(t *testing.T) {
 	readApp, readPayload := logFiles(t)
 	up := newUpstream(t, func(w http.ResponseWriter, _ *http.Request, _ []byte) {
+		w.Header().Set("x-request-id", "up-llm-req-1")
 		sse(w, `{"id":"c1","choices":[{"index":0,"delta":{"reasoning_content":"想一想"},"finish_reason":null}]}`,
 			chunk(`{"content":"剧本全文"}`, "stop"), usageChunk(120, 30, 100), "[DONE]")
 	})
@@ -119,6 +120,16 @@ func TestLLMLog_SuccessWritesCallLineAndPayload(t *testing.T) {
 	}
 	if strings.Contains(req["body"].(string), "sk-secret-key") {
 		t.Error("payload 里不能有渠道 Key")
+	}
+	hs, _ := resp["headers"].(map[string]any)
+	found := ""
+	for k, v := range hs {
+		if strings.EqualFold(k, "x-request-id") {
+			found, _ = v.(string)
+		}
+	}
+	if found != "up-llm-req-1" {
+		t.Errorf("payload 应带上游响应头里的请求 ID：%v", resp)
 	}
 }
 

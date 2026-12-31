@@ -305,7 +305,10 @@
     "reqBody": "請求體",
     "respBody": "響應體",
     "steps": "外掛步驟",
-    "noBody": "（無內容）"
+    "noBody": "（無內容）",
+    "upstreamId": "上游請求 ID",
+    "reqHeaders": "請求頭",
+    "respHeaders": "響應頭"
   },
   "tokens": {
     "purposeRequired": "請填寫用途",

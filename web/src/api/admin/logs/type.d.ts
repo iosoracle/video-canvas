@@ -80,6 +80,8 @@ export interface ModelCallItem {
   /** 生成任务数字 id（provider 才有，0 表示没有） */
   task_id: number;
   provider_task_id: string;
+  /** 上游请求 ID（x-request-id 等），与模型方联调定位用；取不到为空串 */
+  upstream_request_id: string;
   model_key: string;
   upstream_model: string;
   method: string;

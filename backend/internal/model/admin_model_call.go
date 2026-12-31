@@ -15,28 +15,29 @@ type ListModelCallReq struct {
 
 // ModelCallItem 是模型日志的一行：payload.log 里的一次上游调用，正文在列表里只给预览。
 type ModelCallItem struct {
-	Time           string `json:"time"`
-	CallID         string `json:"call_id"`
-	RequestID      string `json:"request_id"`
-	UserID         int64  `json:"user_id"`
-	Kind           string `json:"kind"`    // llm / provider / http
-	Purpose        string `json:"purpose"` // gen.submit、agent.title 等
-	RunKind        string `json:"run_kind"`
-	RunID          string `json:"run_id"`
-	TaskID         int64  `json:"task_id"`          // 生成任务数字 id（provider 才有）
-	ProviderTaskID string `json:"provider_task_id"` // 上游任务 id（provider 才有）
-	ModelKey       string `json:"model_key"`        // 平台模型 key
-	UpstreamModel  string `json:"upstream_model"`   // 上游模型名
-	Method         string `json:"method"`
-	URL            string `json:"url"`
-	Status         string `json:"status"`      // ok / error
-	RespStatus     int    `json:"resp_status"` // 上游 HTTP 状态码，0 表示没拿到响应
-	LatencyMs      int64  `json:"latency_ms"`
-	Error          string `json:"error"`
-	ReqBody        string `json:"req_body"`
-	RespBody       string `json:"resp_body"`
-	ReqTruncated   bool   `json:"req_truncated"`
-	RespTruncated  bool   `json:"resp_truncated"`
+	Time              string `json:"time"`
+	CallID            string `json:"call_id"`
+	RequestID         string `json:"request_id"`
+	UserID            int64  `json:"user_id"`
+	Kind              string `json:"kind"`    // llm / provider / http
+	Purpose           string `json:"purpose"` // gen.submit、agent.title 等
+	RunKind           string `json:"run_kind"`
+	RunID             string `json:"run_id"`
+	TaskID            int64  `json:"task_id"`             // 生成任务数字 id（provider 才有）
+	ProviderTaskID    string `json:"provider_task_id"`    // 上游任务 id（provider 才有）
+	UpstreamRequestID string `json:"upstream_request_id"` // 上游请求 ID（x-request-id 等），与模型方联调定位用
+	ModelKey          string `json:"model_key"`           // 平台模型 key
+	UpstreamModel     string `json:"upstream_model"`      // 上游模型名
+	Method            string `json:"method"`
+	URL               string `json:"url"`
+	Status            string `json:"status"`      // ok / error
+	RespStatus        int    `json:"resp_status"` // 上游 HTTP 状态码，0 表示没拿到响应
+	LatencyMs         int64  `json:"latency_ms"`
+	Error             string `json:"error"`
+	ReqBody           string `json:"req_body"`
+	RespBody          string `json:"resp_body"`
+	ReqTruncated      bool   `json:"req_truncated"`
+	RespTruncated     bool   `json:"resp_truncated"`
 }
 
 // ModelCallPage 是 GET /admin/logs/model-calls 的返回：当页的行、命中总数与扫描窗口内出现过的用途。

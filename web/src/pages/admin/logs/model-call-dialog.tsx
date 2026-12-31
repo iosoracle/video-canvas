@@ -131,6 +131,20 @@ function ModelCallDialog({
                 </code>
                 <CopyButton text={view.call_id} label={t("screens.copy")} iconOnly />
               </div>
+              {view.upstream_request_id && (
+                <div className="bg-background flex items-center gap-2 rounded-lg border px-2 py-1.5">
+                  <span className="bg-muted text-muted-foreground shrink-0 rounded px-1.5 py-0.5 text-xs">
+                    {t("modelCall.upstreamId")}
+                  </span>
+                  <code
+                    className="min-w-0 flex-1 truncate font-mono text-xs"
+                    title={view.upstream_request_id}
+                  >
+                    {view.upstream_request_id}
+                  </code>
+                  <CopyButton text={view.upstream_request_id} label={t("screens.copy")} iconOnly />
+                </div>
+              )}
               <div className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
                 <span className="inline-flex items-center gap-1 tabular-nums">
                   <Clock className="size-3.5" aria-hidden />
@@ -185,6 +199,18 @@ function ModelCallDialog({
 
             <BodySection title={t("modelCall.reqBody")} text={view.req_body} />
             <BodySection title={t("modelCall.respBody")} text={view.resp_body} />
+            {detail?.req_headers && Object.keys(detail.req_headers).length > 0 && (
+              <BodySection
+                title={t("modelCall.reqHeaders")}
+                text={JSON.stringify(detail.req_headers, null, 2)}
+              />
+            )}
+            {detail?.resp_headers && Object.keys(detail.resp_headers).length > 0 && (
+              <BodySection
+                title={t("modelCall.respHeaders")}
+                text={JSON.stringify(detail.resp_headers, null, 2)}
+              />
+            )}
             {stepsText && <BodySection title={t("modelCall.steps")} text={stepsText} />}
           </>
         )}

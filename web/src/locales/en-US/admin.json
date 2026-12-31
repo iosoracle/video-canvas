@@ -305,7 +305,10 @@
     "reqBody": "Request body",
     "respBody": "Response body",
     "steps": "Plugin steps",
-    "noBody": "(empty)"
+    "noBody": "(empty)",
+    "upstreamId": "Upstream request ID",
+    "reqHeaders": "Request headers",
+    "respHeaders": "Response headers"
   },
   "tokens": {
     "purposeRequired": "Enter a purpose",

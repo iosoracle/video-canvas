@@ -95,7 +95,7 @@ func (Observer) OnCall(ctx context.Context, rec llmgateway.CallRecord) {
 	if !logger.PayloadEnabled() {
 		return
 	}
-	resp := &logger.PayloadResponse{Status: rec.Status, ErrorBody: rec.ErrorBody}
+	resp := &logger.PayloadResponse{Status: rec.Status, ErrorBody: rec.ErrorBody, Headers: rec.RespHeaders}
 	if res := rec.Result; res != nil {
 		resp.Text, resp.Thinking = res.Text, res.Thinking
 		if len(res.ToolCalls) > 0 {

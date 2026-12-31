@@ -83,8 +83,9 @@ type CallRecord struct {
 	Body          []byte // 实际发出的请求体
 	Result        *Result
 	Err           error
-	Status        int    // 上游 HTTP 状态码；没收到响应为 0
-	ErrorBody     string // 上游错误体原文（非 2xx 或流里的 error），最多 maxErrBodyBytes
+	Status        int               // 上游 HTTP 状态码；没收到响应为 0
+	ErrorBody     string            // 上游错误体原文（非 2xx 或流里的 error），最多 maxErrBodyBytes
+	RespHeaders   map[string]string // 上游响应头（x-request-id 等，供与模型方联调定位）；写日志时遮鉴权头
 	Latency       time.Duration
 	TTFT          time.Duration // 首字耗时：第一次把内容交给调用方的时间；没交过为 0
 	// 本次请求实际生效的三档预算（模型配置覆盖 + 按上下文放大后的值），用来对照日志调参。
@@ -258,7 +259,8 @@ func (g *Gateway) observe(ctx context.Context, tg Target, base *url.URL, body []
 	}
 	rec := CallRecord{ChannelKey: tg.ChannelKey, UpstreamModel: tg.UpstreamModel, Format: tg.Format, Attempt: attempt,
 		Endpoint: redactKey(endpointOf(tg, base), tg.APIKey), Body: []byte(redactKey(string(body), tg.APIKey)),
-		Result: out.res, Err: out.err, Status: out.status, Latency: time.Since(start), Watchdog: out.watchdog}
+		Result: out.res, Err: out.err, Status: out.status, Latency: time.Since(start), Watchdog: out.watchdog,
+		RespHeaders: flattenHeader(out.headers)}
 	b.fill(&rec)
 	if !first.IsZero() {
 		rec.TTFT = first.Sub(start)
@@ -272,6 +274,18 @@ func (g *Gateway) observe(ctx context.Context, tg Target, base *url.URL, body []
 		}
 	}
 	g.opts.Observer.OnCall(ctx, rec)
+}
+
+// flattenHeader 把多值响应头折成单值映射，供日志记录与上游请求定位。
+func flattenHeader(h http.Header) map[string]string {
+	if len(h) == 0 {
+		return nil
+	}
+	out := make(map[string]string, len(h))
+	for k, v := range h {
+		out[k] = strings.Join(v, ", ")
+	}
+	return out
 }
 
 // redactKey 把渠道 Key 的明文、URL 转义和 JSON 转义形式都换成 ***。
@@ -297,8 +311,9 @@ func endpointOf(tg Target, base *url.URL) string {
 // attemptOut 是一次尝试的结果：run 据此决定是否重试、观察者据此记日志。
 type attemptOut struct {
 	res       *Result
-	delivered bool // 是否已经把内容交给调用方（emit 或 raw 被调用过）；没交过就还没有对外可见的副作用，可以放心重试
-	status    int  // 上游 HTTP 状态码；没收到响应为 0
+	delivered bool        // 是否已经把内容交给调用方（emit 或 raw 被调用过）；没交过就还没有对外可见的副作用，可以放心重试
+	status    int         // 上游 HTTP 状态码；没收到响应为 0
+	headers   http.Header // 上游响应头；没收到响应为 nil
 	err       error
 	watchdog  string // 触发的看门狗，见 Watchdog* 常量
 }
@@ -326,7 +341,7 @@ func (g *Gateway) attempt(ctx context.Context, tg Target, base *url.URL, body []
 	if raw != nil {
 		rawW = func(x []byte) { mark(); raw(x) }
 	}
-	out.res, out.status, out.err = g.do(ctx2, tg, base, body, emitW, rawW, w)
+	out.res, out.status, out.err = g.do(ctx2, tg, base, body, emitW, rawW, w, &out.headers)
 	out.err = w.verdict(ctx, out.res, out.err)
 	out.watchdog = w.watchdog()
 	return out
@@ -445,7 +460,7 @@ func (w *streamWatch) verdict(ctx context.Context, res *Result, err error) error
 }
 
 // do 发请求并读响应；读流期间由 w 管四档超时。
-func (g *Gateway) do(ctx context.Context, tg Target, base *url.URL, body []byte, emit func(Event), raw func([]byte), w *streamWatch) (*Result, int, error) {
+func (g *Gateway) do(ctx context.Context, tg Target, base *url.URL, body []byte, emit func(Event), raw func([]byte), w *streamWatch, hdr *http.Header) (*Result, int, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, endpointOf(tg, base), bytes.NewReader(body))
 	if err != nil {
 		return nil, 0, fmt.Errorf("%w: %w", ErrInvalidTarget, err)
@@ -468,6 +483,9 @@ func (g *Gateway) do(ctx context.Context, tg Target, base *url.URL, body []byte,
 		return nil, 0, redactErr(err, tg.APIKey)
 	}
 	defer resp.Body.Close()
+	if hdr != nil {
+		*hdr = resp.Header.Clone()
+	}
 	w.touch()
 	status := resp.StatusCode
 	if status < 200 || status >= 300 {
